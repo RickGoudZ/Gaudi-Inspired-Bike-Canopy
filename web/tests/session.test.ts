@@ -53,6 +53,7 @@ describe("SolveSession", () => {
   it("drag keeps link count", () => {
     const m = single();
     const s = new SolveSession();
+    s.draftLinkLength = null; // these cases check the frozen real network
     s.setModel(m);
     const before = settle(s).shape!.chainNodes.C1.length;
     s.beginDrag();
@@ -65,6 +66,7 @@ describe("SolveSession", () => {
 
   it("zero-length span does not produce NaN", () => {
     const s = new SolveSession();
+    s.draftLinkLength = null; // these cases check the frozen real network
     s.setModel(single());
     settle(s);
     s.beginDrag();
@@ -73,6 +75,38 @@ describe("SolveSession", () => {
     expect(finite(f.shape!.X)).toBe(true);
     // The chain simply hangs folded from one point: the solver reports it converged, not taut.
     expect(["taut", "converged"]).toContain(f.state);
+  });
+
+  it("draft drag uses a coarser network, flags frames, and release gives the exact cold result", () => {
+    const m = single();
+    const s = new SolveSession();
+    s.setModel(m);
+    const real = settle(s).shape!.chainNodes.C1.length;
+    s.beginDrag();
+    s.dragPillars({ P2: { x: 5.5, y: 0.5, z: 0 } });
+    const d = settle(s);
+    expect(d.draft).toBe(true);
+    expect(d.shape!.chainNodes.C1.length).toBeLessThan(real);
+    expect(finite(d.shape!.X)).toBe(true);
+    const m2: Model = { ...m, pillars: m.pillars.map((p) => (p.id === "P2" ? { ...p, x: 5.5, y: 0.5 } : p)) };
+    s.endDrag(m2);
+    const f = settle(s);
+    expect(f.draft).toBeUndefined();
+    const refNet = discretise(m2);
+    expect(f.shape!.chainNodes.C1.length).toBe(refNet.chainNodes.C1.length);
+    const ref = inverted(solve(refNet, m2.settings).X);
+    for (let i = 0; i < ref.length; i++) expect(Math.abs(f.shape!.X[i] - ref[i])).toBeLessThan(1e-6);
+  });
+
+  it("draft is skipped when it is not coarser than the model", () => {
+    const m = single();
+    const s = new SolveSession();
+    s.draftLinkLength = m.settings.link_length;
+    s.setModel(m);
+    settle(s);
+    s.beginDrag();
+    s.dragPillars({ P2: { x: 5.5, y: 0.5, z: 0 } });
+    expect(settle(s).draft).toBeUndefined();
   });
 
   it("final result is cold", () => {

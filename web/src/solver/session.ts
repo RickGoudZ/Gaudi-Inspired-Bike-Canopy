@@ -16,6 +16,8 @@ export interface Frame {
   status: Status | null;
   checks: Checks | null;
   error?: string;
+  /** True while the shape comes from the coarse draft network of a drag. */
+  draft?: boolean;
 }
 
 export type PillarPositions = Record<string, { x: number; y: number; z: number }>;
@@ -32,8 +34,15 @@ export class SolveSession {
   private error: string | undefined;
   private checks: Checks | null = null;
   private shape: Shape | null = null;
+  private draftNet: Network | null = null;
+  private draftRelaxer: Relaxer | null = null;
+
+  /** Link length (m) of the coarse network solved while dragging; null solves the real model. */
+  draftLinkLength: number | null = 0.5;
 
   setModel(m: Model): void {
+    this.draftNet = null;
+    this.draftRelaxer = null;
     this.cold = null;
     this.coldNet = null;
     try {
@@ -71,12 +80,27 @@ export class SolveSession {
   /** Freeze the network: later drags only move pillar nodes. */
   beginDrag(): void {
     this.cancelVerify();
+    this.draftNet = null;
+    this.draftRelaxer = null;
+    const L = this.draftLinkLength;
+    if (L === null || !this.model || !this.net || !this.relaxer || L <= this.model.settings.link_length) return;
+    // Same slack, about half the links: the live preview settles much faster.
+    const dm: Model = { ...this.model, settings: { ...this.model.settings, link_length: L } };
+    try {
+      const net = discretise(dm);
+      this.draftRelaxer = new Relaxer(net, dm.settings, remapPositions(net, this.net, this.relaxer.X));
+      this.draftNet = net;
+      this.state = "settling";
+    } catch (e) {
+      if (!(e instanceof ModelError)) throw e;
+    }
   }
 
   dragPillars(pos: PillarPositions): void {
     if (!this.model || !this.net || !this.relaxer) return;
     this.cancelVerify();
-    const net = this.net;
+    const draft = this.draftNet !== null && this.draftRelaxer !== null;
+    const net = draft ? this.draftNet! : this.net;
     const X0 = net.X0.slice();
     for (const chain of this.model.chains) {
       const ids = net.chainNodes[chain.id];
@@ -90,22 +114,33 @@ export class SolveSession {
       }
     }
     // net.X0 doubles as the fixed positions the cold solve starts from.
-    this.net = { ...net, X0 };
+    if (draft) this.draftNet = { ...net, X0 };
+    else this.net = { ...net, X0 };
     this.model = {
       ...this.model,
       pillars: this.model.pillars.map((p) => (pos[p.id] ? { ...p, ...pos[p.id] } : p)),
     };
-    this.relaxer.moveFixed(X0);
+    (draft ? this.draftRelaxer! : this.relaxer).moveFixed(X0);
     this.checks = null;
     this.state = "settling";
   }
 
   endDrag(m: Model): void {
+    // Warm-start the real network from the draft shape.
+    if (this.draftNet && this.draftRelaxer) {
+      this.net = this.draftNet;
+      this.relaxer = this.draftRelaxer;
+    }
     this.setModel(m);
   }
 
   tick(budgetMs: number): Frame {
     const end = performance.now() + budgetMs;
+    if (this.draftRelaxer && this.draftNet) {
+      const d = this.draftRelaxer;
+      while (!d.status.done && performance.now() < end) d.step(CHUNK);
+      return this.frame();
+    }
     while (this.relaxer && this.net && this.model && (this.state === "settling" || this.state === "verifying")) {
       if (this.state === "settling") {
         this.relaxer.step(CHUNK);
@@ -144,20 +179,22 @@ export class SolveSession {
   }
 
   private frame(): Frame {
-    if (this.relaxer && this.net && this.model && this.state !== "idle") this.shape = this.buildShape();
+    const draft = this.draftRelaxer !== null && this.draftNet !== null;
+    const relaxer = draft ? this.draftRelaxer : this.relaxer;
+    const net = draft ? this.draftNet : this.net;
+    if (relaxer && net && this.model && this.state !== "idle") this.shape = this.buildShape(net, relaxer);
     const f: Frame = {
       state: this.state,
       shape: this.shape,
-      status: this.relaxer && this.state !== "idle" ? { ...this.relaxer.status, taut: [...this.relaxer.status.taut] } : null,
+      status: relaxer && this.state !== "idle" ? { ...relaxer.status, taut: [...relaxer.status.taut] } : null,
       checks: this.checks,
     };
+    if (draft) f.draft = true;
     if (this.error !== undefined && this.state === "invalid") f.error = this.error;
     return f;
   }
 
-  private buildShape(): Shape {
-    const net = this.net!;
-    const r = this.relaxer!;
+  private buildShape(net: Network, r: Relaxer): Shape {
     const groups = new Map<number, [string, string][]>();
     for (const e of net.report) {
       if (e.kind !== "junction" || e.blocked !== undefined) continue;

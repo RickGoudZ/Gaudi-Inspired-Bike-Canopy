@@ -194,7 +194,7 @@ export class View {
   showFrame(f: Frame): void {
     this.frame = f;
     const it = f.status ? ` · ${f.status.iterations} it` : "";
-    this.pill.textContent = f.state + it;
+    this.pill.textContent = (f.draft ? "draft" : f.state) + it;
     this.refresh();
   }
 

@@ -51,7 +51,8 @@ function loop(): void {
   looping = false;
   drain();
   const frame = session.tick(12);
-  const running = frame.state === "settling" || frame.state === "verifying";
+  // A finished draft waits for endDrag; do not spin on it.
+  const running = (frame.state === "settling" || frame.state === "verifying") && !(frame.draft && frame.status?.done);
   if (frame.state !== lastState || !running || performance.now() - lastPost >= FRAME_INTERVAL_MS) post(frame);
   if (running) schedule();
 }
