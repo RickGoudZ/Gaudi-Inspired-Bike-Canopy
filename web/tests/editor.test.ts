@@ -62,6 +62,52 @@ describe("gesture", () => {
   });
 });
 
+describe("undo, redo and gestures", () => {
+  it("undo during an open gesture closes it as its own step", () => {
+    const s = twoPillars();
+    s.beginGesture();
+    s.apply({ type: "movePillar", id: "P1", x: 1, y: 1, z: 0 });
+    s.apply({ type: "movePillar", id: "P1", x: 2, y: 2, z: 0 });
+    s.undo();
+    expect(s.model.pillars[0]).toMatchObject({ x: 0, y: 0 });
+    s.endGesture(); // stale endGesture must not push anything
+    s.undo();
+    expect(s.model.pillars.map((p) => p.id)).toEqual(["P1"]);
+    s.redo();
+    expect(s.model.pillars).toHaveLength(2);
+    expect(s.model.pillars[0]).toMatchObject({ x: 0, y: 0 });
+    s.redo(); // the closed gesture is its own redoable step
+    expect(s.model.pillars[0]).toMatchObject({ x: 2, y: 2 });
+  });
+
+  it("redo is cleared by a new change", () => {
+    const s = twoPillars();
+    s.undo();
+    s.apply({ type: "addPillar", x: 7, y: 7 });
+    s.redo();
+    expect(s.model.pillars.map((p) => p.id)).toEqual(["P1", "P3"]);
+  });
+
+  it("committed models are frozen", () => {
+    const s = twoPillars();
+    expect(() => {
+      s.model.pillars[0].x = 99;
+    }).toThrow();
+    expect(s.model.pillars[0].x).toBe(0);
+    s.undo();
+    expect(() => s.redo()).not.toThrow();
+  });
+
+  it("command anchors are copied on the way in", () => {
+    const s = twoPillars();
+    const anchor = { pillar: "P1" };
+    s.apply({ type: "addChain", start: anchor, end: { pillar: "P2" } });
+    s.apply({ type: "addChain", start: anchor, end: { pillar: "P2" } });
+    anchor.pillar = "P2";
+    expect(s.model.chains.map((c) => c.start)).toEqual([{ pillar: "P1" }, { pillar: "P1" }]);
+  });
+});
+
 describe("keepLengthOnRelease", () => {
   it("keeps link count", () => {
     const s = twoPillars();
@@ -145,6 +191,21 @@ describe("delete", () => {
     expect(s.model.point_weights).toEqual([]);
     expect(s.model.junction_optouts).toEqual([]);
     expect(s.selection).toEqual([]);
+    s.undo();
+    expect(JSON.stringify(s.model)).toBe(before);
+  });
+
+  it("two-level cascade removes the whole hanging tree, one undo restores it", () => {
+    const s = twoPillars();
+    s.apply({ type: "addPillar", x: 2.5, y: 4 });
+    s.apply({ type: "addChain", start: { pillar: "P1" }, end: { pillar: "P2" } });
+    s.apply({ type: "addChain", start: { pillar: "P3" }, end: { chain: "C1", at: 0.5 } });
+    s.apply({ type: "addChain", start: { pillar: "P3" }, end: { chain: "C2", at: 0.5 } });
+    s.apply({ type: "addWeight", chain: "C3", at: 0.5 });
+    const before = JSON.stringify(s.model);
+    s.apply({ type: "delete", ids: ["C1"] });
+    expect(s.model.chains).toEqual([]);
+    expect(s.model.point_weights).toEqual([]);
     s.undo();
     expect(JSON.stringify(s.model)).toBe(before);
   });

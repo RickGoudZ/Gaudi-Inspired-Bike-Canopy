@@ -5,8 +5,16 @@ import { nextId, type IdPrefix } from "./ids";
 
 export const UNDO_CAP = 200;
 
+function deepFreeze<T>(o: T): T {
+  if (typeof o === "object" && o !== null && !Object.isFrozen(o)) {
+    Object.freeze(o);
+    for (const v of Object.values(o)) deepFreeze(v);
+  }
+  return o;
+}
+
 export class Store {
-  model: Model = newModel();
+  model: Model = deepFreeze(newModel());
   selection: string[] = [];
   error: string | null = null;
 
@@ -48,7 +56,7 @@ export class Store {
   /** Replace the model; one undo step unless inside a gesture. */
   private commit(next: Model): void {
     if (!this.gesture) this.pushUndo(this.model);
-    this.model = next;
+    this.model = deepFreeze(next);
     this.error = null;
     this.pruneSelection();
     this.notify();
@@ -68,7 +76,7 @@ export class Store {
   }
 
   beginGesture(): void {
-    this.gesture = structuredClone(this.model);
+    this.gesture = this.model; // committed models are frozen, so no copy is needed
   }
 
   endGesture(): void {
@@ -78,6 +86,7 @@ export class Store {
   }
 
   undo(): void {
+    this.endGesture();
     const prev = this.undoStack.pop();
     if (!prev) return;
     this.redoStack.push(this.model);
@@ -88,6 +97,7 @@ export class Store {
   }
 
   redo(): void {
+    this.endGesture();
     const next = this.redoStack.pop();
     if (!next) return;
     this.undoStack.push(this.model);
@@ -98,6 +108,7 @@ export class Store {
   }
 
   open(text: string): boolean {
+    this.endGesture();
     let loaded: Model;
     try {
       loaded = loads(text);
@@ -105,7 +116,7 @@ export class Store {
       this.error = e instanceof Error ? e.message : String(e);
       return false;
     }
-    this.model = loaded;
+    this.model = deepFreeze(loaded);
     this.undoStack = [];
     this.redoStack = [];
     this.gesture = null;
@@ -120,6 +131,7 @@ export class Store {
   }
 
   newModel(): void {
+    this.endGesture();
     this.commit(newModel());
   }
 }

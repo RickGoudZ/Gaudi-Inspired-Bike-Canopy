@@ -40,10 +40,10 @@ export function applyCommand(m: Model, cmd: Command, newId: (prefix: IdPrefix) =
       break;
     }
     case "addChain":
-      m.chains.push({ id: newId("C"), start: cmd.start, end: cmd.end, slack_ratio: cmd.slack ?? 1.1 });
+      m.chains.push({ id: newId("C"), start: structuredClone(cmd.start), end: structuredClone(cmd.end), slack_ratio: cmd.slack ?? 1.1 });
       break;
     case "setAnchor":
-      find(m.chains, cmd.chain, "chain")[cmd.end] = cmd.anchor;
+      find(m.chains, cmd.chain, "chain")[cmd.end] = structuredClone(cmd.anchor);
       break;
     case "setSlack":
       find(m.chains, cmd.chain, "chain").slack_ratio = cmd.slack;
@@ -70,7 +70,7 @@ export function applyCommand(m: Model, cmd: Command, newId: (prefix: IdPrefix) =
       deleteIds(m, cmd.ids);
       break;
     case "setSettings": {
-      const s = cmd.settings;
+      const s = structuredClone(cmd.settings);
       m.settings = {
         ...m.settings,
         ...s,
