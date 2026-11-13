@@ -1,7 +1,7 @@
 import {
   BufferAttribute, BufferGeometry, CircleGeometry, ConeGeometry, CylinderGeometry, DoubleSide, Float32BufferAttribute,
   Group, Line, LineBasicMaterial, LineDashedMaterial, LineSegments, Mesh, MeshBasicMaterial, RingGeometry,
-  SphereGeometry,
+  SphereGeometry, Vector3,
 } from "three";
 import type { Model, Shape } from "../solver/types";
 import { forceColor } from "./colors";
@@ -127,26 +127,19 @@ export function highestNode(shape: Shape, chain: string): number | null {
   return best;
 }
 
-/** First plan-view crossing of two chains' polylines, z taken from the first chain. */
-export function planCrossing(shape: Shape, a: string, b: string): P3 | null {
-  const A = shape.chainNodes[a], B = shape.chainNodes[b];
-  if (!A || !B) return null;
-  const X = shape.X;
-  for (let i = 0; i + 1 < A.length; i++) {
-    const p = A[i], q = A[i + 1];
-    const px = X[3 * p], py = X[3 * p + 1], rx = X[3 * q] - px, ry = X[3 * q + 1] - py;
-    for (let j = 0; j + 1 < B.length; j++) {
-      const u = B[j], v = B[j + 1];
-      const ux = X[3 * u], uy = X[3 * u + 1], sx = X[3 * v] - ux, sy = X[3 * v + 1] - uy;
-      const den = rx * sy - ry * sx;
-      if (Math.abs(den) < 1e-12) continue;
-      const t = ((ux - px) * sy - (uy - py) * sx) / den;
-      const s = ((ux - px) * ry - (uy - py) * rx) / den;
-      if (t < 0 || t > 1 || s < 0 || s > 1) continue;
-      return [px + t * rx, py + t * ry, X[3 * p + 2] + t * (X[3 * q + 2] - X[3 * p + 2])];
-    }
-  }
-  return null;
+/** Plan-view crossing of two chains' straight preview lines (no shape yet). */
+export function previewCrossing(m: Model, a: string, b: string): Vector3 | null {
+  const ends = previewEnds(m);
+  const ea = ends.get(a), eb = ends.get(b);
+  if (!ea || !eb) return null;
+  const [p, q] = ea, [u, v] = eb;
+  const rx = q[0] - p[0], ry = q[1] - p[1], sx = v[0] - u[0], sy = v[1] - u[1];
+  const den = rx * sy - ry * sx;
+  if (Math.abs(den) < 1e-12) return null;
+  const t = ((u[0] - p[0]) * sy - (u[1] - p[1]) * sx) / den;
+  const s = ((u[0] - p[0]) * ry - (u[1] - p[1]) * rx) / den;
+  if (t < 0 || t > 1 || s < 0 || s > 1) return null;
+  return new Vector3(p[0] + t * rx, p[1] + t * ry, p[2] + t * (q[2] - p[2]));
 }
 
 // Shared geometry and materials for the markers.

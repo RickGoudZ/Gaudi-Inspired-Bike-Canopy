@@ -7,8 +7,9 @@ import type { Frame } from "../solver/session";
 import type { Model } from "../solver/types";
 import { PlanCamera, makeCamera3d, viewRects } from "./cameras";
 import type { Layout, Rect } from "./cameras";
+import { isOptedOut } from "./junctions";
 import {
-  DynamicSegments, buildGrid, buildSite, clearGroup, geo, highestNode, mat, planCrossing, previewEnds,
+  DynamicSegments, buildGrid, buildSite, clearGroup, geo, highestNode, mat, previewCrossing, previewEnds,
   previewPositions, shapeSegments,
 } from "./layers";
 
@@ -62,6 +63,10 @@ export class View {
   private linkIndex: { shape: unknown; map: Map<string, { chain: string; k: number }> } | null = null;
   private panning: { x: number; y: number } | null = null;
   private unsub: () => void;
+  private ro: ResizeObserver;
+  private orbitAllowed = true;
+  private listeners: [string, EventListener | EventListenerOrEventListenerObject | ((e: never) => void), (boolean | AddEventListenerOptions)?][] = [];
+  private onControlsChange = (): void => this.requestRender();
 
   constructor(private container: HTMLElement, private store: Store) {
     const site = store.model.settings.site;
@@ -71,7 +76,9 @@ export class View {
     canvas.style.touchAction = "none";
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     this.renderer.setScissorTest(true);
-    container.style.position = "relative";
+    if (getComputedStyle(container).position === "static") container.style.position = "relative";
+    canvas.style.position = "absolute";
+    canvas.style.inset = "0";
     container.appendChild(canvas);
 
     Object.assign(this.pill.style, {
@@ -95,23 +102,24 @@ export class View {
 
     // Registered before OrbitControls so `enabled` is decided first; the controls serve the 3D view only.
     const gate = (e: MouseEvent | WheelEvent) => {
-      this.controls.enabled = this.viewAt(e.clientX, e.clientY)?.name === "3d";
+      this.controls.enabled = this.orbitAllowed && this.viewAt(e.clientX, e.clientY)?.name === "3d";
     };
-    canvas.addEventListener("pointerdown", gate, true);
-    canvas.addEventListener("pointermove", gate, true);
-    canvas.addEventListener("wheel", gate, true);
+    const onLeave = () => this.hideTip();
+    this.listeners = [
+      ["pointerdown", gate, true], ["pointermove", gate, true], ["wheel", gate, true],
+    ];
     this.controls = new OrbitControls(this.cam3d, canvas);
     this.controls.target.set(site.x / 2, site.y / 2, 0);
     this.controls.update();
-    this.controls.addEventListener("change", () => this.requestRender());
+    this.controls.addEventListener("change", this.onControlsChange);
+    this.listeners.push(
+      ["wheel", this.onWheel, { passive: false }], ["pointerdown", this.onDown], ["pointermove", this.onMove],
+      ["pointerup", this.onUp], ["pointerleave", onLeave],
+    );
+    for (const [t, f, o] of this.listeners) canvas.addEventListener(t, f as EventListener, o);
 
-    canvas.addEventListener("wheel", this.onWheel, { passive: false });
-    canvas.addEventListener("pointerdown", this.onDown);
-    canvas.addEventListener("pointermove", this.onMove);
-    canvas.addEventListener("pointerup", this.onUp);
-    canvas.addEventListener("pointerleave", () => { this.tip.style.display = "none"; });
-
-    new ResizeObserver(() => this.resize()).observe(container);
+    this.ro = new ResizeObserver(() => this.resize());
+    this.ro.observe(container);
     window.addEventListener("resize", this.resize);
 
     this.unsub = store.subscribe((m) => this.onModel(m));
@@ -122,9 +130,26 @@ export class View {
   dispose(): void {
     this.unsub();
     cancelAnimationFrame(this.raf);
+    this.controls.removeEventListener("change", this.onControlsChange);
     this.controls.dispose();
-    this.renderer.dispose();
+    for (const [t, f, o] of this.listeners) this.renderer.domElement.removeEventListener(t, f as EventListener, o);
+    this.listeners = [];
+    this.ro.disconnect();
     window.removeEventListener("resize", this.resize);
+    this.renderer.domElement.remove();
+    this.pill.remove();
+    this.tip.remove();
+    this.renderer.dispose();
+  }
+
+  /** Task 9 turns this off while it drags a pillar in the 3D view. */
+  setOrbitEnabled(on: boolean): void {
+    this.orbitAllowed = on;
+    if (!on) this.controls.enabled = false;
+  }
+
+  private hideTip(): void {
+    this.tip.style.display = "none";
   }
 
   setLayout(l: Layout): void {
@@ -141,7 +166,7 @@ export class View {
 
   setForceLayer(on: boolean): void {
     this.force = on;
-    if (!on) this.tip.style.display = "none";
+    if (!on) this.hideTip();
     this.refresh();
   }
 
@@ -230,15 +255,17 @@ export class View {
       }
       for (const j of shape.junctions) {
         const p = new Vector3(shape.X[3 * j.node], shape.X[3 * j.node + 1], shape.X[3 * j.node + 2]);
-        place(new Mesh(geo.junctionFilled, mat.junction), p);
+        const hollow = isOptedOut(j.pairs, m.junction_optouts);
+        place(new Mesh(hollow ? geo.junctionHollow : geo.junctionFilled, mat.junction), p);
         this.markers.push({ hit: { kind: "junction", pairs: j.pairs }, a: p, radius: MARKER_PX });
       }
+    } else {
+      // No shape yet: show opted-out crossings from the straight preview lines.
       for (const o of m.junction_optouts) {
-        const p = planCrossing(shape, o.chains[0], o.chains[1]);
+        const p = previewCrossing(m, o.chains[0], o.chains[1]);
         if (!p) continue;
-        const v = new Vector3(...p);
-        place(new Mesh(geo.junctionHollow, mat.junction), v);
-        this.markers.push({ hit: { kind: "junction", pairs: [[o.chains[0], o.chains[1]]] }, a: v, radius: MARKER_PX });
+        place(new Mesh(geo.junctionHollow, mat.junction), p);
+        this.markers.push({ hit: { kind: "junction", pairs: [[o.chains[0], o.chains[1]]] }, a: p, radius: MARKER_PX });
       }
     }
     this.requestRender();
@@ -252,8 +279,8 @@ export class View {
     this.width = w;
     this.height = h;
     this.renderer.setSize(w, h, false);
-    this.renderer.domElement.style.width = w + "px";
-    this.renderer.domElement.style.height = h + "px";
+    this.renderer.domElement.style.width = "100%";
+    this.renderer.domElement.style.height = "100%";
     const r = viewRects(this.layout, w, h);
     if (r.plan) {
       this.plan.setAspect(r.plan.w / r.plan.h);
