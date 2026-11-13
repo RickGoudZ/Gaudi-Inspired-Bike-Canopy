@@ -1,0 +1,15 @@
+schema_version = "1.0.0"
+
+id = "gaudi_chains"
+version = "1.0.0"
+name = "Gaudi Chains"
+tagline = "Hanging-chain form-finding for funicular roofs"
+maintainer = "Gaudi Roof Team"
+type = "add-on"
+tags = ["Modeling"]
+
+blender_version_min = "5.2.0"
+license = ["SPDX:GPL-3.0-or-later"]
+
+[permissions]
+files = "Read and write model files, exports and report images"

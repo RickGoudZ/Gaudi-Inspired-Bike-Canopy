@@ -1,0 +1,41 @@
+# Gaudí Chains
+
+Hanging-chain form-finding for a Gaudí-inspired roof, in Blender 5.2. Hang chains from pillars, let them settle into pure tension, and flip the result into a pure-compression roof form. See [`DESIGN.md`](DESIGN.md), [`GLOSSARY.md`](GLOSSARY.md) and [`docs/adr/`](docs/adr/).
+
+## Install
+
+```bash
+python build_extension.py
+```
+
+In Blender: **Edit > Preferences > Get Extensions > ⌄ > Install from Disk**, and pick `dist/gaudi_chains.zip`. The panels are in the 3D Viewport sidebar (N), under the **Gaudi** tab. Only NumPy is needed, and it ships with Blender.
+
+## Use
+
+1. **Pillars:** move the 3D cursor and click *Add pillar at cursor*. Move the Empties freely, at any height.
+2. **Chains:** select two pillars and click *Connect*, or one pillar and one chain for *Connect to chain*. Set each chain's slack ratio in the list, which shows link count | actual ratio.
+3. **Solve:** click *Solve*. Press Esc to cancel; the previous result stays. Use the display buttons to switch between inverted, hanging or both.
+4. **Weights:** on a result mesh in Edit Mode, select nodes and click *Add weight at selected node(s)*. It re-solves from the current shape.
+5. **Checks** lists the residual, strain, taut chains (also red in the viewport), clearance, site and warnings.
+6. **Export and report:** OBJ polylines, CSV or JSON, and four report images using the scene's render engine.
+
+*Save model* and *Load model* use the versioned JSON model file, which holds inputs only. After moving pillars, *Refresh* updates the chain lines and crossings; *Solve* does this too.
+
+## Test
+
+```bash
+pip install -r requirements-test.txt
+```
+
+```bash
+python -m pytest tests
+```
+
+`tests/blender_smoke.py` (headless) and `tests/blender_ui_check.py` (opens a window) run against the installed extension in Blender; each file's docstring has its command line. Set `BLENDER_USER_RESOURCES` to an empty folder to keep them out of your own Blender profile.
+
+## Layout
+
+- `solver/`: pure Python and NumPy, no `bpy`. Model file, discretisation, relaxation, checks.
+- `blender_addon/`: the extension's front end. `build_extension.py` bundles `solver/` into it.
+- `tests/`: `pytest`. The convex reference uses `cvxpy`, in tests only.
+- `web/`: reserved for the future browser tool.

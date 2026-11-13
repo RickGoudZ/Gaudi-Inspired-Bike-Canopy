@@ -1,0 +1,304 @@
+"""Blender objects <-> model dict, and the result objects. Objects are the source of truth (DESIGN 6)."""
+import json
+
+import bmesh
+import bpy
+import numpy as np
+from mathutils import Vector
+
+from .solver import ModelError, discretise, inverted, validate
+from .solver.discretise import snap
+from .solver.model import FORMAT, VERSION
+
+PILLARS, CHAINS, WEIGHTS, RESULTS = "Gaudi_Pillars", "Gaudi_Chains", "Gaudi_Weights", "Gaudi_Results"
+INVERTED, HANGING = "Gaudi_Inverted", "Gaudi_Hanging"
+TAUT_RED = (0.9, 0.05, 0.03, 1.0)
+TAUT_RADIUS = 0.04
+
+# Last result, for warm starts and exports. Not saved: a reloaded file solves cold.
+solved = {"net": None, "X": None, "tension": None}
+
+
+def collection(scene, name):
+    coll = bpy.data.collections.get(name)
+    if coll is None:
+        coll = bpy.data.collections.new(name)
+    if coll.name not in {c.name for c in scene.collection.children_recursive}:
+        scene.collection.children.link(coll)
+    return coll
+
+
+def objects_of_kind(scene, kind):
+    found = [o for o in scene.objects if o.get("gaudi_kind") == kind]
+    return sorted(found, key=lambda o: o.get("gaudi_order", 0))
+
+
+def next_id(scene, kind, prefix):
+    used = {o.get("gaudi_id") for o in objects_of_kind(scene, kind)}
+    n = 1
+    while f"{prefix}{n}" in used:
+        n += 1
+    return f"{prefix}{n}"
+
+
+def _tag(obj, scene, kind, gaudi_id):
+    order = [o.get("gaudi_order", 0) for o in objects_of_kind(scene, kind)]
+    obj["gaudi_kind"] = kind
+    obj["gaudi_id"] = gaudi_id
+    obj["gaudi_order"] = max(order, default=-1) + 1
+
+
+def add_pillar(scene, location, gaudi_id=None):
+    gaudi_id = gaudi_id or next_id(scene, "pillar", "P")
+    obj = bpy.data.objects.new(f"Pillar_{gaudi_id}", None)
+    obj.empty_display_type = "CONE"
+    obj.empty_display_size = 0.4
+    obj.location = location
+    _tag(obj, scene, "pillar", gaudi_id)
+    collection(scene, PILLARS).objects.link(obj)
+    return obj
+
+
+def add_chain(scene, start, end, slack_ratio, gaudi_id=None):
+    gaudi_id = gaudi_id or next_id(scene, "chain", "C")
+    curve = bpy.data.curves.new(f"Chain_{gaudi_id}", "CURVE")
+    curve.dimensions = "3D"
+    curve.splines.new("POLY").points.add(1)
+    obj = bpy.data.objects.new(f"Chain_{gaudi_id}", curve)
+    obj.hide_render = True
+    _tag(obj, scene, "chain", gaudi_id)
+    obj["gaudi_start"] = json.dumps(start)
+    obj["gaudi_end"] = json.dumps(end)
+    obj["slack_ratio"] = float(slack_ratio)
+    collection(scene, CHAINS).objects.link(obj)
+    return obj
+
+
+def add_weight(scene, chain, at, magnitude, gaudi_id=None):
+    gaudi_id = gaudi_id or next_id(scene, "weight", "W")
+    obj = bpy.data.objects.new(f"Weight_{gaudi_id}", None)
+    obj.empty_display_type = "SINGLE_ARROW"
+    obj.empty_display_size = 0.8
+    obj.rotation_euler = (3.14159265, 0.0, 0.0)  # the arrow points down, with the load
+    obj.hide_render = True
+    _tag(obj, scene, "weight", gaudi_id)
+    obj["chain"] = chain
+    obj["at"] = float(at)
+    obj["magnitude"] = float(magnitude)
+    collection(scene, WEIGHTS).objects.link(obj)
+    return obj
+
+
+def _short(value):
+    """Float properties are single precision; 1e-4 must not save as 9.99999975e-05."""
+    return float(f"{value:.6g}")
+
+
+def scene_to_model(scene):
+    g = scene.gaudi
+    model = {
+        "format": FORMAT,
+        "version": VERSION,
+        "settings": {
+            "link_length": _short(g.link_length),
+            "strain_tolerance": _short(g.strain_tolerance),
+            "residual_tolerance": _short(g.residual_tolerance),
+            "max_iterations": g.max_iterations,
+            "site": {"x": _short(g.site_x), "y": _short(g.site_y)},
+            "clearance": {"min_height": _short(g.min_height),
+                          "pillar_exclusion_radius": _short(g.pillar_exclusion_radius)},
+        },
+        "pillars": [],
+        "chains": [],
+        "point_weights": [],
+        "junction_optouts": [{"chains": [c.chain_a, c.chain_b]} for c in g.crossings if c.opted_out],
+    }
+    for o in objects_of_kind(scene, "pillar"):
+        x, y, z = o.matrix_world.translation
+        model["pillars"].append({"id": o["gaudi_id"], "x": round(x, 5), "y": round(y, 5), "z": round(z, 5)})
+    for o in objects_of_kind(scene, "chain"):
+        model["chains"].append({"id": o["gaudi_id"], "start": json.loads(o["gaudi_start"]),
+                                "end": json.loads(o["gaudi_end"]), "slack_ratio": o["slack_ratio"]})
+    for o in objects_of_kind(scene, "weight"):
+        model["point_weights"].append({"id": o["gaudi_id"], "chain": o["chain"], "at": o["at"],
+                                       "magnitude": o["magnitude"]})
+    return model
+
+
+def model_to_scene(scene, model):
+    """Replace the scene's Gaudi objects with a validated model."""
+    validate(model)
+    for kind in ("pillar", "chain", "weight"):
+        for o in objects_of_kind(scene, kind):
+            data = o.data
+            bpy.data.objects.remove(o)
+            if data is not None and data.users == 0:
+                bpy.data.curves.remove(data)
+    clear_results(scene)
+    g, s = scene.gaudi, model["settings"]
+    g.link_length, g.strain_tolerance = s["link_length"], s["strain_tolerance"]
+    g.residual_tolerance, g.max_iterations = s["residual_tolerance"], int(s["max_iterations"])
+    g.site_x, g.site_y = s["site"]["x"], s["site"]["y"]
+    g.min_height = s["clearance"]["min_height"]
+    g.pillar_exclusion_radius = s["clearance"]["pillar_exclusion_radius"]
+    g.crossings.clear()
+    for o in model["junction_optouts"]:
+        c = g.crossings.add()
+        c.chain_a, c.chain_b = o["chains"]
+        c.opted_out = True
+    for p in model["pillars"]:
+        add_pillar(scene, (p["x"], p["y"], p["z"]), p["id"])
+    for c in model["chains"]:
+        add_chain(scene, c["start"], c["end"], c["slack_ratio"], c["id"])
+    for w in model["point_weights"]:
+        add_weight(scene, w["chain"], w["at"], w["magnitude"], w["id"])
+    bpy.context.view_layer.update()
+    refresh(scene)
+
+
+def refresh(scene):
+    """Re-read the objects: chain previews, crossing list and snap report. Returns (model, net).
+
+    shortcut: previews follow pillars only here (Connect, Solve, Refresh), not live; a depsgraph handler if it annoys.
+    """
+    model = scene_to_model(scene)
+    validate(model)
+    net = discretise(model)
+    for o in objects_of_kind(scene, "chain"):
+        ids = net.chain_nodes[o["gaudi_id"]]
+        a, b = inverted(net.X0[[ids[0], ids[-1]]])
+        points = o.data.splines[0].points
+        points[0].co = (*a, 1.0)
+        points[1].co = (*b, 1.0)
+    g = scene.gaudi
+    previous = {frozenset((c.chain_a, c.chain_b)): c.opted_out for c in g.crossings}
+    g.crossings.clear()
+    for entry in net.report:
+        if entry["kind"] == "junction":
+            c = g.crossings.add()
+            c.chain_a, c.chain_b = entry["chains"]
+            c.opted_out = previous.get(frozenset(entry["chains"]), False)
+    g.report_json = json.dumps(net.report)
+    return model, net
+
+
+def report(scene, kind):
+    return [r for r in json.loads(scene.gaudi.report_json or "[]") if r["kind"] == kind]
+
+
+def clear_results(scene):
+    solved.update(net=None, X=None, tension=None)
+    scene.gaudi.checks_json = ""
+    for name in (INVERTED, HANGING, INVERTED + "_Taut", HANGING + "_Taut"):
+        obj = bpy.data.objects.get(name)
+        if obj is not None:
+            data = obj.data
+            bpy.data.objects.remove(obj)
+            if isinstance(data, bpy.types.Mesh):
+                bpy.data.meshes.remove(data)
+            elif data is not None:
+                bpy.data.curves.remove(data)
+
+
+def red_material():
+    mat = bpy.data.materials.get("Gaudi_Taut") or bpy.data.materials.new("Gaudi_Taut")
+    mat.diffuse_color = TAUT_RED
+    if mat.node_tree is not None:
+        for node in mat.node_tree.nodes:
+            if node.type == "BSDF_PRINCIPLED":
+                node.inputs[0].default_value = TAUT_RED
+    return mat
+
+
+def tube_object(scene, name, polylines, radius, material=None):
+    """A bevelled curve, because bare mesh edges do not render and cannot carry a colour per chain."""
+    curve = bpy.data.curves.get(name) or bpy.data.curves.new(name, "CURVE")
+    curve.splines.clear()
+    curve.dimensions = "3D"
+    curve.bevel_depth = radius
+    for line in polylines:
+        spline = curve.splines.new("POLY")
+        spline.points.add(len(line) - 1)
+        spline.points.foreach_set("co", np.c_[line, np.ones(len(line))].ravel())
+    curve.materials.clear()
+    if material is not None:
+        curve.materials.append(material)
+    obj = bpy.data.objects.get(name) or bpy.data.objects.new(name, curve)
+    if obj.name not in collection(scene, RESULTS).objects:
+        collection(scene, RESULTS).objects.link(obj)
+    return obj
+
+
+def _result_mesh(scene, name, positions, net, taut):
+    obj = bpy.data.objects.get(name)
+    if obj is None:
+        obj = bpy.data.objects.new(name, bpy.data.meshes.new(name))
+        collection(scene, RESULTS).objects.link(obj)
+    if obj.mode != "OBJECT":
+        bpy.context.view_layer.objects.active = obj
+        bpy.ops.object.mode_set(mode="OBJECT")
+    mesh = obj.data
+    mesh.clear_geometry()
+    mesh.from_pydata(positions.tolist(), net.links.tolist(), [])
+    mesh.update()
+
+    chains = list(net.chain_nodes)
+    owners = [o[0] for o in net.node_owner]  # a junction node reports its first chain
+    values = {
+        "chain_id": [chains.index(c) for c, _ in owners],
+        "node_index": [k for _, k in owners],
+        "taut": [int(c in taut) for c, _ in owners],
+    }
+    for attribute, data in values.items():
+        attr = mesh.attributes.get(attribute) or mesh.attributes.new(attribute, "INT", "POINT")
+        attr.data.foreach_set("value", data)
+    mesh["gaudi_chains"] = json.dumps(chains)
+    return obj
+
+
+def apply_result(scene, model, net, relaxer, checks):
+    roof = inverted(relaxer.X)
+    taut = set(relaxer.status.taut)
+    for name, positions in ((INVERTED, roof), (HANGING, relaxer.X)):
+        _result_mesh(scene, name, positions, net, taut)
+        lines = [positions[ids] for chain, ids in net.chain_nodes.items() if chain in taut]
+        overlay = tube_object(scene, name + "_Taut", lines, TAUT_RADIUS, red_material())
+        overlay.hide_set(not lines)
+        overlay.hide_render = not lines
+    for o in objects_of_kind(scene, "weight"):
+        ids = net.chain_nodes[o["chain"]]
+        o.location = Vector(roof[ids[snap(o["at"], len(ids) - 1)]])
+    solved.update(net=net, X=relaxer.X.copy(), tension=relaxer.tension.copy())
+    scene.gaudi.checks_json = json.dumps(checks)
+    apply_display(scene)
+
+
+def apply_display(scene):
+    mode = scene.gaudi.display
+    for name, show in ((INVERTED, mode != "HANGING"), (HANGING, mode != "INVERTED")):
+        for suffix in ("", "_Taut"):
+            obj = bpy.data.objects.get(name + suffix)
+            if obj is None:
+                continue
+            obj.hide_viewport = not show
+            obj.hide_render = not show or (bool(suffix) and not obj.data.splines)
+    hanging = bpy.data.objects.get(HANGING)
+    if hanging is not None:
+        hanging.display_type = "WIRE" if mode == "BOTH" else "TEXTURED"
+
+
+def selected_stations(scene, obj):
+    """(chain_id, fraction) of the vertices selected in Edit Mode on a result mesh."""
+    bm = bmesh.from_edit_mesh(obj.data)
+    chain_layer = bm.verts.layers.int.get("chain_id")
+    node_layer = bm.verts.layers.int.get("node_index")
+    if chain_layer is None or node_layer is None:
+        raise ModelError("This mesh has no chain data; solve again")
+    chains = json.loads(obj.data["gaudi_chains"])
+    links = {r["chain"]: r["links"] for r in report(scene, "chain")}
+    stations = []
+    for v in bm.verts:
+        if v.select:
+            chain = chains[v[chain_layer]]
+            stations.append((chain, v[node_layer] / links[chain]))
+    return stations
