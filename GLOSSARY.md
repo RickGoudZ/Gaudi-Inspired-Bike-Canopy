@@ -74,5 +74,13 @@ _Avoid_: scene, save file, project
 The largest out-of-balance force at any free node, as a fraction of the largest link tension in its connected group. A shape counts as found only when this is below tolerance.
 _Avoid_: settle frame, convergence frame
 
+**Infill**:
+Roof cladding generated later on a solved inverted shape: panels, shapes, hole patterns. Never part of form-finding.
+_Avoid_: tarp, skin, membrane
+
+**Draft link length**:
+A coarser link length used only while dragging, for speed; the exact shape is solved on release.
+_Avoid_: preview resolution
+
 **Tarp**:
 The fabric surface of the old cloth-based model. Dropped; it must not reappear in the new design.
