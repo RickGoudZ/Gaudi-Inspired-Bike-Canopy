@@ -140,19 +140,36 @@ function has(o: Obj, k: string): boolean {
   return Object.prototype.hasOwnProperty.call(o, k);
 }
 
-function number(value: unknown, label: string, minimum?: number, exclusive = false): void {
+/** Repr of a value in a "got X" message: fields Python treats as floats print via pyFloat. */
+function gotRepr(v: unknown, isInt: boolean): string {
+  return typeof v === "number" && !isInt ? pyFloat(v) : pyRepr(v);
+}
+
+/**
+ * Mirrors Python's _number. `minimum` is formatted as the Python literal at the call
+ * site: `minFloat` for 1.0-style literals, otherwise an int. `isInt` marks int fields.
+ */
+function number(
+  value: unknown,
+  label: string,
+  minimum?: number,
+  exclusive = false,
+  minFloat = false,
+  isInt = false,
+): void {
   if (typeof value !== "number" || !Number.isFinite(value)) {
     throw new ModelError(`${label} must be a finite number, got ${pyRepr(value)}`);
   }
   if (minimum !== undefined && (exclusive ? value <= minimum : value < minimum)) {
-    throw new ModelError(`${label} must be ${exclusive ? ">" : ">="} ${minimum}, got ${pyRepr(value)}`);
+    const min = minFloat ? pyFloat(minimum) : String(minimum);
+    throw new ModelError(`${label} must be ${exclusive ? ">" : ">="} ${min}, got ${gotRepr(value, isInt)}`);
   }
 }
 
 function at(value: unknown, label: string): void {
   number(value, label);
   const v = value as number;
-  if (!(v >= 0 && v <= 1)) throw new ModelError(`${label} must be within [0, 1], got ${pyRepr(value)}`);
+  if (!(v >= 0 && v <= 1)) throw new ModelError(`${label} must be within [0, 1], got ${pyFloat(v)}`);
 }
 
 function uniqueIds(items: unknown, kind: string): Set<string> {
@@ -225,7 +242,7 @@ function validateSettings(settings: unknown): void {
   number(get(settings, "link_length"), "link_length", 0, true);
   number(get(settings, "strain_tolerance"), "strain_tolerance", 0, true);
   number(get(settings, "residual_tolerance"), "residual_tolerance", 0, true);
-  number(get(settings, "max_iterations"), "max_iterations", 1);
+  number(get(settings, "max_iterations"), "max_iterations", 1, false, false, true);
   const site = get(settings, "site");
   number(get(site, "x"), "site x", 0, true);
   number(get(site, "y"), "site y", 0, true);
@@ -253,7 +270,7 @@ export function validate(model: unknown): asserts model is Model {
     for (const axis of ["x", "y", "z"]) number(p[axis], `Pillar ${pyRepr(p.id)} ${axis}`);
   }
   for (const c of model.chains as Obj[]) {
-    number(c.slack_ratio, `Chain ${pyRepr(c.id)} slack_ratio`, 1.0);
+    number(c.slack_ratio, `Chain ${pyRepr(c.id)} slack_ratio`, 1.0, false, true);
     validateAnchor(c.start, c.id as string, "start", pillarIds, chainIds);
     validateAnchor(c.end, c.id as string, "end", pillarIds, chainIds);
   }

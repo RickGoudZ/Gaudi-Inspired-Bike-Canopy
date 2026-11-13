@@ -70,8 +70,14 @@ describe("validate", () => {
   const bad = (mutate: (m: any) => void, message: string) => {
     const m = twoPillarModel();
     mutate(m);
-    expect(() => validate(m)).toThrow(ModelError);
-    expect(() => validate(m)).toThrow(message);
+    let err: unknown;
+    try {
+      validate(m);
+    } catch (e) {
+      err = e;
+    }
+    expect(err).toBeInstanceOf(ModelError);
+    expect((err as Error).message).toBe(message);
   };
 
   it("accepts a good model", () => {
@@ -92,7 +98,7 @@ describe("validate", () => {
   it("duplicate id", () =>
     bad((m) => m.pillars.push({ id: "P1", x: 1, y: 1, z: 0 }), "Duplicate id 'P1' in pillars"));
   it("slack < 1.0", () =>
-    bad((m) => (m.chains[0].slack_ratio = 0.9), "Chain 'A' slack_ratio must be >= 1, got 0.9"));
+    bad((m) => (m.chains[0].slack_ratio = 0.9), "Chain 'A' slack_ratio must be >= 1.0, got 0.9"));
   it("at outside [0, 1]", () =>
     bad((m) => {
       m.chains.push({ id: "B", start: { pillar: "P1" }, end: { chain: "A", at: 1.5 }, slack_ratio: 1.1 });
@@ -114,7 +120,9 @@ describe("validate", () => {
   it("settings missing", () =>
     bad((m) => delete m.settings.link_length, "settings is missing 'link_length'"));
   it("non-positive link length", () =>
-    bad((m) => (m.settings.link_length = 0), "link_length must be > 0, got 0"));
+    bad((m) => (m.settings.link_length = 0), "link_length must be > 0, got 0.0"));
+  it("max_iterations is an int field", () =>
+    bad((m) => (m.settings.max_iterations = 0), "max_iterations must be >= 1, got 0"));
   it("non-finite number", () =>
     bad((m) => (m.pillars[0].x = "a"), "Pillar 'P1' x must be a finite number, got 'a'"));
   it("weight unknown chain", () =>
