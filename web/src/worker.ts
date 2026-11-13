@@ -16,6 +16,7 @@ const queue: ToWorker[] = [];
 let looping = false;
 let lastPost = 0;
 let lastState: string | null = null;
+let lastShape: Frame["shape"] = null;
 
 const ctx = self as unknown as {
   postMessage(m: FromWorker): void;
@@ -25,6 +26,7 @@ const ctx = self as unknown as {
 function post(frame: Frame): void {
   lastPost = performance.now();
   lastState = frame.state;
+  if (frame.shape) lastShape = frame.shape;
   ctx.postMessage({ type: "frame", frame });
 }
 
@@ -47,10 +49,21 @@ function drain(): void {
   flushDrag();
 }
 
+/** Any failure (not only ModelError) ends up as an invalid frame; the last shape stays visible but is not exportable. */
+function fail(e: unknown): void {
+  post({ state: "invalid", shape: lastShape, status: null, checks: null, error: e instanceof Error ? e.message : String(e) });
+}
+
 function loop(): void {
   looping = false;
-  drain();
-  const frame = session.tick(12);
+  let frame: Frame;
+  try {
+    drain();
+    frame = session.tick(12);
+  } catch (e) {
+    fail(e);
+    return;
+  }
   // A finished draft waits for endDrag; do not spin on it.
   const running = (frame.state === "settling" || frame.state === "verifying") && !(frame.draft && frame.status?.done);
   if (frame.state !== lastState || !running || performance.now() - lastPost >= FRAME_INTERVAL_MS) post(frame);
@@ -64,6 +77,10 @@ function schedule(): void {
 }
 
 ctx.onmessage = (e) => {
-  queue.push(e.data);
-  schedule();
+  try {
+    queue.push(e.data);
+    schedule();
+  } catch (err) {
+    fail(err);
+  }
 };

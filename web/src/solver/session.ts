@@ -1,7 +1,7 @@
 // Live solve session: owns the network and relaxer, DOM-free so it runs in Node tests and in the worker.
-import { discretise } from "./discretise";
+import { discretise, linkCount } from "./discretise";
 import type { Network } from "./discretise";
-import { ModelError, validate } from "./model";
+import { ModelError, chainOrder, validate } from "./model";
 import { Relaxer, inverted, remapPositions } from "./relax";
 import type { Status } from "./relax";
 import { runChecks } from "./checks";
@@ -23,6 +23,35 @@ export interface Frame {
 export type PillarPositions = Record<string, { x: number; y: number; z: number }>;
 
 const CHUNK = 20; // iterations between clock checks
+export const MAX_LINKS = 20000;
+
+type V3 = [number, number, number];
+
+/** Link count discretise() would produce, from straight anchor-to-anchor spans (no allocation). Call after validate(). */
+export function estimateLinks(m: Model): number {
+  const L = m.settings.link_length;
+  const pillars = new Map<string, V3>(m.pillars.map((p) => [p.id, [p.x, p.y, p.z]]));
+  const ends = new Map<string, [V3, V3]>();
+  let total = 0;
+  const at = (a: Model["chains"][number]["start"]): V3 => {
+    if ("pillar" in a) return pillars.get(a.pillar)!;
+    const [p, q] = ends.get(a.chain)!;
+    return [p[0] + (q[0] - p[0]) * a.at, p[1] + (q[1] - p[1]) * a.at, p[2] + (q[2] - p[2]) * a.at];
+  };
+  for (const c of chainOrder(m)) {
+    const a = at(c.start), b = at(c.end);
+    ends.set(c.id, [a, b]);
+    total += linkCount(c.slack_ratio, Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), L);
+  }
+  return total;
+}
+
+function checkDensity(m: Model): void {
+  const n = estimateLinks(m);
+  if (!(n <= MAX_LINKS)) {
+    throw new ModelError(`Model too dense: about ${Number.isFinite(n) ? n : "infinite"} links (limit ${MAX_LINKS}). Increase the link length.`);
+  }
+}
 
 export class SolveSession {
   private model: Model | null = null;
@@ -57,6 +86,7 @@ export class SolveSession {
         this.state = "idle";
         return;
       }
+      checkDensity(m);
       const net = discretise(m);
       let X: Float64Array | undefined;
       let tension: Float64Array | undefined;
@@ -87,12 +117,15 @@ export class SolveSession {
     // Same slack, about half the links: the live preview settles much faster.
     const dm: Model = { ...this.model, settings: { ...this.model.settings, link_length: L } };
     try {
+      checkDensity(dm);
       const net = discretise(dm);
       this.draftRelaxer = new Relaxer(net, dm.settings, remapPositions(net, this.net, this.relaxer.X));
       this.draftNet = net;
       this.state = "settling";
     } catch (e) {
       if (!(e instanceof ModelError)) throw e;
+      this.error = e.message;
+      this.state = "invalid";
     }
   }
 

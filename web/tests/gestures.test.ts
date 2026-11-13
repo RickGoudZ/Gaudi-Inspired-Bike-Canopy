@@ -75,6 +75,32 @@ describe("pillar drag", () => {
     expect(undoCount(r.store)).toBe(3); // nothing from the failed drag
   });
 
+  it("a 1 px wobble neither moves the pillar nor starts a solver drag", () => {
+    const r = rig();
+    const before = r.store.model;
+    r.setHit((x) => (x === 50 ? { kind: "pillar", id: "P2" } : null));
+    r.ev("pointerdown", 50, 0);
+    r.ev("pointermove", 51, 0);
+    r.ev("pointermove", 50, 1, { shiftKey: true });
+    expect(r.store.model).toBe(before);
+    expect(r.calls).not.toContain("begin");
+    r.ev("pointerup", 51, 0);
+    expect(r.store.model.pillars[1]).toMatchObject({ x: 5, y: 0, z: 3 });
+    expect(r.calls.some((c) => c === "begin" || c.startsWith("drag:"))).toBe(false);
+  });
+
+  it("a 10 px move keeps the grab offset; snap applies to the pillar, not the cursor", () => {
+    const r = rig();
+    r.setHit((x) => (x >= 48 && x <= 52 ? { kind: "pillar", id: "P2" } : null));
+    r.ev("pointerdown", 52, 0); // grabbed 0.2 m right of the centre (pillar at 5.0)
+    r.ev("pointermove", 62, 0); // cursor 6.2, pillar 6.0
+    expect(r.store.model.pillars[1].x).toBe(6);
+    r.ev("pointermove", 64, 0); // cursor 6.4 -> pillar 6.2 -> 6.0 (snapping the raw cursor would give 6.5)
+    expect(r.store.model.pillars[1].x).toBe(6);
+    expect(r.calls).toContain("begin");
+    r.ev("pointerup", 64, 0);
+  });
+
   it("shift drag changes z only, 1 px = 0.02 m, clamped at 0", () => {
     const r = rig();
     r.setHit((x) => (x === 50 ? { kind: "pillar", id: "P2" } : null));

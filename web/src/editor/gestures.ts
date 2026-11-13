@@ -28,7 +28,7 @@ export interface GestureEvent {
 
 type State =
   | { kind: "idle" }
-  | { kind: "draggingPillar"; id: string; startModel: Model; startX: number; startY: number; startZ: number; downY: number; begun: boolean }
+  | { kind: "draggingPillar"; id: string; startModel: Model; startX: number; startY: number; startZ: number; downX: number; downY: number; grabDX: number; grabDY: number; begun: boolean }
   | { kind: "drawingChain"; from: string }
   | { kind: "draggingChainEnd"; chain: string; end: "start" | "end" }
   | { kind: "draggingCrown"; chain: string; downY: number; startSlack: number }
@@ -125,7 +125,11 @@ export class Gestures {
         return;
       }
       const p = this.model.pillars.find((q) => q.id === hit.id)!;
-      this.state = { kind: "draggingPillar", id: p.id, startModel: this.model, startX: p.x, startY: p.y, startZ: p.z, downY: y, begun: false };
+      const g0 = this.view.groundPoint(x, y);
+      this.state = {
+        kind: "draggingPillar", id: p.id, startModel: this.model, startX: p.x, startY: p.y, startZ: p.z,
+        downX: x, downY: y, grabDX: g0 ? p.x - g0.x : 0, grabDY: g0 ? p.y - g0.y : 0, begun: false,
+      };
       this.store.beginGesture();
       this.view.setOrbitEnabled(false);
     } else if (hit.kind === "chain") {
@@ -178,6 +182,7 @@ export class Gestures {
       case "draggingPillar": {
         const cur = this.model.pillars.find((p) => p.id === s.id)!;
         if (!s.begun) {
+          if (Math.hypot(x - s.downX, y - s.downY) <= CLICK_PX) return; // a wobble while clicking is not a drag
           s.begun = true;
           this.pillarDragging = true;
           this.solver.beginDrag();
@@ -190,8 +195,8 @@ export class Gestures {
         } else {
           const g = this.view.groundPoint(x, y);
           if (!g) return;
-          nx = this.snapV(g.x);
-          ny = this.snapV(g.y);
+          nx = this.snapV(g.x + s.grabDX); // the pillar keeps its offset from where it was grabbed
+          ny = this.snapV(g.y + s.grabDY);
           nz = cur.z;
         }
         if (this.model.pillars.some((p) => p.id !== s.id && p.x === nx && p.y === ny && p.z === nz)) {

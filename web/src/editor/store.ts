@@ -131,13 +131,7 @@ export class Store {
       this.notify();
       return false;
     }
-    this.model = deepFreeze(loaded);
-    this.undoStack = [];
-    this.redoStack = [];
-    this.gesture = null;
-    this.error = null;
-    this.pruneSelection();
-    this.notify();
+    this.commit(loaded); // a normal edit: undo brings the previous model back
     return true;
   }
 

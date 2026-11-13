@@ -239,7 +239,7 @@ describe("open / save / new", () => {
     }
   });
 
-  it("save then open round trips and resets undo", () => {
+  it("save then open round trips", () => {
     const s = twoPillars();
     s.apply({ type: "addChain", start: { pillar: "P1" }, end: { pillar: "P2" } });
     const text = s.save();
@@ -248,7 +248,21 @@ describe("open / save / new", () => {
     expect(t.open(text)).toBe(true);
     expect(t.error).toBeNull();
     expect(t.save()).toBe(text);
+  });
+
+  it("open is undoable and clears redo", () => {
+    const text = twoPillars().save();
+    const t = new Store();
+    t.apply({ type: "addPillar", x: 1, y: 1 });
+    t.apply({ type: "addPillar", x: 2, y: 2 });
+    t.undo(); // leaves something on the redo stack
+    const before = t.save();
+    expect(t.open(text)).toBe(true);
+    t.redo();
+    expect(t.save()).toBe(text); // redo was cleared
     t.undo();
+    expect(t.save()).toBe(before);
+    t.redo();
     expect(t.save()).toBe(text);
   });
 

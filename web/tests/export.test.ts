@@ -5,7 +5,7 @@ import { discretise, solve, inverted } from "../src/solver";
 import type { Shape } from "../src/solver";
 import { toObj } from "../src/export/obj";
 import { toStl } from "../src/export/stl";
-import { toCsv } from "../src/export/csv";
+import { csvField, toCsv } from "../src/export/csv";
 
 function shapeOf(name: string): Shape {
   const m = JSON.parse(readFileSync(join(__dirname, "fixtures", `${name}.json`), "utf-8")).model;
@@ -116,5 +116,30 @@ describe("toCsv", () => {
   });
   it("empty has headers only", () => {
     expect(toCsv(empty())).toEqual({ nodes: "id,x,y,z\n", links: "id,a,b,chain,tension\n" });
+  });
+});
+
+describe("export hardening", () => {
+  const hostile = (id: string): Shape => ({
+    X: new Float64Array([0, 0, 0, 1, 0, 0]), links: Int32Array.from([0, 1]), chainNodes: { [id]: Int32Array.from([0, 1]) },
+    tension: new Float64Array([1]), taut: [], junctions: [],
+  });
+  it("csvField quotes, doubles quotes and defuses formulas", () => {
+    expect(csvField("plain")).toBe("plain");
+    expect(csvField("a,b")).toBe('"a,b"');
+    expect(csvField('say "hi"')).toBe('"say ""hi"""');
+    expect(csvField("a\nb")).toBe('"a\nb"');
+    expect(csvField("a\rb")).toBe('"a\rb"');
+    for (const lead of ["=", "+", "-", "@", "\t"]) expect(csvField(lead + "x")).toBe("'" + lead + "x");
+    expect(csvField("=A,1")).toBe('"\'=A,1"');
+  });
+  it("toCsv escapes the chain id column", () => {
+    const { links } = toCsv(hostile('=HYPERLINK("x",1)'));
+    expect(links.split("\n")[1]).toBe('0,0,1,"\'=HYPERLINK(""x"",1)",1');
+  });
+  it("toObj keeps o names to one token", () => {
+    const o = toObj(hostile("C 1\tx\ny\u0007"));
+    expect(o.split("\n").filter((l) => l.startsWith("o "))).toEqual(["o C_1_x_y_"]);
+    expect(o.split("\n").filter((l) => l.startsWith("l "))).toHaveLength(1);
   });
 });

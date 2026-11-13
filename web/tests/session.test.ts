@@ -5,6 +5,7 @@ import { discretise, newModel, solve, inverted, validate, ModelError } from "../
 import type { Model } from "../src/solver";
 import { SolveSession } from "../src/solver/session";
 import type { Frame } from "../src/solver/session";
+import { MAX_LINKS, estimateLinks } from "../src/solver/session";
 
 const fixture = (n: string) => JSON.parse(readFileSync(join(__dirname, "fixtures", `${n}.json`), "utf-8"));
 const single = (): Model => fixture("single").model;
@@ -146,5 +147,41 @@ describe("SolveSession", () => {
     const f = settle(s);
     expect(f.shape!.junctions.length).toBeGreaterThan(0);
     expect(f.shape!.junctions[0].pairs.length).toBeGreaterThan(0);
+  });
+});
+
+describe("link cap", () => {
+  const dense = (): Model => {
+    const m = single();
+    m.settings.link_length = 0.0001; // about 57500 links
+    return m;
+  };
+  it("a fresh session reports invalid and never allocates the network", () => {
+    const m = dense();
+    expect(estimateLinks(m)).toBeGreaterThan(MAX_LINKS);
+    const s = new SolveSession();
+    s.setModel(m);
+    const f = s.tick(50);
+    expect(f).toMatchObject({ state: "invalid", shape: null });
+    expect(f.error).toMatch(/^Model too dense: about \d+ links \(limit 20000\)\. Increase the link length\.$/);
+    const inner = s as unknown as { net: unknown; relaxer: unknown };
+    expect(inner.net).toBeNull();
+    expect(inner.relaxer).toBeNull();
+  });
+  it("keeps the previous shape when a later model is too dense", () => {
+    const s = new SolveSession();
+    s.setModel(single());
+    const good = settle(s);
+    expect(good.state).toBe("converged");
+    s.setModel(dense());
+    const f = s.tick(50);
+    expect(f.state).toBe("invalid");
+    expect(f.shape).not.toBeNull();
+  });
+  it("the estimate matches the real link count", () => {
+    for (const n of ["single", "crossing", "three_way", "anchored_rib"]) {
+      const m = fixture(n).model as Model;
+      expect(estimateLinks(m)).toBe(discretise(m).links.length / 2);
+    }
   });
 });

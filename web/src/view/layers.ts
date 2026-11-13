@@ -18,10 +18,21 @@ export function buildSite(site: { x: number; y: number }): Line {
   return l;
 }
 
+export const MAX_GRID_LINES = 400;
+
+/** Grid spacing: 0.5 m, coarsened in steps of 0.5 m so no axis gets more than MAX_GRID_LINES lines. */
+export function gridStep(site: { x: number; y: number }): number {
+  const longest = Math.max(site.x, site.y);
+  if (!(longest > 0) || !Number.isFinite(longest)) return GRID_STEP;
+  const needed = longest / (MAX_GRID_LINES - 1);
+  return Math.max(GRID_STEP, Math.ceil(needed / GRID_STEP - 1e-9) * GRID_STEP);
+}
+
 export function buildGrid(site: { x: number; y: number }): LineSegments {
   const pts: number[] = [];
-  for (let x = 0; x <= site.x + 1e-9; x += GRID_STEP) pts.push(x, 0, 0, x, site.y, 0);
-  for (let y = 0; y <= site.y + 1e-9; y += GRID_STEP) pts.push(0, y, 0, site.x, y, 0);
+  const step = gridStep(site);
+  for (let x = 0; x <= site.x + 1e-9; x += step) pts.push(x, 0, 0, x, site.y, 0);
+  for (let y = 0; y <= site.y + 1e-9; y += step) pts.push(0, y, 0, site.x, y, 0);
   const g = new BufferGeometry();
   g.setAttribute("position", new Float32BufferAttribute(pts, 3));
   return new LineSegments(g, new LineBasicMaterial({ color: 0xe2e2e2 }));

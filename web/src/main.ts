@@ -33,7 +33,7 @@ client.setModel(store.model);
 const $ = (id: string): HTMLElement => document.getElementById(id)!;
 mountBanner($("banner"), store, client);
 mountPanel($("selected"), store, client);
-mountChecks($("checks"), client);
+mountChecks($("checks"), client, store);
 mountSettings($("settings"), store);
 mountToolbar($("toolbar"), store, view, gestures, client, mountFiles(store));
 

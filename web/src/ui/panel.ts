@@ -34,7 +34,7 @@ export function mountPanel(el: HTMLElement, store: Store, client: SolverClient):
       const slack = frame?.checks?.solvedSlack[id];
       body.append(
         field("slack ratio", numberField(chain.slack_ratio, (v) => store.apply({ type: "setSlack", chain: id, slack: v }))),
-        ro("links", nodes ? String(nodes.length - 1) : "–"),
+        ro("links", frame?.draft ? "—" : nodes ? String(nodes.length - 1) : "–"),
         ro("solved slack", slack !== undefined ? slack.toFixed(3) : "–"),
       );
     } else if (weight) {

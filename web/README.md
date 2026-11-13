@@ -64,3 +64,11 @@ then run `python -m pytest tests/test_fixtures.py` and `npm test`. Never edit a 
 ## Deployment
 
 `.github/workflows/web.yml` tests and builds on every push and pull request, and deploys `web/dist` to GitHub Pages on pushes to `main`. The production build uses the base path `/Gaudi-Inspired-Bike-Canopy/`; `npm run dev` serves at `/`.
+
+## Deploying
+
+One-time GitHub setting: Settings → Pages → Source = GitHub Actions. After that, every push to `main` builds and deploys the site (`.github/workflows/web.yml`).
+
+## Perf test
+
+The slow roof timing test is skipped unless `PERF` or `CI` is set. In PowerShell: `$env:PERF=1; npm test`. In bash: `PERF=1 npm test`.
