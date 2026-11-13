@@ -1,3 +1,4 @@
+import { Gestures } from "./editor/gestures";
 import { Store } from "./editor/store";
 import { autosave, restore } from "./editor/persist";
 import { dumps } from "./solver/model";
@@ -10,11 +11,19 @@ store.open(dumps(restore())); // through the store so the model is frozen
 const client = new SolverClient();
 const view = new View(app, store);
 
+const gestures = new Gestures(view, store, client);
+
 store.subscribe((m) => {
-  client.setModel(m);
+  if (!gestures.pillarDragging) client.setModel(m);
   autosave(m);
 });
 client.onFrame((f) => view.showFrame(f));
 client.setModel(store.model);
 
-(window as unknown as { gaudi: unknown }).gaudi = { store, view, client };
+for (const t of ["pointerdown", "pointermove", "pointerup"] as const) {
+  app.addEventListener(t, (e) => gestures.handle(e));
+}
+app.addEventListener("wheel", (e) => gestures.handle(e), { passive: false });
+window.addEventListener("keydown", (e) => gestures.handle(e));
+
+(window as unknown as { gaudi: unknown }).gaudi = { store, view, client, gestures };

@@ -75,6 +75,19 @@ export class Store {
     return true;
   }
 
+  /** Show (or clear) a message in the error banner. */
+  setError(msg: string | null): void {
+    this.error = msg;
+    this.notify();
+  }
+
+  /** Change the selection without an undo entry. */
+  select(ids: string[]): void {
+    this.selection = [...ids];
+    this.pruneSelection();
+    this.notify();
+  }
+
   beginGesture(): void {
     this.gesture = this.model; // committed models are frozen, so no copy is needed
   }

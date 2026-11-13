@@ -1,5 +1,5 @@
 import {
-  Color, Group, LineBasicMaterial, Mesh, PerspectiveCamera, Plane, Raycaster, Scene, Vector2, Vector3, WebGLRenderer,
+  BufferGeometry, Color, Group, Line, LineBasicMaterial, LineDashedMaterial, Mesh, PerspectiveCamera, Plane, Raycaster, Scene, Vector2, Vector3, WebGLRenderer,
 } from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import type { Store } from "../editor/store";
@@ -65,6 +65,7 @@ export class View {
   private unsub: () => void;
   private ro: ResizeObserver;
   private orbitAllowed = true;
+  private rubber: Line | null = null;
   private listeners: [string, EventListener | EventListenerOrEventListenerObject | ((e: never) => void), (boolean | AddEventListenerOptions)?][] = [];
   private onControlsChange = (): void => this.requestRender();
 
@@ -140,6 +141,26 @@ export class View {
     this.pill.remove();
     this.tip.remove();
     this.renderer.dispose();
+  }
+
+  /** Which view the point is over, or null. */
+  viewNameAt(clientX: number, clientY: number): ViewName | null {
+    return this.viewAt(clientX, clientY)?.name ?? null;
+  }
+
+  /** Dashed line from `from` to `to` (world coordinates) while drawing a chain; null clears it. */
+  setRubberBand(from: [number, number, number] | null, to?: [number, number, number]): void {
+    if (!this.rubber) {
+      this.rubber = new Line(new BufferGeometry(), new LineDashedMaterial({ color: 0x444444, dashSize: 0.2, gapSize: 0.1 }));
+      this.rubber.frustumCulled = false;
+      this.scene.add(this.rubber);
+    }
+    this.rubber.visible = from !== null && to !== undefined;
+    if (from && to) {
+      this.rubber.geometry.setFromPoints([new Vector3(...from), new Vector3(...to)]);
+      this.rubber.computeLineDistances();
+    }
+    this.requestRender();
   }
 
   /** Task 9 turns this off while it drags a pillar in the 3D view. */
