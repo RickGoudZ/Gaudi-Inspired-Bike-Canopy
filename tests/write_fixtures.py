@@ -58,7 +58,7 @@ def _crossing():
 
 def _weighted():
     m = _single()
-    m["point_weights"] = [{"id": "W1", "chain": "C1", "at": 0.25, "magnitude": 20}]
+    m["point_weights"] = [{"id": "W1", "chain": "C1", "at": 0.25, "magnitude": 20.0}]
     return m
 
 
