@@ -20,7 +20,12 @@ store.subscribe((m) => {
 client.onFrame((f) => view.showFrame(f));
 client.setModel(store.model);
 
-for (const t of ["pointerdown", "pointermove", "pointerup"] as const) {
+app.addEventListener("pointerdown", (e) => {
+  gestures.handle(e);
+  // Keep receiving moves and the release even outside the container.
+  if (gestures.active) try { app.setPointerCapture(e.pointerId); } catch { /* pointer already gone */ }
+});
+for (const t of ["pointermove", "pointerup", "pointercancel", "lostpointercapture"] as const) {
   app.addEventListener(t, (e) => gestures.handle(e));
 }
 app.addEventListener("wheel", (e) => gestures.handle(e), { passive: false });

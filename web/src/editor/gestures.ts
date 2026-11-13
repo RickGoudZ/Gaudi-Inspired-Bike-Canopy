@@ -28,7 +28,7 @@ export interface GestureEvent {
 
 type State =
   | { kind: "idle" }
-  | { kind: "draggingPillar"; id: string; startModel: Model; startX: number; startY: number; startZ: number; downY: number }
+  | { kind: "draggingPillar"; id: string; startModel: Model; startX: number; startY: number; startZ: number; downY: number; begun: boolean }
   | { kind: "drawingChain"; from: string }
   | { kind: "draggingChainEnd"; chain: string; end: "start" | "end" }
   | { kind: "draggingCrown"; chain: string; downY: number; startSlack: number }
@@ -41,12 +41,23 @@ const GRID = 0.5;
 const Z_PER_PX = 0.02;
 const SLACK_PER_PX = 0.002;
 const WHEEL_SLACK = 0.005;
+const END_TOL = 0.05;
+
+/** Which end of a chain a pick position `at` (0..1) refers to, within tolerance. */
+export function endForAt(at: number): "start" | "end" | null {
+  if (at <= END_TOL) return "start";
+  if (at >= 1 - END_TOL) return "end";
+  return null;
+}
 
 export class Gestures {
   snap = true;
   state: State = { kind: "idle" };
   private down: { x: number; y: number; t: number; plan: boolean; junction: [string, string][] | null } | null = null;
   private weightArmed = false;
+  get active(): boolean {
+    return this.state.kind !== "idle";
+  }
   /** True from pillar pointerdown until the release is settled; main.ts skips setModel meanwhile (the drag session owns the solver). */
   pillarDragging = false;
 
@@ -63,6 +74,8 @@ export class Gestures {
       case "pointerdown": return this.onDown(e);
       case "pointermove": return this.onMove(e);
       case "pointerup": return this.onUp(e);
+      case "pointercancel":
+      case "lostpointercapture": return this.cancel();
       case "wheel": return this.onWheel(e);
       case "keydown": return this.onKey(e);
     }
@@ -77,7 +90,9 @@ export class Gestures {
   }
 
   private onDown(e: GestureEvent): void {
-    if ((e.button ?? 0) !== 0 || this.weightArmed || this.state.kind !== "idle") return;
+    if ((e.button ?? 0) !== 0 || this.weightArmed) return;
+    this.cancel(); // a stale gesture (lost pointerup) must never swallow a new press
+    const ctrl = !!(e.ctrlKey || e.metaKey);
     const x = e.clientX ?? 0, y = e.clientY ?? 0;
     const hit = this.view.pick(x, y);
     this.down = {
@@ -91,25 +106,39 @@ export class Gestures {
     }
     if (hit.kind === "pillar") {
       this.store.select([hit.id]);
-      if (e.ctrlKey) {
+      if (ctrl) {
         this.state = { kind: "drawingChain", from: hit.id };
         this.view.setOrbitEnabled(false);
         return;
       }
       const p = this.model.pillars.find((q) => q.id === hit.id)!;
-      this.state = { kind: "draggingPillar", id: p.id, startModel: this.model, startX: p.x, startY: p.y, startZ: p.z, downY: y };
-      this.pillarDragging = true;
+      this.state = { kind: "draggingPillar", id: p.id, startModel: this.model, startX: p.x, startY: p.y, startZ: p.z, downY: y, begun: false };
       this.store.beginGesture();
-      this.solver.beginDrag();
       this.view.setOrbitEnabled(false);
     } else if (hit.kind === "chain") {
       this.store.select([hit.id]);
-      if (e.ctrlKey && (hit.at === 0 || hit.at === 1)) {
+      const end = endForAt(hit.at);
+      if (ctrl && end) {
         const c = this.model.chains.find((q) => q.id === hit.id);
-        const end = hit.at === 0 ? "start" : "end";
         if (c && "chain" in c[end]) {
           this.state = { kind: "draggingChainEnd", chain: c.id, end };
           this.view.setOrbitEnabled(false);
+        }
+      }
+    } else if (hit.kind === "junction" && ctrl) {
+      for (const [a, b] of hit.pairs) {
+        for (const [id, other] of [[a, b], [b, a]]) {
+          const c = this.model.chains.find((q) => q.id === id);
+          if (!c) continue;
+          for (const end of ["end", "start"] as const) {
+            const anc = c[end];
+            if ("chain" in anc && anc.chain === other) {
+              this.state = { kind: "draggingChainEnd", chain: id, end };
+              this.down = null;
+              this.view.setOrbitEnabled(false);
+              return;
+            }
+          }
         }
       }
     } else if (hit.kind === "crown") {
@@ -135,6 +164,11 @@ export class Gestures {
     switch (s.kind) {
       case "draggingPillar": {
         const cur = this.model.pillars.find((p) => p.id === s.id)!;
+        if (!s.begun) {
+          s.begun = true;
+          this.pillarDragging = true;
+          this.solver.beginDrag();
+        }
         let nx: number, ny: number, nz: number;
         if (e.shiftKey) {
           nx = cur.x;
@@ -146,6 +180,10 @@ export class Gestures {
           nx = this.snapV(g.x);
           ny = this.snapV(g.y);
           nz = cur.z;
+        }
+        if (this.model.pillars.some((p) => p.id !== s.id && p.x === nx && p.y === ny && p.z === nz)) {
+          this.store.setError("Two pillars cannot share a spot");
+          return;
         }
         if (this.store.apply({ type: "movePillar", id: s.id, x: nx, y: ny, z: nz })) {
           this.solver.drag({ [s.id]: { x: nx, y: ny, z: nz } });
@@ -203,7 +241,13 @@ export class Gestures {
       }
       case "draggingChainEnd": {
         const hit = this.view.pick(x, y);
-        if (hit?.kind === "pillar") {
+        const own = this.model.chains.find((q) => q.id === s.chain);
+        const otherAnchor = own ? own[s.end === "start" ? "end" : "start"] : null;
+        if (hit?.kind === "chain" && hit.id === s.chain) {
+          this.store.setError(`Chain ${s.chain} cannot hang on itself`);
+        } else if (hit?.kind === "chain" && otherAnchor && "chain" in otherAnchor && otherAnchor.chain === hit.id) {
+          this.store.setError(`Chain ${s.chain} already hangs on ${hit.id} at its other end`);
+        } else if (hit?.kind === "pillar") {
           this.store.apply({ type: "setAnchor", chain: s.chain, end: s.end, anchor: { pillar: hit.id } });
         } else if (hit?.kind === "chain" && hit.id !== s.chain) {
           this.store.apply({ type: "setAnchor", chain: s.chain, end: s.end, anchor: { chain: hit.id, at: hit.at } });
@@ -232,6 +276,11 @@ export class Gestures {
 
   private releasePillar(s: Extract<State, { kind: "draggingPillar" }>): void {
     const startModel = s.startModel;
+    if (!s.begun) {
+      this.store.endGesture();
+      this.view.setOrbitEnabled(true);
+      return;
+    }
     let failure: string | null = null;
     try {
       const fixed = keepLengthOnRelease(startModel, this.model);
@@ -283,7 +332,41 @@ export class Gestures {
     }
   }
 
+  /** End whatever gesture is running, like a release (pillar drags revert to the start). */
+  cancel(): void {
+    const s = this.state;
+    this.state = { kind: "idle" };
+    this.down = null;
+    const armed = this.weightArmed;
+    this.weightArmed = false;
+    switch (s.kind) {
+      case "draggingPillar":
+        this.store.apply({ type: "movePillar", id: s.id, x: s.startX, y: s.startY, z: s.startZ });
+        this.store.endGesture();
+        if (s.begun) {
+          this.pillarDragging = false;
+          this.solver.endDrag(this.model);
+        }
+        this.view.setOrbitEnabled(true);
+        return;
+      case "drawingChain":
+        this.view.setRubberBand?.(null);
+        this.view.setOrbitEnabled(true);
+        return;
+      case "draggingChainEnd":
+        this.view.setOrbitEnabled(true);
+        return;
+      case "draggingCrown":
+      case "draggingWeight":
+        this.store.endGesture();
+        this.view.setOrbitEnabled(true);
+        return;
+    }
+    if (armed) this.view.setOrbitEnabled(true);
+  }
+
   private onKey(e: GestureEvent): void {
+    if (this.state.kind !== "idle") return;
     const tag = (e.target as { tagName?: string } | null | undefined)?.tagName?.toUpperCase();
     if (tag === "INPUT" || tag === "TEXTAREA") return;
     const key = e.key ?? "";

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Gestures, type GestureEvent, type SolverLike, type ViewLike } from "../src/editor/gestures";
+import { Gestures, endForAt, type GestureEvent, type SolverLike, type ViewLike } from "../src/editor/gestures";
 import { Store } from "../src/editor/store";
 import type { Hit } from "../src/view/scene";
 
@@ -50,7 +50,7 @@ describe("pillar drag", () => {
     r.ev("pointermove", 62, 3); // 6.2, 0.3 -> 6.0, 0.5
     expect(r.store.model.pillars[1]).toMatchObject({ x: 6, y: 0.5, z: 3 });
     r.ev("pointerup", 62, 3);
-    expect(r.calls.slice(0, 2)).toEqual(["begin", "orbit:false"]);
+    expect(r.calls.slice(0, 2)).toEqual(["orbit:false", "begin"]);
     expect(r.calls.some((c) => c.startsWith("drag:"))).toBe(true);
     expect(r.calls.slice(-2)).toEqual(["end", "orbit:true"]);
     const c = r.store.model.chains[0];
@@ -269,5 +269,144 @@ describe("store additions", () => {
     expect(n).toBe(2);
     s.undo();
     expect(s.model.pillars).toHaveLength(0);
+  });
+});
+
+describe("review fixes", () => {
+  it("a stale gesture never hijacks a new press (ids not P1/P2, history holds old ids)", () => {
+    const r = rig();
+    r.setHit((x) => (x === 0 ? { kind: "pillar", id: "P1" } : null));
+    r.ev("pointerdown", 0, 0, { ctrlKey: true }); // pointerup is lost
+    r.store.newModel();
+    r.store.apply({ type: "addPillar", x: 2, y: 20, z: 3 });
+    r.store.apply({ type: "addPillar", x: 12, y: 20, z: 3 });
+    expect(r.store.model.pillars.map((p) => p.id)).toEqual(["P3", "P4"]);
+    r.setHit((x) => (x === 20 ? { kind: "pillar", id: "P3" } : x === 120 ? { kind: "pillar", id: "P4" } : null));
+    r.ev("pointerdown", 20, 200, { ctrlKey: true });
+    r.ev("pointermove", 60, 200);
+    r.ev("pointerup", 120, 200);
+    expect(r.store.error).toBeNull();
+    expect(r.store.model.chains).toMatchObject([{ start: { pillar: "P3" }, end: { pillar: "P4" } }]);
+  });
+
+  it("metaKey also draws a chain", () => {
+    const r = rig((s) => s.apply({ type: "addPillar", x: 0, y: 5, z: 3 }));
+    r.setHit((x) => (x === 0 ? { kind: "pillar", id: "P1" } : x === 99 ? { kind: "pillar", id: "P3" } : null));
+    r.ev("pointerdown", 0, 0, { metaKey: true });
+    r.ev("pointerup", 99, 0);
+    expect(r.store.model.chains).toHaveLength(2);
+  });
+
+  it("cancel reverts a pillar drag and restores everything", () => {
+    const r = rig();
+    r.setHit((x) => (x === 50 ? { kind: "pillar", id: "P2" } : null));
+    r.ev("pointerdown", 50, 0);
+    r.ev("pointermove", 80, 0);
+    r.g.handle({ type: "pointercancel" });
+    expect(r.store.model.pillars[1]).toMatchObject({ x: 5, y: 0, z: 3 });
+    expect(r.calls.slice(-2)).toEqual(["end", "orbit:true"]);
+    expect(r.g.pillarDragging).toBe(false);
+    expect(r.g.active).toBe(false);
+    expect(undoCount(r.store)).toBe(3);
+  });
+
+  it("cancel ends chain drawing, crown, weight, chain-end and armed weight drags", () => {
+    const r = rig((s) => {
+      s.apply({ type: "addWeight", chain: "C1", at: 0.5 });
+    });
+    r.setHit((x) => (x === 0 ? { kind: "pillar", id: "P1" } : x === 25 ? { kind: "crown", chain: "C1" } : x === 30 ? { kind: "weight", id: "W1" } : null));
+    r.ev("pointerdown", 0, 0, { ctrlKey: true });
+    r.ev("pointermove", 10, 10);
+    r.g.handle({ type: "lostpointercapture" });
+    expect(r.calls.slice(-2)).toEqual(["band:off", "orbit:true"]);
+    r.ev("pointerdown", 25, 100);
+    r.ev("pointermove", 25, 50);
+    r.g.cancel();
+    expect(r.g.active).toBe(false);
+    r.ev("pointerdown", 30, 0);
+    r.g.cancel();
+    expect(r.g.active).toBe(false);
+    r.g.startWeightDrag();
+    r.g.cancel();
+    r.setHit((x) => (x === 25 ? { kind: "chain", id: "C1", at: 0.5 } : null));
+    r.ev("pointerup", 25, 0); // no longer armed
+    expect(r.store.model.point_weights).toHaveLength(1);
+    expect(r.calls.at(-1)).toBe("orbit:true");
+  });
+
+  it("end tolerance helper", () => {
+    expect(endForAt(0)).toBe("start");
+    expect(endForAt(0.05)).toBe("start");
+    expect(endForAt(0.06)).toBeNull();
+    expect(endForAt(0.94)).toBeNull();
+    expect(endForAt(0.95)).toBe("end");
+    expect(endForAt(1)).toBe("end");
+  });
+
+  function hung() {
+    return rig((s) => {
+      s.apply({ type: "addPillar", x: 2, y: 5, z: 3 });
+      s.apply({ type: "addChain", start: { pillar: "P3" }, end: { chain: "C1", at: 0.5 } });
+    });
+  }
+
+  it("re-anchor starts from near-end picks and from the junction marker", () => {
+    const r = hung();
+    r.setHit((x) => (x === 1 ? { kind: "chain", id: "C2", at: 0.97 } : x === 40 ? { kind: "chain", id: "C1", at: 0.8 } : null));
+    r.ev("pointerdown", 1, 0, { ctrlKey: true });
+    r.ev("pointerup", 40, 0);
+    expect(r.store.model.chains[1].end).toEqual({ chain: "C1", at: 0.8 });
+    const j = hung();
+    j.setHit((x) => (x === 2 ? { kind: "junction", pairs: [["C2", "C1"]] } : x === 40 ? { kind: "chain", id: "C1", at: 0.3 } : null));
+    j.ev("pointerdown", 2, 0, { ctrlKey: true });
+    j.ev("pointerup", 40, 0);
+    expect(j.store.model.chains[1].end).toEqual({ chain: "C1", at: 0.3 });
+    expect(j.store.model.junction_optouts).toHaveLength(0);
+  });
+
+  it("re-anchor onto itself or the other end's chain is refused with a message", () => {
+    const r = hung();
+    r.setHit((x) => (x === 1 ? { kind: "chain", id: "C2", at: 1 } : x === 40 ? { kind: "chain", id: "C2", at: 0.5 } : null));
+    r.ev("pointerdown", 1, 0, { ctrlKey: true });
+    r.ev("pointerup", 40, 0);
+    expect(r.store.error).toBe("Chain C2 cannot hang on itself");
+    const q = rig((s) => {
+      s.apply({ type: "addChain", start: { pillar: "P1" }, end: { chain: "C1", at: 0.5 } });
+    });
+    q.setHit((x) => (x === 1 ? { kind: "chain", id: "C2", at: 1 } : x === 40 ? { kind: "chain", id: "C1", at: 0.2 } : null));
+    q.ev("pointerdown", 1, 0, { ctrlKey: true });
+    q.ev("pointerup", 40, 0);
+    expect(q.store.model.chains[1].end).toEqual({ chain: "C1", at: 0.2 }); // start is a pillar: fine
+  });
+
+  it("keys are ignored mid-gesture", () => {
+    const r = rig();
+    r.setHit((x) => (x === 50 ? { kind: "pillar", id: "P2" } : null));
+    r.ev("pointerdown", 50, 0);
+    r.ev("pointermove", 60, 0);
+    r.ev("keydown", 0, 0, { key: "Delete" });
+    r.ev("keydown", 0, 0, { key: "z", ctrlKey: true });
+    expect(r.store.model.pillars).toHaveLength(2);
+    expect(r.store.model.pillars[1].x).toBe(6);
+    r.g.cancel();
+  });
+
+  it("a plain click on a pillar does not touch the solver", () => {
+    const r = rig();
+    r.setHit((x) => (x === 50 ? { kind: "pillar", id: "P2" } : null));
+    r.ev("pointerdown", 50, 0);
+    r.ev("pointerup", 50, 0);
+    expect(r.calls).toEqual(["orbit:false", "orbit:true"]);
+    expect(r.store.selection).toEqual(["P2"]);
+  });
+
+  it("refuses to move a pillar onto another pillar", () => {
+    const r = rig();
+    r.setHit((x) => (x === 50 ? { kind: "pillar", id: "P2" } : null));
+    r.ev("pointerdown", 50, 0);
+    r.ev("pointermove", 0, 0);
+    expect(r.store.model.pillars[1].x).toBe(5);
+    expect(r.store.error).toBe("Two pillars cannot share a spot");
+    r.g.cancel();
   });
 });
