@@ -27,11 +27,14 @@ Brand credibility is not a goal: the simulation was never Blender's engine anywa
 - Same physics: the TypeScript solver matches the Python solver on shared test models.
 - Exports: model JSON, OBJ polylines, STL (tubes around the arch centrelines), CSV nodes/links.
 - Checks panel equal to DESIGN §5.3 (residual, strain, taut, clearance, inside site, warnings).
+- **Save and load**: *Save* (Ctrl+S) downloads the model JSON, *Open* (Ctrl+O, or drop a file on the page) loads one. The current model also autosaves to the browser after every change, so a refresh or crash loses nothing; *New* starts empty *(autosave: builder's call)*.
+- **Force layer**: optional colour layer showing each link's tension (in link weights), off by default, with the value on hover. Groundwork for the material step.
 
 **Non-goals (v1, but leave room)**
 - **Infill** (roof panels between arches, shapes, hole patterns). Later; computed on demand from a solved shape, not live. See §8.
 - **Material and thickness** checks (stress, buckling). Later; the solver already has link tensions. See §8.
-- Changing or removing the Blender add-on.
+- New features in the Blender add-on. Blender is frozen: it stays only as a second reader/writer of the model file.
+- A site outline other than a rectangle (would need a file version bump).
 - Multi-user editing, accounts, a server.
 
 **Anti-goals (would make it a failure even if it runs)**
@@ -45,7 +48,20 @@ Brand credibility is not a goal: the simulation was never Blender's engine anywa
 - Runs in a current desktop browser (Chrome, Edge, Firefox). No install for teammates.
 - Model file format v1 is the contract (ADR 0005). Any new field needs a version bump and migration.
 - Physics as DESIGN §5.2 incl. the ADR 0004 amendment: tension-only links, stored tension, momentum with kinetic-damping restarts, relative residual, taut rules.
-- Python solver stays the reference and keeps its tests (analytic catenary, convex reference).
+- Python solver stays the reference and keeps its tests (analytic catenary, convex reference). Physics changes land in Python first, then are ported to TypeScript and the fixtures regenerated.
+- Hosted publicly on GitHub Pages. Models are never uploaded; they live as JSON files on each person's machine and are shared by hand.
+
+## 3a. Team decisions from review (2026-11-13)
+- Builder becomes the main tool; Blender frozen.
+- Python is the physics reference.
+- Public GitHub Pages hosting.
+- STL is for printed/visual scale models, in real metres (scale in the slicer). Exports should also stay CAD-friendly (see §7.6, §8).
+- Deleting a pillar deletes its chains, no confirm; undo restores.
+- Defaults: pillar z = 0, chain slack 1.10, grid snap 0.5 m on, split view.
+- A small shape jump on drag release (junctions re-detected) is accepted.
+- Force colour layer in v1.
+- Site stays a rectangle.
+- Undo covers every change; one drag = one undo step.
 
 ## 4. Approaches considered
 
@@ -139,12 +155,17 @@ Like a real chain model: when a pillar or chain end is dragged, every chain keep
 - **OBJ**: inverted shape as polylines (as the Blender export).
 - **STL**: a closed tube around each link, radius setting (default 0.05 m *(builder's call)*). Purely visual/printing; no structural meaning yet.
 - **CSV**: nodes and links.
+- All geometry exports are in metres, Z up, so Rhino and other CAD tools open them at the right size.
 
 ## 8. Room for later (not built in v1)
 
 - **Material and thickness**: expose per-link tension from the worker now (cheap), so a later panel can turn force into stress (force ÷ section area) and check buckling per arch. Units would need introducing — today everything is in link weights (DESIGN §2), so this needs a real weight per metre of chain and a decision on how point weights map to kN.
 - **Infill**: a separate on-demand step that takes a converged inverted shape and generates panels between arches (surfaces, shapes, hole patterns), exported as STL/OBJ. Not live, never feeds back into the form. Needs its own design.
-- Fit-rise helper, chain-net generator, DXF export (from DESIGN §9 C).
+- **CAD exports**: DXF 3D polylines first; STEP or IGES with real member sections once the material step exists.
+- Fit-rise helper, chain-net generator (from DESIGN §9 C).
+
+## 8a. How it gets built
+Code is written by Claude agents: an Opus orchestrator (expert effort) owns the plan, reviews every task and merges; Sonnet agents implement individual tasks. The build plan must therefore be split into small, independent tasks, each with its own tests and a clear done-check, and must order them so parallel agents never edit the same files (solver port, editor, view and export can run side by side once the model types exist).
 
 ## 9. Verification
 - Vitest: parity fixtures (§7.5), model validation errors, JSON round trip, undo/redo of each gesture on the model state.
