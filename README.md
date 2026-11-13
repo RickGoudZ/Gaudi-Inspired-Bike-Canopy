@@ -2,7 +2,11 @@
 
 Hanging-chain form-finding for a Gaudí-inspired roof, in Blender 5.2. Hang chains from pillars, let them settle into pure tension, and flip the result into a pure-compression roof form. See [`DESIGN.md`](DESIGN.md), [`GLOSSARY.md`](GLOSSARY.md) and [`docs/adr/`](docs/adr/).
 
-## Install
+## Browser builder
+
+The main modelling tool is the browser builder in [`web/`](web/README.md): place pillars, hang chains, watch the shape settle, then save the model file or export OBJ, STL and CSV. It needs no install beyond `npm install` and `npm run dev`; see [`web/README.md`](web/README.md) for gestures and details.
+
+## Install (Blender add-on)
 
 ```bash
 python build_extension.py
@@ -36,6 +40,6 @@ python -m pytest tests
 ## Layout
 
 - `solver/`: pure Python and NumPy, no `bpy`. Model file, discretisation, relaxation, checks.
-- `blender_addon/`: the extension's front end. `build_extension.py` bundles `solver/` into it.
+- `blender_addon/`: the extension's front end. Frozen: it still reads and writes the same model file as the browser builder, but new features go to `web/`. `build_extension.py` bundles `solver/` into it.
 - `tests/`: `pytest`. The convex reference uses `cvxpy`, in tests only.
-- `web/`: reserved for the future browser tool.
+- `web/`: the browser builder (Vite, TypeScript, three.js), the main modelling tool.
