@@ -667,7 +667,8 @@
     "chains": [
      "C1",
      "C2"
-    ]
+    ],
+    "status": "opted_out"
    }
   ]
  },

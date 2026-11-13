@@ -1076,14 +1076,16 @@
     "chains": [
      "C1",
      "C2"
-    ]
+    ],
+    "status": "merged"
    },
    {
     "node": 12,
     "chains": [
      "C1",
      "C3"
-    ]
+    ],
+    "status": "merged"
    }
   ]
  },

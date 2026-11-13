@@ -99,7 +99,12 @@ CASES = {
 def build(name, model):
     net = discretise(model)
     r = solve(net, model["settings"])
-    junctions = [{"node": int(net.chain_nodes[e["chains"][0]][e["nodes"][0]]), "chains": e["chains"]}
+    def junction_status(e):
+        # discretise sets opted_out, or "blocked" when a merge was refused; "merged" only marks joining an existing junction.
+        return "opted_out" if e["opted_out"] else "skipped" if "blocked" in e else "merged"
+
+    junctions = [{"node": int(net.chain_nodes[e["chains"][0]][e["nodes"][0]]), "chains": e["chains"],
+                  "status": junction_status(e)}
                  for e in net.report if e["kind"] == "junction"]
     return plain({
         "name": name,
