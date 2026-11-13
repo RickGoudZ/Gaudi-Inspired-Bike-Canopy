@@ -69,6 +69,7 @@ export class Store {
       validate(next);
     } catch (e) {
       this.error = e instanceof Error ? e.message : String(e);
+      this.notify(); // model unchanged, but the banner must show the message
       return false;
     }
     this.commit(next);
@@ -127,6 +128,7 @@ export class Store {
       loaded = loads(text);
     } catch (e) {
       this.error = e instanceof Error ? e.message : String(e);
+      this.notify();
       return false;
     }
     this.model = deepFreeze(loaded);

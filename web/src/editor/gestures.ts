@@ -51,7 +51,20 @@ export function endForAt(at: number): "start" | "end" | null {
 }
 
 export class Gestures {
-  snap = true;
+  private snapOn = true;
+  private snapListeners = new Set<(on: boolean) => void>();
+  get snap(): boolean {
+    return this.snapOn;
+  }
+  set snap(v: boolean) {
+    if (v === this.snapOn) return;
+    this.snapOn = v;
+    for (const cb of [...this.snapListeners]) cb(v);
+  }
+  onSnapChange(cb: (on: boolean) => void): () => void {
+    this.snapListeners.add(cb);
+    return () => void this.snapListeners.delete(cb);
+  }
   state: State = { kind: "idle" };
   private down: { x: number; y: number; t: number; plan: boolean; junction: [string, string][] | null } | null = null;
   private weightArmed = false;

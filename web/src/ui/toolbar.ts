@@ -72,8 +72,7 @@ export function mountToolbar(el: HTMLElement, store: Store, view: View, gestures
   syncExport();
 
   const snap = toggle("Snap", gestures.snap, (v) => { gestures.snap = v; });
-  // Mirror the G key (gestures handles it, we only repaint the button afterwards).
-  window.addEventListener("keydown", () => queueMicrotask(() => snap.setAttribute("aria-pressed", String(gestures.snap))));
+  gestures.onSnapChange((on) => snap.setAttribute("aria-pressed", String(on))); // mirrors the G key
 
   const weight = btn("Weight", () => {}, "Press here, release over a chain to drop a weight");
   weight.addEventListener("pointerdown", () => gestures.startWeightDrag());

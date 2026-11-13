@@ -15,7 +15,9 @@ export function numberField(value: number, commit: (v: number) => void, step = "
   input.addEventListener("change", () => commit(input.valueAsNumber));
   input.addEventListener("keydown", (e) => {
     if (e.key === "Enter") input.blur();
-    e.stopPropagation(); // keep typing away from the global shortcuts (G, Delete, Ctrl+Z)
+    // Keep plain typing away from the single-key shortcuts (G, Delete, ...); Ctrl/Meta combos
+    // (Ctrl+S, Ctrl+O) still reach the window handlers.
+    if (!e.ctrlKey && !e.metaKey) e.stopPropagation();
   });
   return input;
 }

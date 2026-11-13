@@ -20,7 +20,10 @@ const view = new View(app, store);
 
 const gestures = new Gestures(view, store, client);
 
+let lastModel = store.model;
 store.subscribe((m) => {
+  if (m === lastModel) return; // selection or error change only
+  lastModel = m;
   if (!gestures.pillarDragging) client.setModel(m);
   autosave(m);
 });

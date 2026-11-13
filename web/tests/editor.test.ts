@@ -301,3 +301,23 @@ describe("persist", () => {
     expect(restore(mem())).toEqual(newModel());
   });
 });
+
+describe("refusal notifies", () => {
+  it("a refused apply calls subscribers with error set", () => {
+    const s = twoPillars();
+    s.apply({ type: "addChain", start: { pillar: "P1" }, end: { pillar: "P2" } });
+    let calls = 0;
+    s.subscribe(() => calls++);
+    expect(s.apply({ type: "movePillar", id: "P2", x: 0, y: 0, z: 0 })).toBe(false);
+    expect(calls).toBe(1);
+    expect(s.error).toBeTruthy();
+  });
+  it("a refused open calls subscribers with error set", () => {
+    const s = new Store();
+    let calls = 0;
+    s.subscribe(() => calls++);
+    expect(s.open("not json")).toBe(false);
+    expect(calls).toBe(1);
+    expect(s.error).toBeTruthy();
+  });
+});
