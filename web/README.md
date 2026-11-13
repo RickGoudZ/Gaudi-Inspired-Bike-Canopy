@@ -10,7 +10,7 @@ npm install
 npm run dev
 ```
 
-Open the address Vite prints. Other scripts: `npm test` (Vitest), `npm run build` (type check and production build into `dist/`), `npm run preview` (serve the build).
+Open the address Vite prints. Other scripts: `npm test` (Vitest; the slow roof timing test is skipped unless you run `PERF=1 npm test`), `npm run build` (type check and production build into `dist/`), `npm run preview` (serve the build).
 
 ## Gestures
 
@@ -21,12 +21,12 @@ Open the address Vite prints. Other scripts: `npm test` (Vitest), `npm run build
 | Click | a pillar, chain or weight | Selects it; clicking empty space clears the selection |
 | Drag | a pillar | Moves it across the ground; the shape re-solves live |
 | Shift+drag | a pillar | Raises or lowers it (height, never below 0) |
-| Drag | a chain's crown handle | Changes the chain's slack ratio (arch height) |
+| Drag | a chain's crown handle | Changes the chain's slack ratio, arch height (never below 1.0) |
 | Drag | a point weight | Slides it along its chain |
 | Ctrl+drag | from a pillar to another pillar or onto a chain | Draws a new chain |
 | Ctrl+drag | a chain end that hangs on another chain (or its junction) | Re-attaches that end to a pillar or chain |
-| Wheel | over a chain | Nudges its slack ratio by 0.005 |
-| Wheel | over a point weight | Changes its weight by 1 link weight |
+| Wheel | over a chain | Nudges its slack ratio by 0.005 (never below 1.0) |
+| Wheel | over a point weight | Changes its weight by 1 link weight (never below 1) |
 | Wheel | elsewhere in the plan view | Zooms the plan; in the 3D view the wheel orbits and zooms the camera |
 | Middle-drag | plan view | Pans the plan |
 | Weight button | toolbar: press, drag, release over a chain | Drops a point weight at that station |
