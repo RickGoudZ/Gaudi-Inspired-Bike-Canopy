@@ -48,12 +48,12 @@
     "id": "W1",
     "chain": "C1",
     "at": 0.25,
-    "magnitude": 20
+    "magnitude": 20.0
    }
   ],
   "junction_optouts": []
  },
- "model_text": "{\n  \"format\": \"gaudi-chains\",\n  \"version\": 1,\n  \"settings\": {\n    \"link_length\": 0.25,\n    \"strain_tolerance\": 0.0001,\n    \"residual_tolerance\": 1e-06,\n    \"max_iterations\": 200000,\n    \"site\": {\n      \"x\": 14.0,\n      \"y\": 40.0\n    },\n    \"clearance\": {\n      \"min_height\": 2.5,\n      \"pillar_exclusion_radius\": 1.0\n    }\n  },\n  \"pillars\": [\n    {\n      \"id\": \"P1\",\n      \"x\": 0.0,\n      \"y\": 0.0,\n      \"z\": 0.0\n    },\n    {\n      \"id\": \"P2\",\n      \"x\": 5.0,\n      \"y\": 0.0,\n      \"z\": 0.0\n    }\n  ],\n  \"chains\": [\n    {\n      \"id\": \"C1\",\n      \"start\": {\n        \"pillar\": \"P1\"\n      },\n      \"end\": {\n        \"pillar\": \"P2\"\n      },\n      \"slack_ratio\": 1.15\n    }\n  ],\n  \"point_weights\": [\n    {\n      \"id\": \"W1\",\n      \"chain\": \"C1\",\n      \"at\": 0.25,\n      \"magnitude\": 20\n    }\n  ],\n  \"junction_optouts\": []\n}\n",
+ "model_text": "{\n  \"format\": \"gaudi-chains\",\n  \"version\": 1,\n  \"settings\": {\n    \"link_length\": 0.25,\n    \"strain_tolerance\": 0.0001,\n    \"residual_tolerance\": 1e-06,\n    \"max_iterations\": 200000,\n    \"site\": {\n      \"x\": 14.0,\n      \"y\": 40.0\n    },\n    \"clearance\": {\n      \"min_height\": 2.5,\n      \"pillar_exclusion_radius\": 1.0\n    }\n  },\n  \"pillars\": [\n    {\n      \"id\": \"P1\",\n      \"x\": 0.0,\n      \"y\": 0.0,\n      \"z\": 0.0\n    },\n    {\n      \"id\": \"P2\",\n      \"x\": 5.0,\n      \"y\": 0.0,\n      \"z\": 0.0\n    }\n  ],\n  \"chains\": [\n    {\n      \"id\": \"C1\",\n      \"start\": {\n        \"pillar\": \"P1\"\n      },\n      \"end\": {\n        \"pillar\": \"P2\"\n      },\n      \"slack_ratio\": 1.15\n    }\n  ],\n  \"point_weights\": [\n    {\n      \"id\": \"W1\",\n      \"chain\": \"C1\",\n      \"at\": 0.25,\n      \"magnitude\": 20.0\n    }\n  ],\n  \"junction_optouts\": []\n}\n",
  "network": {
   "n_nodes": 24,
   "links": [
