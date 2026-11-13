@@ -168,9 +168,16 @@ export class Relaxer {
     }
     this.V.fill(0);
     this.t = 0.0;
-    this.status.done = false;
-    this.status.converged = false;
-    this.status.outOfIterations = false;
+    // Each move gets a fresh iteration budget and no stale results.
+    const st = this.status;
+    st.iterations = 0;
+    st.done = false;
+    st.converged = false;
+    st.outOfIterations = false;
+    st.taut = [];
+    st.residual = Infinity;
+    st.residualLinkWeights = Infinity;
+    st.maxStrain = Infinity;
     this.innerResidual = FIRST_INNER_RESIDUAL;
   }
 

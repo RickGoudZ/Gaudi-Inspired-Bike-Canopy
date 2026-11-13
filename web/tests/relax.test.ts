@@ -80,10 +80,29 @@ describe("relax", () => {
     const cold = solve(net2, moved.settings);
     warm.moveFixed(net2.X0);
     while (!warm.status.done) warm.step(1000);
+    expect(warm.status.iterations).toBeLessThan(cold.status.iterations);
     expect(warm.status.converged).toBe(true);
     let worst = 0;
     for (let q = 0; q < cold.X.length; q++) worst = Math.max(worst, Math.abs(cold.X[q] - warm.X[q]));
     expect(worst).toBeLessThan(0.01);
+  });
+
+  it("moveFixed resets the iteration budget", () => {
+    const f = byName("single");
+    const model: Model = JSON.parse(JSON.stringify(f.model));
+    model.settings.max_iterations = 2000;
+    const net = discretise(model);
+    const r = solve(net, model.settings);
+    expect(r.status.converged).toBe(true);
+    for (const x of [5.02, 5.04, 5.06]) {
+      const X0 = net.X0.slice();
+      for (let i = 0; i < net.fixed.length; i++) if (net.fixed[i] && X0[3 * i] > 1) X0[3 * i] = x;
+      r.moveFixed(X0);
+      expect(r.status.iterations).toBe(0);
+      while (!r.status.done) r.step(1000);
+      expect(r.status.outOfIterations).toBe(false);
+      expect(r.status.converged).toBe(true);
+    }
   });
 
   it("warm start after adding a weight takes fewer than half the iterations of a cold solve", () => {
