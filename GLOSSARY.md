@@ -78,6 +78,10 @@ _Avoid_: settle frame, convergence frame
 Roof cladding generated later on a solved inverted shape: panels, shapes, hole patterns. Never part of form-finding.
 _Avoid_: tarp, skin, membrane
 
+**Tile**:
+One triangle of infill.
+_Avoid_: panel, facet, face
+
 **Draft link length**:
 A coarser link length used only while dragging, for speed; the exact shape is solved on release.
 _Avoid_: preview resolution

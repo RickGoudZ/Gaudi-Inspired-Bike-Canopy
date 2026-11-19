@@ -141,6 +141,17 @@ def run():
     assert os.path.getsize(os.path.join(out, "roof_links.csv")) > 0
     assert len(json.load(open(os.path.join(out, "roof.json")))["links"]) > 0
 
+    # Infill: a tiled surface over the net, normals up, separate object, marked stale by the next solve.
+    g.tile_size = 0.5
+    bpy.ops.gaudi.build_infill()
+    tiles = bpy.data.objects["Gaudi_Infill"]
+    assert tiles.users_collection[0].name == "Gaudi_Infill" and len(tiles.data.polygons) > 50
+    assert all(p.normal.z > 0 for p in tiles.data.polygons), "infill normals must point up"
+    assert tiles["gaudi_gap"] < 1.0 and not tiles["gaudi_stale"], tiles["gaudi_gap"]
+    bpy.ops.gaudi.solve()
+    assert tiles["gaudi_stale"]
+    print("infill", len(tiles.data.polygons), "tiles, gap", tiles["gaudi_gap"])
+
     # Taut chain: a whole number of links with no slack.
     select(pillars()["P1"], pillars()["P2"])
     g.new_slack = 1.0
