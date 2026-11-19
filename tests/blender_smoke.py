@@ -148,6 +148,14 @@ def run():
     assert tiles.users_collection[0].name == "Gaudi_Infill" and len(tiles.data.polygons) > 50
     assert all(p.normal.z > 0 for p in tiles.data.polygons), "infill normals must point up"
     assert tiles["gaudi_gap"] < 1.0 and not tiles["gaudi_stale"], tiles["gaudi_gap"]
+    zs = [v.co.z for v in roof.data.vertices]
+    assert all(min(zs) - 0.1 < v.co.z < max(zs) + 0.1 for v in tiles.data.vertices), "no spikes"
+    for p in pillars().values():  # one big foot triangle per arch; each pillar here carries one arch
+        at = [v.index for v in tiles.data.vertices if (v.co - p.location).length < 1e-4]
+        assert len(at) == 1 and sum(at[0] in f.vertices for f in tiles.data.polygons) == 1, p.name
+    g.tile_size = 2.0
+    bpy.ops.gaudi.build_infill()
+    assert all(min(zs) - 0.1 < v.co.z < max(zs) + 0.1 for v in tiles.data.vertices), "no spikes at big tiles"
     bpy.ops.gaudi.solve()
     assert tiles["gaudi_stale"]
     print("infill", len(tiles.data.polygons), "tiles, gap", tiles["gaudi_gap"])
