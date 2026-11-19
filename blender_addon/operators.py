@@ -4,7 +4,6 @@ import os
 import time
 
 import bpy
-import numpy as np
 from bpy.props import BoolProperty, EnumProperty, FloatProperty, StringProperty
 from bpy_extras.io_utils import ExportHelper, ImportHelper
 from mathutils import Vector
@@ -290,9 +289,8 @@ class GAUDI_OT_build_infill(bpy.types.Operator):
         if roof is None or not checks.get("converged"):
             self.report({"ERROR"}, "Solve to a converged shape first")
             return {"CANCELLED"}
-        nodes = np.array([v.co[:] for v in roof.data.vertices])
         try:
-            _, gap = infill.build(scene, nodes, g.tile_size, g.smoothness, sc.collection(scene, infill.NAME), infill.material())
+            _, gap = infill.build(roof.data, sc.objects_of_kind(scene, "pillar"), sc.objects_of_kind(scene, "chain"), g.tile_size, g.smoothness, sc.collection(scene, infill.NAME), infill.material())
         except ValueError as e:
             self.report({"ERROR"}, str(e))
             return {"CANCELLED"}
