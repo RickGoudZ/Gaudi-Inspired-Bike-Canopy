@@ -1,11 +1,13 @@
 """Blender objects <-> model dict, and the result objects. Objects are the source of truth (DESIGN 6)."""
 import json
+from functools import lru_cache
 
 import bmesh
 import bpy
 import numpy as np
 from mathutils import Vector
 
+from . import columns
 from .solver import ModelError, discretise, inverted, validate
 from .solver.discretise import snap
 from .solver.model import FORMAT, VERSION
@@ -33,40 +35,47 @@ def objects_of_kind(scene, kind):
     return sorted(found, key=lambda o: o.get("gaudi_order", 0))
 
 
-def next_id(scene, kind, prefix):
-    used = {o.get("gaudi_id") for o in objects_of_kind(scene, kind)}
-    n = 1
-    while f"{prefix}{n}" in used:
-        n += 1
-    return f"{prefix}{n}"
+def _new_id(scene, kind, prefix, gaudi_id):
+    """(id, order) for a new object of this kind, from one scan of the scene."""
+    existing = objects_of_kind(scene, kind)
+    order = max((o.get("gaudi_order", 0) for o in existing), default=-1) + 1
+    if gaudi_id is None:
+        used = {o.get("gaudi_id") for o in existing}
+        n = 1
+        while f"{prefix}{n}" in used:
+            n += 1
+        gaudi_id = f"{prefix}{n}"
+    return gaudi_id, order
 
 
-def _tag(obj, scene, kind, gaudi_id):
-    order = [o.get("gaudi_order", 0) for o in objects_of_kind(scene, kind)]
+def _tag(obj, kind, gaudi_id, order):
     obj["gaudi_kind"] = kind
     obj["gaudi_id"] = gaudi_id
-    obj["gaudi_order"] = max(order, default=-1) + 1
+    obj["gaudi_order"] = order
 
 
 def add_pillar(scene, location, gaudi_id=None):
-    gaudi_id = gaudi_id or next_id(scene, "pillar", "P")
+    """A pillar is its support point (ADR 0002); the column below it is display only."""
+    gaudi_id, order = _new_id(scene, "pillar", "P", gaudi_id)
     obj = bpy.data.objects.new(f"Pillar_{gaudi_id}", None)
-    obj.empty_display_type = "CONE"
-    obj.empty_display_size = 0.4
+    obj.empty_display_type = "SPHERE"
+    obj.empty_display_size = 0.2
     obj.location = location
-    _tag(obj, scene, "pillar", gaudi_id)
-    collection(scene, PILLARS).objects.link(obj)
+    _tag(obj, "pillar", gaudi_id, order)
+    pillars = collection(scene, PILLARS)
+    pillars.objects.link(obj)
+    columns.add(obj, pillars)
     return obj
 
 
 def add_chain(scene, start, end, slack_ratio, gaudi_id=None):
-    gaudi_id = gaudi_id or next_id(scene, "chain", "C")
+    gaudi_id, order = _new_id(scene, "chain", "C", gaudi_id)
     curve = bpy.data.curves.new(f"Chain_{gaudi_id}", "CURVE")
     curve.dimensions = "3D"
     curve.splines.new("POLY").points.add(1)
     obj = bpy.data.objects.new(f"Chain_{gaudi_id}", curve)
     obj.hide_render = True
-    _tag(obj, scene, "chain", gaudi_id)
+    _tag(obj, "chain", gaudi_id, order)
     obj["gaudi_start"] = json.dumps(start)
     obj["gaudi_end"] = json.dumps(end)
     obj["slack_ratio"] = float(slack_ratio)
@@ -75,13 +84,13 @@ def add_chain(scene, start, end, slack_ratio, gaudi_id=None):
 
 
 def add_weight(scene, chain, at, magnitude, gaudi_id=None):
-    gaudi_id = gaudi_id or next_id(scene, "weight", "W")
+    gaudi_id, order = _new_id(scene, "weight", "W", gaudi_id)
     obj = bpy.data.objects.new(f"Weight_{gaudi_id}", None)
     obj.empty_display_type = "SINGLE_ARROW"
     obj.empty_display_size = 0.8
     obj.rotation_euler = (3.14159265, 0.0, 0.0)  # the arrow points down, with the load
     obj.hide_render = True
-    _tag(obj, scene, "weight", gaudi_id)
+    _tag(obj, "weight", gaudi_id, order)
     obj["chain"] = chain
     obj["at"] = float(at)
     obj["magnitude"] = float(magnitude)
@@ -161,6 +170,7 @@ def refresh(scene):
 
     shortcut: previews follow pillars only here (Connect, Solve, Refresh), not live; a depsgraph handler if it annoys.
     """
+    columns.sync(scene, objects_of_kind(scene, "pillar"), collection(scene, PILLARS))  # before validate: a deleted pillar's column goes too
     model = scene_to_model(scene)
     validate(model)
     net = discretise(model)
@@ -182,8 +192,14 @@ def refresh(scene):
     return model, net
 
 
+@lru_cache(maxsize=8)
+def parsed(text):
+    """Panels redraw often; parse each stored JSON string once. Callers must not change the result."""
+    return json.loads(text or "[]")
+
+
 def report(scene, kind):
-    return [r for r in json.loads(scene.gaudi.report_json or "[]") if r["kind"] == kind]
+    return [r for r in parsed(scene.gaudi.report_json) if r["kind"] == kind]
 
 
 def clear_results(scene):
@@ -243,9 +259,10 @@ def _result_mesh(scene, name, positions, net, taut):
     mesh.update()
 
     chains = list(net.chain_nodes)
+    index = {c: i for i, c in enumerate(chains)}
     owners = [o[0] for o in net.node_owner]  # a junction node reports its first chain
     values = {
-        "chain_id": [chains.index(c) for c, _ in owners],
+        "chain_id": [index[c] for c, _ in owners],
         "node_index": [k for _, k in owners],
         "taut": [int(c in taut) for c, _ in owners],
     }

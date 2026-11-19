@@ -16,7 +16,7 @@ In Blender: **Edit > Preferences > Get Extensions > ⌄ > Install from Disk**, a
 
 ## Use
 
-1. **Pillars:** move the 3D cursor and click *Add pillar at cursor*. Move the Empties freely, at any height.
+1. **Pillars:** move the 3D cursor, set *Height* and click *Add pillar at cursor*: the support point sits that far above the cursor, with a column drawn up from the ground. Edit each pillar's X, Y and Z in the Pillars panel, or move the Empties freely; the columns follow.
 2. **Chains:** select two pillars and click *Connect*, or one pillar and one chain for *Connect to chain*. Set each chain's slack ratio in the list, which shows link count | actual ratio.
 3. **Solve:** click *Solve*. Press Esc to cancel; the previous result stays. Use the display buttons to switch between inverted, hanging or both.
 4. **Weights:** on a result mesh in Edit Mode, select nodes and click *Add weight at selected node(s)*. It re-solves from the current shape.

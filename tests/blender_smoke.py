@@ -176,6 +176,27 @@ def run():
     for name in ("plan", "elevation_x", "elevation_y", "perspective"):
         assert os.path.getsize(os.path.join(out, "report", f"gaudi_{name}.png")) > 0
 
+    # Pillar height: a column rises from the ground to the support point and follows it live.
+    def column(gaudi_id):
+        return next(o for o in scene.objects if o.get("gaudi_kind") == "column" and o["gaudi_pillar"] == gaudi_id)
+
+    assert len([o for o in scene.objects if o.get("gaudi_kind") == "column"]) == len(pillars())
+    g.new_height = 1.0
+    add_pillar(3, 3)
+    tall = max(pillars().values(), key=lambda o: o["gaudi_order"])
+    bpy.context.view_layer.update()
+    assert abs(tall.location.z - 1.0) < 1e-6, tall.location
+    c = column(tall["gaudi_id"])
+    assert abs(c.matrix_world.translation.x - 3) < 1e-6 and abs(c.matrix_world.to_scale().z - 1.0) < 1e-6
+    tall.location.z = 2.5
+    bpy.context.view_layer.update()
+    assert abs(c.matrix_world.to_scale().z - 2.5) < 1e-6, "column must follow the pillar height"
+    gone = tall["gaudi_id"]
+    bpy.data.objects.remove(tall)
+    bpy.ops.gaudi.refresh()
+    assert not [o for o in scene.objects if o.get("gaudi_pillar") == gone], "a deleted pillar's column must go"
+    print("columns ok")
+
     addon_utils.disable(MODULE)
     print("SMOKE OK")
 
