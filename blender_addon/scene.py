@@ -285,6 +285,9 @@ def apply_result(scene, model, net, relaxer, checks):
     for o in objects_of_kind(scene, "weight"):
         ids = net.chain_nodes[o["chain"]]
         o.location = Vector(roof[ids[snap(o["at"], len(ids) - 1)]])
+    old = bpy.data.objects.get("Gaudi_Infill")
+    if old is not None:
+        old["gaudi_stale"] = True
     solved.update(net=net, X=relaxer.X.copy(), tension=relaxer.tension.copy())
     scene.gaudi.checks_json = json.dumps(checks)
     apply_display(scene)

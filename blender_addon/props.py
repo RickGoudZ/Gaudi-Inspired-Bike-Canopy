@@ -41,6 +41,10 @@ class GaudiSettings(bpy.types.PropertyGroup):
         ("HANGING", "Hanging", "The hanging chains"),
         ("BOTH", "Both", "The roof, with the hanging shape as a ghost"),
     ])
+    tile_size: FloatProperty(name="Tile size", default=0.5, min=0.05, unit="LENGTH",
+                             description="Target edge length of an infill tile")
+    smoothness: FloatProperty(name="Smoothness", default=1.0, min=0.05, unit="LENGTH",
+                              description="Width of the best fit: low stays close to the chains, high gives a calmer surface")
     report_folder: StringProperty(name="Folder", subtype="DIR_PATH", default="//report")
 
     crossings: CollectionProperty(type=GaudiCrossing)

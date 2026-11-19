@@ -4,11 +4,12 @@ import os
 import time
 
 import bpy
+import numpy as np
 from bpy.props import BoolProperty, EnumProperty, FloatProperty, StringProperty
 from bpy_extras.io_utils import ExportHelper, ImportHelper
 from mathutils import Vector
 
-from . import exports, scene as sc
+from . import exports, infill, scene as sc
 from .solver import ModelError, Relaxer, dumps, inverted, loads, remap_positions, run_checks
 
 CHUNK_SECONDS = 0.03
@@ -273,6 +274,32 @@ class GAUDI_OT_export(bpy.types.Operator, ExportHelper):
             self.report({"ERROR"}, str(e))
             return {"CANCELLED"}
         self.report({"INFO"}, f"Exported {path}")
+        return {"FINISHED"}
+
+
+class GAUDI_OT_build_infill(bpy.types.Operator):
+    """Cover the solved net with one smooth tiled mesh (Gaudi_Infill)"""
+    bl_idname = "gaudi.build_infill"
+    bl_label = "Build infill"
+    bl_options = {"REGISTER", "UNDO"}
+
+    def execute(self, context):
+        scene, g = context.scene, context.scene.gaudi
+        roof = bpy.data.objects.get(sc.INVERTED)
+        checks = sc.parsed(g.checks_json) if g.checks_json else {}
+        if roof is None or not checks.get("converged"):
+            self.report({"ERROR"}, "Solve to a converged shape first")
+            return {"CANCELLED"}
+        nodes = np.array([v.co[:] for v in roof.data.vertices])
+        try:
+            _, gap = infill.build(scene, nodes, g.tile_size, g.smoothness, sc.collection(scene, infill.NAME), infill.material())
+        except ValueError as e:
+            self.report({"ERROR"}, str(e))
+            return {"CANCELLED"}
+        if checks["taut_chains"]:
+            self.report({"WARNING"}, "Built on taut chains: " + ", ".join(checks["taut_chains"]))
+        else:
+            self.report({"INFO"}, f"Infill built, max gap {gap:.3f} m")
         return {"FINISHED"}
 
 

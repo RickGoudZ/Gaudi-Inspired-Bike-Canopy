@@ -127,6 +127,21 @@ class GAUDI_PT_checks(_Panel, bpy.types.Panel):
             line(False, message)
 
 
+class GAUDI_PT_infill(_Panel, bpy.types.Panel):
+    bl_label = "Infill"
+
+    def draw(self, context):
+        g, col = context.scene.gaudi, self.layout.column()
+        col.prop(g, "tile_size")
+        col.prop(g, "smoothness")
+        col.operator("gaudi.build_infill")
+        obj = bpy.data.objects.get("Gaudi_Infill")
+        if obj is not None:
+            col.label(text=f"Max gap {obj['gaudi_gap']:.3f} m")
+            if obj.get("gaudi_stale"):
+                col.label(text="Out of date: build again", icon="ERROR")
+
+
 class GAUDI_PT_output(_Panel, bpy.types.Panel):
     bl_label = "Export and report"
 
