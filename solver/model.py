@@ -157,6 +157,10 @@ def validate(model):
             _number(p.get(axis), f"Pillar {p['id']!r} {axis}")
     for c in model["chains"]:
         _number(c.get("slack_ratio"), f"Chain {c['id']!r} slack_ratio", 1.0)
+        if "peak_height" in c:  # optional (ADR 0007): solve adjusts slack_ratio to reach this world Z
+            _number(c["peak_height"], f"Chain {c['id']!r} peak_height")
+        if "group" in c and not (isinstance(c["group"], str) and c["group"]):
+            raise ModelError(f"Chain {c['id']!r} group must be a non-empty name")
         _validate_anchor(c.get("start"), c["id"], "start", pillar_ids, chain_ids)
         _validate_anchor(c.get("end"), c["id"], "end", pillar_ids, chain_ids)
     for w in model["point_weights"]:

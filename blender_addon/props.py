@@ -18,6 +18,18 @@ class GaudiCrossing(bpy.types.PropertyGroup):
     opted_out: BoolProperty(name="Opt out", description="Keep these chains separate where they cross in plan")
 
 
+def _group_peak_changed(self, context):
+    for o in sc.objects_of_kind(context.scene, "chain"):
+        if o.get("group") == self.name:
+            o["peak_height"] = self.peak_height
+
+
+class GaudiGroup(bpy.types.PropertyGroup):
+    """Chains that share one peak height, so repeated sides of a module stay identical."""
+    peak_height: FloatProperty(name="Peak height", unit="LENGTH", update=_group_peak_changed,
+                               description="World Z of the arch tops of every chain in this group")
+
+
 class GaudiSettings(bpy.types.PropertyGroup):
     link_length: FloatProperty(name="Link length", default=_defaults["link_length"], min=0.001, unit="LENGTH",
                                description="The one length shared by every link in the model")
@@ -34,20 +46,18 @@ class GaudiSettings(bpy.types.PropertyGroup):
 
     new_height: FloatProperty(name="Height", default=0.0, unit="LENGTH",
                               description="Height of the next pillar's support point above the 3D cursor")
-    new_slack: FloatProperty(name="Slack ratio", default=1.15, min=1.0, description="Slack ratio of the next chain")
+    new_peak: FloatProperty(name="Peak height", default=3.0, unit="LENGTH",
+                            description="World Z of the next chain's arch top; Solve sets its slack to reach it")
     new_at: FloatProperty(name="Station", default=0.5, min=0.0, max=1.0, description="Where on the host chain to anchor")
     display: EnumProperty(name="Display", update=_display_changed, default="INVERTED", items=[
         ("INVERTED", "Inverted", "The roof form"),
         ("HANGING", "Hanging", "The hanging chains"),
         ("BOTH", "Both", "The roof, with the hanging shape as a ghost"),
     ])
-    tile_size: FloatProperty(name="Tile size", default=0.5, min=0.05, unit="LENGTH",
-                             description="Target edge length of an infill tile")
-    smoothness: FloatProperty(name="Smoothness", default=1.0, min=0.05, unit="LENGTH",
-                              description="Width of the best fit: low stays close to the chains, high gives a calmer surface")
     report_folder: StringProperty(name="Folder", subtype="DIR_PATH", default="//report")
 
     crossings: CollectionProperty(type=GaudiCrossing)
+    groups: CollectionProperty(type=GaudiGroup)
     report_json: StringProperty()
     checks_json: StringProperty()
 

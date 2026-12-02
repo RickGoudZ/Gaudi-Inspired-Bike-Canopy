@@ -47,20 +47,32 @@ class GAUDI_PT_chains(_Panel, bpy.types.Panel):
 
     def draw(self, context):
         g, col = context.scene.gaudi, self.layout.column()
-        col.prop(g, "new_slack")
+        col.prop(g, "new_peak")
         col.operator("gaudi.connect")
         row = col.row(align=True)
         row.prop(g, "new_at")
         row.operator("gaudi.connect_to_chain")
-        col.operator("gaudi.refresh")
+        col.operator("gaudi.connect_nodes")
+        row = col.row(align=True)
+        row.operator("gaudi.group_chains")
+        row.operator("gaudi.refresh")
+        for group in g.groups:
+            col.prop(group, "peak_height", text=f"Group {group.name} peak")
         links = {r["chain"]: r for r in sc.report(context.scene, "chain")}
+        reached = sc.parsed(g.checks_json).get("peaks", {}) if g.checks_json else {}
         for o in sc.objects_of_kind(context.scene, "chain"):
             row = col.row(align=True)
             row.label(text=o["gaudi_id"])
-            row.prop(o, '["slack_ratio"]', text="Slack")
+            if o.get("group"):
+                row.label(text=f"in {o['group']}")
+            elif "peak_height" in o:
+                row.prop(o, '["peak_height"]', text="Peak")
+            else:
+                row.prop(o, '["slack_ratio"]', text="Slack")  # older files without a peak target
             entry = links.get(o["gaudi_id"])
-            # Link count and the actual ratio after rounding to whole links.
-            row.label(text=f"{entry['links']} | {entry['actual_slack']:.3f}" if entry else "Refresh")
+            # Link count, slack after rounding to whole links, and the arch top reached by the last solve.
+            top = f" | top {reached[o['gaudi_id']]:.2f}" if o["gaudi_id"] in reached else ""
+            row.label(text=f"{entry['links']} | {entry['actual_slack']:.3f}{top}" if entry else "Refresh")
 
 
 class GAUDI_PT_weights(_Panel, bpy.types.Panel):
@@ -123,23 +135,10 @@ class GAUDI_PT_checks(_Panel, bpy.types.Panel):
         line(not c["taut_chains"], "Taut: " + ", ".join(c["taut_chains"]) if c["taut_chains"] else "No taut chains")
         line(c["clearance_ok"], f"Clearance {clearance:.2f} m" if clearance is not None else "Clearance: no nodes checked")
         line(c["outside_site_nodes"] == 0, f"{c['outside_site_nodes']} nodes outside the site")
+        for chain, z in c.get("peak_misses", {}).items():
+            line(False, f"{chain} peak reached {z:.2f} m, not its target")
         for message in c["warnings"]:
             line(False, message)
-
-
-class GAUDI_PT_infill(_Panel, bpy.types.Panel):
-    bl_label = "Infill"
-
-    def draw(self, context):
-        g, col = context.scene.gaudi, self.layout.column()
-        col.prop(g, "tile_size")
-        col.prop(g, "smoothness")
-        col.operator("gaudi.build_infill")
-        obj = bpy.data.objects.get("Gaudi_Infill")
-        if obj is not None:
-            col.label(text=f"Max gap {obj['gaudi_gap']:.3f} m")
-            if obj.get("gaudi_stale"):
-                col.label(text="Out of date: build again", icon="ERROR")
 
 
 class GAUDI_PT_output(_Panel, bpy.types.Panel):

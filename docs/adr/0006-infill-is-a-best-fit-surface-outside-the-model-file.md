@@ -2,7 +2,7 @@
 
 DESIGN §1 left roof surfaces out of v1. We now add infill in Blender: one smooth tiled mesh over the net's plan outline, built from the converged inverted shape. Its heights are a best fit to the chain nodes, so tiles neither follow chain edges nor pass exactly through them. Infill settings live in the .blend only.
 
-**Status:** accepted
+**Status:** superseded by ADR 0007 (infill removed)
 
 ## Considered Options
 - **Ruled bands between consecutive arches.** Rejected: ribs and diagonals inside the net would be ignored.
