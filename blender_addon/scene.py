@@ -68,7 +68,12 @@ def add_pillar(scene, location, gaudi_id=None):
     return obj
 
 
-def add_chain(scene, start, end, slack_ratio, gaudi_id=None, peak_height=None, group=None):
+def height_key(chain_obj):
+    """The chain's height target: rise for node-to-node chains, else peak_height."""
+    return "rise" if "rise" in chain_obj else "peak_height"
+
+
+def add_chain(scene, start, end, slack_ratio, gaudi_id=None, peak_height=None, group=None, rise=None):
     gaudi_id, order = _new_id(scene, "chain", "C", gaudi_id)
     curve = bpy.data.curves.new(f"Chain_{gaudi_id}", "CURVE")
     curve.dimensions = "3D"
@@ -81,6 +86,8 @@ def add_chain(scene, start, end, slack_ratio, gaudi_id=None, peak_height=None, g
     obj["slack_ratio"] = float(slack_ratio)
     if peak_height is not None:
         obj["peak_height"] = float(peak_height)
+    if rise is not None:
+        obj["rise"] = float(rise)
     if group:
         obj["group"] = group
     collection(scene, CHAINS).objects.link(obj)
@@ -126,6 +133,9 @@ def scene_to_model(scene):
         "point_weights": [],
         "junction_optouts": [{"chains": [c.chain_a, c.chain_b]} for c in g.crossings if c.opted_out],
     }
+    if g.graded:  # ADR 0008; absent means equal links of link_length
+        model["settings"]["grading"] = {"min": _short(g.link_min), "max": _short(g.link_max),
+                                        "spread": _short(g.link_spread), "short_ends": g.short_ends}
     for o in objects_of_kind(scene, "pillar"):
         x, y, z = o.matrix_world.translation
         model["pillars"].append({"id": o["gaudi_id"], "x": round(x, 5), "y": round(y, 5), "z": round(z, 5)})
@@ -134,6 +144,8 @@ def scene_to_model(scene):
              "slack_ratio": round(o["slack_ratio"], 6)}
         if "peak_height" in o:
             c["peak_height"] = _short(o["peak_height"])
+        if "rise" in o:
+            c["rise"] = _short(o["rise"])
         if o.get("group"):
             c["group"] = o["group"]
         model["chains"].append(c)
@@ -159,6 +171,11 @@ def model_to_scene(scene, model):
     g.site_x, g.site_y = s["site"]["x"], s["site"]["y"]
     g.min_height = s["clearance"]["min_height"]
     g.pillar_exclusion_radius = s["clearance"]["pillar_exclusion_radius"]
+    grading = s.get("grading")
+    g.graded = grading is not None
+    if grading:
+        g.link_min, g.link_max = grading["min"], grading["max"]
+        g.link_spread, g.short_ends = grading["spread"], grading["short_ends"]
     g.crossings.clear()
     for o in model["junction_optouts"]:
         c = g.crossings.add()
@@ -167,7 +184,7 @@ def model_to_scene(scene, model):
     for p in model["pillars"]:
         add_pillar(scene, (p["x"], p["y"], p["z"]), p["id"])
     for c in model["chains"]:
-        add_chain(scene, c["start"], c["end"], c["slack_ratio"], c["id"], c.get("peak_height"), c.get("group"))
+        add_chain(scene, c["start"], c["end"], c["slack_ratio"], c["id"], c.get("peak_height"), c.get("group"), c.get("rise"))
     for w in model["point_weights"]:
         add_weight(scene, w["chain"], w["at"], w["magnitude"], w["id"])
     bpy.context.view_layer.update()
@@ -205,7 +222,7 @@ def refresh(scene):
 def sync_groups(scene, peak=None):
     """One group entry per group name on the chains; members take the group's peak height."""
     g = scene.gaudi
-    known = {x.name: x.peak_height for x in g.groups}
+    known = {x.name: x.peak_height for x in g.groups}  # one shared height per group
     known.update(peak or {})
     members = {}
     for o in objects_of_kind(scene, "chain"):
@@ -213,12 +230,12 @@ def sync_groups(scene, peak=None):
             members.setdefault(o["group"], []).append(o)
     g.groups.clear()
     for name, chains in members.items():
-        z = known.get(name, chains[0].get("peak_height", g.new_peak))
+        z = known.get(name, chains[0].get(height_key(chains[0]), g.new_peak))
         entry = g.groups.add()
         entry.name = name
         entry["peak_height"] = z  # item access: no update callback while rebuilding
         for o in chains:
-            o["peak_height"] = z
+            o[height_key(o)] = z
 
 
 @lru_cache(maxsize=8)

@@ -14,11 +14,35 @@ class Network:
     fixed: np.ndarray         # (N,) bool, pillar nodes
     load: np.ndarray          # (N,) in link weights
     links: np.ndarray         # (M, 2) node index pairs
-    rest: np.ndarray          # (M,) all equal to link_length
+    rest: np.ndarray          # (M,) link lengths: all link_length, or graded (ADR 0008)
     node_owner: list          # per node, its (chain_id, index) pairs
     link_owner: list          # per link, its chain_id
     chain_nodes: dict         # chain_id -> (n+1,) node indices in chain order
     report: list              # dicts with a "kind": chain, weight, anchor, junction or warning
+
+
+def link_lengths(settings, target):
+    """Link lengths along one chain whose total is closest to `target`.
+
+    Equal links of link_length unless settings has "grading" {min, max, spread, short_ends} (ADR 0008):
+    links grow from one length at the ends to the other at the middle; spread is how far, as a
+    share of half the chain, the change reaches. Stations stay fractions of the link count.
+    """
+    grading = settings.get("grading")
+    if not grading:
+        n = max(1, snap(target / settings["link_length"], 1))
+        return np.full(n, float(settings["link_length"]))
+    lo, hi, spread = grading["min"], grading["max"], grading["spread"]
+    if not grading["short_ends"]:
+        lo, hi = hi, lo
+
+    def lengths(n):
+        u = (np.arange(n) + 0.5) / n
+        d = np.minimum(np.minimum(u, 1 - u) * 2 / spread, 1.0)
+        return lo + (hi - lo) * d * d * (3 - 2 * d)  # smoothstep: no kink where the change ends
+
+    n0 = max(1, snap(target / lengths(64).mean(), 1))
+    return min((lengths(n) for n in range(max(1, n0 - 1), n0 + 2)), key=lambda x: abs(x.sum() - target))
 
 
 def snap(at, n):
@@ -89,6 +113,7 @@ def discretise(model):
     raw = {}          # chain_id -> raw node ids
     ends = {}         # chain_id -> (start, end) positions of the straight line
     counts = {}
+    rests = {}        # chain_id -> link lengths
     pillar_nodes = {}
 
     for chain in chain_order(model):
@@ -105,11 +130,13 @@ def discretise(model):
         span = float(np.linalg.norm(b - a))
         if span < 1e-9:
             raise ModelError(f"Chain {cid!r} has coinciding anchors after snapping to nodes")
-        n = max(1, snap(chain["slack_ratio"] * span / L, 1))
-        counts[cid], ends[cid] = n, (a, b)
-        raw[cid] = [nodes.add(a + (b - a) * k / n, cid, k) for k in range(n + 1)]
+        lens = link_lengths(settings, chain["slack_ratio"] * span)
+        n, total = len(lens), float(lens.sum())
+        counts[cid], ends[cid], rests[cid] = n, (a, b), lens
+        cum = np.r_[0.0, np.cumsum(lens)] / total
+        raw[cid] = [nodes.add(a + (b - a) * f, cid, k) for k, f in enumerate(cum)]
         report.append({"kind": "chain", "chain": cid, "links": n,
-                       "requested_slack": chain["slack_ratio"], "actual_slack": n * L / span})
+                       "requested_slack": chain["slack_ratio"], "actual_slack": total / span})
 
         for end, node in (("start", raw[cid][0]), ("end", raw[cid][-1])):
             anchor = chain[end]
@@ -173,17 +200,18 @@ def discretise(model):
         X0[i] = nodes.pos[root]
         fixed[i] = nodes.pillar[root] is not None
 
-    chain_nodes, links, link_owner = {}, [], []
+    chain_nodes, links, link_owner, rest = {}, [], [], []
     for c in model["chains"]:
         cid = c["id"]
         ids = np.array([index_of[nodes.find(r)] for r in raw[cid]], int)
         chain_nodes[cid] = ids
         for k, i in enumerate(ids):
             node_owner[i].append((cid, k))
-        for p, q in zip(ids[:-1], ids[1:]):
+        for p, q, length in zip(ids[:-1], ids[1:], rests[cid]):
             links.append((p, q))
             link_owner.append(cid)
-            load[[p, q]] += 0.5
+            rest.append(length)
+            load[[p, q]] += 0.5 * length / L  # self-weight per length, as a real chain; 1 link weight = one link_length
 
     for w in model["point_weights"]:
         k = snap(w["at"], counts[w["chain"]])
@@ -195,5 +223,5 @@ def discretise(model):
             load[i] += w["magnitude"]
 
     links = np.array(links, int).reshape(-1, 2)
-    return Network(X0=X0, fixed=fixed, load=load, links=links, rest=np.full(len(links), L),
+    return Network(X0=X0, fixed=fixed, load=load, links=links, rest=np.array(rest, float),
                    node_owner=node_owner, link_owner=link_owner, chain_nodes=chain_nodes, report=report)

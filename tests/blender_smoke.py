@@ -177,8 +177,38 @@ def run():
     assert len(pillars()) == count, "chain-to-chain ends must not make pillars"
     hung = [o for o in chains().values() if "chain" in json.loads(o["gaudi_start"]) and "chain" in json.loads(o["gaudi_end"])]
     assert len(hung) == 2, [o["gaudi_id"] for o in hung]
+    assert all("rise" in o and "peak_height" not in o for o in hung), "node-to-node chains are set by rise"
+    for o in hung:
+        o["rise"] = 2.0
+    bpy.ops.gaudi.solve()
+    checks = json.loads(g.checks_json)
+    assert checks["converged"]
+    for o in hung:  # height square to the chord between its two nodes
+        assert abs(checks["rises"][o["gaudi_id"]] - 2.0) <= tol, checks["rises"]
+    pillars()["P2"].location.z += 0.5  # a host end moves: the node chains move with it and keep their rise
+    bpy.context.view_layer.update()
+    bpy.ops.gaudi.solve()
+    checks = json.loads(g.checks_json)
+    for o in hung:
+        assert abs(checks["rises"][o["gaudi_id"]] - 2.0) <= tol, checks["rises"]
+    pillars()["P2"].location.z -= 0.5
+    bpy.context.view_layer.update()
+
+    # Graded links: short at the ends, long in the middle, then the reverse; links stay within min and max.
+    g.graded, g.link_min, g.link_max, g.link_spread = True, 0.15, 0.4, 0.5
     bpy.ops.gaudi.solve()
     assert json.loads(g.checks_json)["converged"]
+    mesh = bpy.data.objects["Gaudi_Hanging"].data
+    links = [(mesh.vertices[e.vertices[0]].co - mesh.vertices[e.vertices[1]].co).length for e in mesh.edges]
+    assert 0.14 < min(links) and max(links) < 0.41, (min(links), max(links))
+    saved = os.path.join(out, "graded.json")
+    bpy.ops.gaudi.save_model(filepath=saved)
+    assert json.load(open(saved))["settings"]["grading"] == {"min": 0.15, "max": 0.4, "spread": 0.5, "short_ends": True}
+    g.short_ends = False
+    bpy.ops.gaudi.solve()
+    assert json.loads(g.checks_json)["converged"]
+    g.graded = False
+    print("rise and graded links ok")
     for o in hung:
         bpy.data.objects.remove(o)
     bpy.ops.gaudi.refresh()

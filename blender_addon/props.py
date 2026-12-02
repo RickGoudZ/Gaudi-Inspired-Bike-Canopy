@@ -21,13 +21,13 @@ class GaudiCrossing(bpy.types.PropertyGroup):
 def _group_peak_changed(self, context):
     for o in sc.objects_of_kind(context.scene, "chain"):
         if o.get("group") == self.name:
-            o["peak_height"] = self.peak_height
+            o[sc.height_key(o)] = self.peak_height
 
 
 class GaudiGroup(bpy.types.PropertyGroup):
     """Chains that share one peak height, so repeated sides of a module stay identical."""
     peak_height: FloatProperty(name="Peak height", unit="LENGTH", update=_group_peak_changed,
-                               description="World Z of the arch tops of every chain in this group")
+                               description="Shared height of every chain in this group: world Z of the arch top, or rise for node-to-node chains")
 
 
 class GaudiSettings(bpy.types.PropertyGroup):
@@ -46,6 +46,15 @@ class GaudiSettings(bpy.types.PropertyGroup):
 
     new_height: FloatProperty(name="Height", default=0.0, unit="LENGTH",
                               description="Height of the next pillar's support point above the 3D cursor")
+    new_rise: FloatProperty(name="Rise", default=1.0, min=0.001, unit="LENGTH",
+                            description="Height of the next node-to-node chain, square to the line between its two nodes")
+    graded: BoolProperty(name="Graded links", description="Vary link length along each chain between Min and Max")
+    link_min: FloatProperty(name="Min length", default=0.15, min=0.001, unit="LENGTH")
+    link_max: FloatProperty(name="Max length", default=0.4, min=0.001, unit="LENGTH")
+    link_spread: FloatProperty(name="Spread", default=0.5, min=0.01, max=1.0, subtype="FACTOR",
+                               description="How far from each end the change from one length to the other reaches, as a share of half the chain")
+    short_ends: BoolProperty(name="Short at ends", default=True,
+                             description="On: short links at the ends, long in the middle. Off: the reverse")
     new_peak: FloatProperty(name="Peak height", default=3.0, unit="LENGTH",
                             description="World Z of the next chain's arch top; Solve sets its slack to reach it")
     new_at: FloatProperty(name="Station", default=0.5, min=0.0, max=1.0, description="Where on the host chain to anchor")

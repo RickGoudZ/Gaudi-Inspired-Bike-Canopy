@@ -10,7 +10,7 @@ from mathutils import Vector
 
 from . import exports, scene as sc
 from .solver import ModelError, Relaxer, adjust_slack, dumps, first_slack, inverted, loads, remap_positions, run_checks
-from .solver.peaks import ROUNDS, peaks, tolerance
+from .solver.peaks import ROUNDS, peaks, rises, tolerance
 
 CHUNK_SECONDS = 0.03
 TIMER_SECONDS = 0.05
@@ -89,12 +89,17 @@ class GAUDI_OT_connect_nodes(bpy.types.Operator):
 
 def _add_chain(operator, context, start, end):
     scene = context.scene
-    peak = round(scene.gaudi.new_peak, 5)
-    obj = sc.add_chain(scene, start, end, 1.15, peak_height=peak)
+    if "chain" in start and "chain" in end:  # node to node: height square to the chord between the two nodes
+        rise = round(scene.gaudi.new_rise, 5)
+        obj = sc.add_chain(scene, start, end, 1.15, rise=rise)
+    else:
+        peak = round(scene.gaudi.new_peak, 5)
+        obj = sc.add_chain(scene, start, end, 1.15, peak_height=peak)
     try:
         _, net = sc.refresh(scene)
         a, b = inverted(net.X0[net.chain_nodes[obj["gaudi_id"]][[0, -1]]])
-        obj["slack_ratio"] = first_slack(float(((a - b)[:2] ** 2).sum() ** 0.5), peak - max(a[2], b[2]))
+        height = rise if "rise" in obj else peak - max(a[2], b[2])
+        obj["slack_ratio"] = first_slack(float(((a - b)[:2] ** 2).sum() ** 0.5), height)
         sc.refresh(scene)
     except ModelError as e:
         bpy.data.objects.remove(obj)
@@ -192,6 +197,7 @@ class GAUDI_OT_solve(bpy.types.Operator):
     def _finish(self, context):
         checks = run_checks(self.model, self.net, self.relaxer)
         checks["peaks"] = peaks(self.net, self.relaxer.X)
+        checks["rises"] = rises(self.net, self.relaxer.X)
         checks["peak_misses"] = self.misses
         sc.apply_result(context.scene, self.model, self.net, self.relaxer, checks)
         s = self.relaxer.status
@@ -311,7 +317,7 @@ class GAUDI_OT_group_chains(bpy.types.Operator):
         name = next(f"G{i}" for i in range(1, len(taken) + 2) if f"G{i}" not in taken)
         for o in chains:
             o["group"] = name
-        sc.sync_groups(context.scene, peak={name: chains[0].get("peak_height", g.new_peak)})
+        sc.sync_groups(context.scene, peak={name: chains[0].get(sc.height_key(chains[0]), g.new_peak)})
         return {"FINISHED"}
 
 

@@ -132,6 +132,13 @@ def _validate_settings(settings):
         _number(settings["site"]["y"], "site y", 0, exclusive=True)
         _number(settings["clearance"]["min_height"], "clearance min_height")
         _number(settings["clearance"]["pillar_exclusion_radius"], "pillar_exclusion_radius", 0)
+        grading = settings.get("grading")
+        if grading is not None:  # optional (ADR 0008): graded link lengths
+            _number(grading["min"], "grading min", 0, exclusive=True)
+            _number(grading["max"], "grading max", grading["min"])
+            _number(grading["spread"], "grading spread", 0, exclusive=True)
+            if grading["spread"] > 1 or not isinstance(grading["short_ends"], bool):
+                raise ModelError("grading spread must be in (0, 1] and short_ends true or false")
     except (KeyError, TypeError) as e:
         raise ModelError(f"settings is missing {e}") from e
 
@@ -159,6 +166,8 @@ def validate(model):
         _number(c.get("slack_ratio"), f"Chain {c['id']!r} slack_ratio", 1.0)
         if "peak_height" in c:  # optional (ADR 0007): solve adjusts slack_ratio to reach this world Z
             _number(c["peak_height"], f"Chain {c['id']!r} peak_height")
+        if "rise" in c:  # optional (ADR 0008): height square to the chord, in its vertical plane
+            _number(c["rise"], f"Chain {c['id']!r} rise", 0, exclusive=True)
         if "group" in c and not (isinstance(c["group"], str) and c["group"]):
             raise ModelError(f"Chain {c['id']!r} group must be a non-empty name")
         _validate_anchor(c.get("start"), c["id"], "start", pillar_ids, chain_ids)
