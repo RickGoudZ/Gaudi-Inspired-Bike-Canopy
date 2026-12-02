@@ -19,9 +19,9 @@ def run_checks(model, net, relaxer):
 
     # Anchored chains: the host moved, so slack on the solved shape differs from the requested one.
     solved_slack = {}
-    for chain, ids in net.chain_nodes.items():
+    for chain, ids, length in zip(relaxer.chain_names, net.chain_nodes.values(), relaxer.chain_length):
         chord = float(np.linalg.norm(relaxer.X[ids[-1]] - relaxer.X[ids[0]]))
-        solved_slack[chain] = (len(ids) - 1) * settings["link_length"] / chord if chord > 0 else float("inf")
+        solved_slack[chain] = float(length) / chord if chord > 0 else float("inf")
 
     return {
         "converged": status.converged,

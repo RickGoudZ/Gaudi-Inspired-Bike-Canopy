@@ -6,6 +6,17 @@ from .checks import inverted
 MAX_SLACK = 3.0
 
 
+def rises(net, X):
+    """Each chain's arch height square to its chord, in the vertical plane through the chord, pointing up."""
+    roof, out = inverted(X), {}
+    for cid, ids in net.chain_nodes.items():
+        a, b = roof[ids[0]], roof[ids[-1]]
+        c = (b - a) / max(np.linalg.norm(b - a), 1e-12)
+        up = np.array([0.0, 0.0, 1.0]) - c[2] * c
+        out[cid] = float(((roof[ids] - a) @ (up / max(np.linalg.norm(up), 1e-12))).max())
+    return out
+
+
 def peaks(net, X):
     """Highest world Z of each chain's arch (the inverted shape)."""
     roof = inverted(X)
@@ -19,15 +30,22 @@ def adjust_slack(model, net, X, tolerance):
     misses maps chain id -> reached Z for targets that are off by more than tolerance.
     Uses the shallow-arch rule slack - 1 ~ rise^2, so a few solves converge.
     """
-    roof, reached = inverted(X), peaks(net, X)
+    roof, top, height = inverted(X), peaks(net, X), rises(net, X)
+    reached = {}
     changed, misses = False, {}
     for c in model["chains"]:
-        target = c.get("peak_height")
-        if target is None:
+        if "rise" in c:  # node-to-node: height square to the chord
+            target = c["rise"]
+            reached[c["id"]] = height[c["id"]]
+            rise, want = height[c["id"]], target
+        elif "peak_height" in c:
+            target = c["peak_height"]
+            reached[c["id"]] = top[c["id"]]
+            ids = net.chain_nodes[c["id"]]
+            base = float(roof[[ids[0], ids[-1]], 2].max())
+            rise, want = top[c["id"]] - base, target - base
+        else:
             continue
-        ids = net.chain_nodes[c["id"]]
-        base = float(roof[[ids[0], ids[-1]], 2].max())
-        rise, want = reached[c["id"]] - base, target - base
         if abs(reached[c["id"]] - target) <= tolerance:
             continue
         misses[c["id"]] = reached[c["id"]]
@@ -54,7 +72,7 @@ ROUNDS = 8
 
 def tolerance(settings):
     """How close a peak must get: whole links make finer control impossible."""
-    return max(0.01, 0.5 * settings["link_length"])
+    return max(0.01, 0.5 * max(settings["link_length"], (settings.get("grading") or {}).get("max", 0)))
 
 
 def solve_to_peaks(model, X=None, tension=None):

@@ -16,6 +16,13 @@ class GAUDI_PT_model(_Panel, bpy.types.Panel):
     def draw(self, context):
         g, col = context.scene.gaudi, self.layout.column()
         col.prop(g, "link_length")
+        col.prop(g, "graded")
+        if g.graded:
+            row = col.row(align=True)
+            row.prop(g, "link_min")
+            row.prop(g, "link_max")
+            col.prop(g, "link_spread", slider=True)
+            col.prop(g, "short_ends")
         row = col.row(align=True)
         row.prop(g, "site_x")
         row.prop(g, "site_y")
@@ -52,26 +59,32 @@ class GAUDI_PT_chains(_Panel, bpy.types.Panel):
         row = col.row(align=True)
         row.prop(g, "new_at")
         row.operator("gaudi.connect_to_chain")
-        col.operator("gaudi.connect_nodes")
+        row = col.row(align=True)
+        row.prop(g, "new_rise")
+        row.operator("gaudi.connect_nodes")
         row = col.row(align=True)
         row.operator("gaudi.group_chains")
         row.operator("gaudi.refresh")
         for group in g.groups:
-            col.prop(group, "peak_height", text=f"Group {group.name} peak")
+            col.prop(group, "peak_height", text=f"Group {group.name} height")
         links = {r["chain"]: r for r in sc.report(context.scene, "chain")}
-        reached = sc.parsed(g.checks_json).get("peaks", {}) if g.checks_json else {}
+        checks = sc.parsed(g.checks_json) if g.checks_json else {}
         for o in sc.objects_of_kind(context.scene, "chain"):
             row = col.row(align=True)
             row.label(text=o["gaudi_id"])
             if o.get("group"):
                 row.label(text=f"in {o['group']}")
+            elif "rise" in o:
+                row.prop(o, '["rise"]', text="Rise")
             elif "peak_height" in o:
                 row.prop(o, '["peak_height"]', text="Peak")
             else:
                 row.prop(o, '["slack_ratio"]', text="Slack")  # older files without a peak target
             entry = links.get(o["gaudi_id"])
             # Link count, slack after rounding to whole links, and the arch top reached by the last solve.
-            top = f" | top {reached[o['gaudi_id']]:.2f}" if o["gaudi_id"] in reached else ""
+            kind = "rises" if "rise" in o else "peaks"
+            reached = checks.get(kind, {})
+            top = f" | {'rise' if 'rise' in o else 'top'} {reached[o['gaudi_id']]:.2f}" if o["gaudi_id"] in reached else ""
             row.label(text=f"{entry['links']} | {entry['actual_slack']:.3f}{top}" if entry else "Refresh")
 
 
@@ -136,7 +149,7 @@ class GAUDI_PT_checks(_Panel, bpy.types.Panel):
         line(c["clearance_ok"], f"Clearance {clearance:.2f} m" if clearance is not None else "Clearance: no nodes checked")
         line(c["outside_site_nodes"] == 0, f"{c['outside_site_nodes']} nodes outside the site")
         for chain, z in c.get("peak_misses", {}).items():
-            line(False, f"{chain} peak reached {z:.2f} m, not its target")
+            line(False, f"{chain} height reached {z:.2f} m, not its target")
         for message in c["warnings"]:
             line(False, message)
 

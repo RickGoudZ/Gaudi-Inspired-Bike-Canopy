@@ -27,7 +27,7 @@ A weightless, inextensible, tension-only connection between two nodes, with the 
 _Avoid_: string, spring, chain segment, edge
 
 **Link length**:
-The single length shared by every link in the model.
+The length shared by every link in the model, unless graded links are on.
 _Avoid_: density, resolution, segment length
 
 **Junction**:
@@ -51,6 +51,14 @@ _Avoid_: load, mass, weight object, kg, N
 **Slack ratio**:
 A chain's length divided by the straight distance between its anchors. Solve derives it from the peak height.
 _Avoid_: sag, droop, tension setting
+
+**Graded links**:
+Link lengths that change along a chain between a min and a max, set by spread and by whether the ends are short or long.
+_Avoid_: variable density, tapered links
+
+**Rise**:
+The height of a node-to-node chain, measured square to the chord between its two nodes, in the vertical plane through the chord.
+_Avoid_: sag, perpendicular height, offset
 
 **Peak height**:
 The world Z of a chain's arch top. It is the design input; Solve sets the chain's slack ratio to reach it.
