@@ -68,7 +68,7 @@ def add_pillar(scene, location, gaudi_id=None):
     return obj
 
 
-def add_chain(scene, start, end, slack_ratio, gaudi_id=None):
+def add_chain(scene, start, end, slack_ratio, gaudi_id=None, peak_height=None, group=None):
     gaudi_id, order = _new_id(scene, "chain", "C", gaudi_id)
     curve = bpy.data.curves.new(f"Chain_{gaudi_id}", "CURVE")
     curve.dimensions = "3D"
@@ -79,6 +79,10 @@ def add_chain(scene, start, end, slack_ratio, gaudi_id=None):
     obj["gaudi_start"] = json.dumps(start)
     obj["gaudi_end"] = json.dumps(end)
     obj["slack_ratio"] = float(slack_ratio)
+    if peak_height is not None:
+        obj["peak_height"] = float(peak_height)
+    if group:
+        obj["group"] = group
     collection(scene, CHAINS).objects.link(obj)
     return obj
 
@@ -126,8 +130,13 @@ def scene_to_model(scene):
         x, y, z = o.matrix_world.translation
         model["pillars"].append({"id": o["gaudi_id"], "x": round(x, 5), "y": round(y, 5), "z": round(z, 5)})
     for o in objects_of_kind(scene, "chain"):
-        model["chains"].append({"id": o["gaudi_id"], "start": json.loads(o["gaudi_start"]),
-                                "end": json.loads(o["gaudi_end"]), "slack_ratio": o["slack_ratio"]})
+        c = {"id": o["gaudi_id"], "start": json.loads(o["gaudi_start"]), "end": json.loads(o["gaudi_end"]),
+             "slack_ratio": round(o["slack_ratio"], 6)}
+        if "peak_height" in o:
+            c["peak_height"] = _short(o["peak_height"])
+        if o.get("group"):
+            c["group"] = o["group"]
+        model["chains"].append(c)
     for o in objects_of_kind(scene, "weight"):
         model["point_weights"].append({"id": o["gaudi_id"], "chain": o["chain"], "at": o["at"],
                                        "magnitude": o["magnitude"]})
@@ -158,7 +167,7 @@ def model_to_scene(scene, model):
     for p in model["pillars"]:
         add_pillar(scene, (p["x"], p["y"], p["z"]), p["id"])
     for c in model["chains"]:
-        add_chain(scene, c["start"], c["end"], c["slack_ratio"], c["id"])
+        add_chain(scene, c["start"], c["end"], c["slack_ratio"], c["id"], c.get("peak_height"), c.get("group"))
     for w in model["point_weights"]:
         add_weight(scene, w["chain"], w["at"], w["magnitude"], w["id"])
     bpy.context.view_layer.update()
@@ -171,6 +180,7 @@ def refresh(scene):
     shortcut: previews follow pillars only here (Connect, Solve, Refresh), not live; a depsgraph handler if it annoys.
     """
     columns.sync(scene, objects_of_kind(scene, "pillar"), collection(scene, PILLARS))  # before validate: a deleted pillar's column goes too
+    sync_groups(scene)
     model = scene_to_model(scene)
     validate(model)
     net = discretise(model)
@@ -190,6 +200,25 @@ def refresh(scene):
             c.opted_out = previous.get(frozenset(entry["chains"]), False)
     g.report_json = json.dumps(net.report)
     return model, net
+
+
+def sync_groups(scene, peak=None):
+    """One group entry per group name on the chains; members take the group's peak height."""
+    g = scene.gaudi
+    known = {x.name: x.peak_height for x in g.groups}
+    known.update(peak or {})
+    members = {}
+    for o in objects_of_kind(scene, "chain"):
+        if o.get("group"):
+            members.setdefault(o["group"], []).append(o)
+    g.groups.clear()
+    for name, chains in members.items():
+        z = known.get(name, chains[0].get("peak_height", g.new_peak))
+        entry = g.groups.add()
+        entry.name = name
+        entry["peak_height"] = z  # item access: no update callback while rebuilding
+        for o in chains:
+            o["peak_height"] = z
 
 
 @lru_cache(maxsize=8)
@@ -285,9 +314,9 @@ def apply_result(scene, model, net, relaxer, checks):
     for o in objects_of_kind(scene, "weight"):
         ids = net.chain_nodes[o["chain"]]
         o.location = Vector(roof[ids[snap(o["at"], len(ids) - 1)]])
-    old = bpy.data.objects.get("Gaudi_Infill")
+    old = bpy.data.objects.get("Gaudi_Infill")  # infill was removed (ADR 0007): clear what older files carry
     if old is not None:
-        old["gaudi_stale"] = True
+        bpy.data.objects.remove(old)
     solved.update(net=net, X=relaxer.X.copy(), tension=relaxer.tension.copy())
     scene.gaudi.checks_json = json.dumps(checks)
     apply_display(scene)

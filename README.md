@@ -17,7 +17,7 @@ In Blender: **Edit > Preferences > Get Extensions > ⌄ > Install from Disk**, a
 ## Use
 
 1. **Pillars:** move the 3D cursor, set *Height* and click *Add pillar at cursor*: the support point sits that far above the cursor, with a column drawn up from the ground. Edit each pillar's X, Y and Z in the Pillars panel, or move the Empties freely; the columns follow.
-2. **Chains:** select two pillars and click *Connect*, or one pillar and one chain for *Connect to chain*. Set each chain's slack ratio in the list, which shows link count | actual ratio.
+2. **Chains:** set *Peak height* (world Z of the arch top), then select two pillars and click *Connect*. *Connect to chain* hangs a chain from a pillar or a chain to a station on another chain; *Connect selected nodes* (Edit Mode on the result mesh) hangs one between two picked nodes. Chain-to-chain ends never make pillars. *Group selected chains* binds chains to one shared peak height. Solve adjusts each chain's slack until its arch top reaches the target; the list shows link count | slack | reached top.
 3. **Solve:** click *Solve*. Press Esc to cancel; the previous result stays. Use the display buttons to switch between inverted, hanging or both.
 4. **Weights:** on a result mesh in Edit Mode, select nodes and click *Add weight at selected node(s)*. It re-solves from the current shape.
 5. **Checks** lists the residual, strain, taut chains (also red in the viewport), clearance, site and warnings.
@@ -40,6 +40,6 @@ python -m pytest tests
 ## Layout
 
 - `solver/`: pure Python and NumPy, no `bpy`. Model file, discretisation, relaxation, checks.
-- `blender_addon/`: the extension's front end. Frozen: it still reads and writes the same model file as the browser builder, but new features go to `web/`. `build_extension.py` bundles `solver/` into it.
+- `blender_addon/`: the extension's front end, used to make SolidWorks reference geometry. It reads and writes the same model file as the browser builder; peak heights and chain groups (ADR 0007) are Blender-only so far. `build_extension.py` bundles `solver/` into it.
 - `tests/`: `pytest`. The convex reference uses `cvxpy`, in tests only.
 - `web/`: the browser builder (Vite, TypeScript, three.js), the main modelling tool.

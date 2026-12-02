@@ -55,7 +55,7 @@ def run():
     select(pillars()["P1"], pillars()["P2"])
     bpy.ops.gaudi.connect()
     select(pillars()["P3"], pillars()["P4"])
-    g.new_slack = 1.2
+    g.new_peak = 4.0
     bpy.ops.gaudi.connect()
     assert set(chains()) == {"C1", "C2"}
     assert [(c.chain_a, c.chain_b) for c in g.crossings] == [("C1", "C2")]
@@ -141,34 +141,59 @@ def run():
     assert os.path.getsize(os.path.join(out, "roof_links.csv")) > 0
     assert len(json.load(open(os.path.join(out, "roof.json")))["links"]) > 0
 
-    # Infill: a tiled surface over the net, normals up, separate object, marked stale by the next solve.
-    g.tile_size = 0.5
-    bpy.ops.gaudi.build_infill()
-    tiles = bpy.data.objects["Gaudi_Infill"]
-    assert tiles.users_collection[0].name == "Gaudi_Infill" and len(tiles.data.polygons) > 50
-    assert all(p.normal.z > 0 for p in tiles.data.polygons), "infill normals must point up"
-    assert tiles["gaudi_gap"] < 1.0 and not tiles["gaudi_stale"], tiles["gaudi_gap"]
-    zs = [v.co.z for v in roof.data.vertices]
-    assert all(min(zs) - 0.1 < v.co.z < max(zs) + 0.1 for v in tiles.data.vertices), "no spikes"
-    for p in pillars().values():  # one big foot triangle per arch; each pillar here carries one arch
-        at = [v.index for v in tiles.data.vertices if (v.co - p.location).length < 1e-4]
-        assert len(at) == 1 and sum(at[0] in f.vertices for f in tiles.data.polygons) == 1, p.name
-    g.tile_size = 2.0
-    bpy.ops.gaudi.build_infill()
-    assert all(min(zs) - 0.1 < v.co.z < max(zs) + 0.1 for v in tiles.data.vertices), "no spikes at big tiles"
+    # Peak height: Solve sets each chain's slack so its arch top sits at the asked world Z.
+    tol = max(0.01, 0.5 * g.link_length)
+    chains()["C1"]["peak_height"] = 5.0
     bpy.ops.gaudi.solve()
-    assert tiles["gaudi_stale"]
-    print("infill", len(tiles.data.polygons), "tiles, gap", tiles["gaudi_gap"])
+    checks = json.loads(g.checks_json)
+    assert abs(checks["peaks"]["C1"] - 5.0) <= tol and not checks["peak_misses"], checks["peaks"]
+
+    # Chain group: one peak drives every member.
+    select(chains()["C1"], chains()["C2"])
+    bpy.ops.gaudi.group_chains()
+    assert [x.name for x in g.groups] == ["G1"]
+    g.groups[0].peak_height = 4.5
+    assert chains()["C1"]["peak_height"] == chains()["C2"]["peak_height"] == 4.5
+    bpy.ops.gaudi.solve()
+    peaks = json.loads(g.checks_json)["peaks"]
+    assert abs(peaks["C1"] - 4.5) <= tol and abs(peaks["C2"] - 4.5) <= tol, peaks
+    print("peaks", peaks)
+
+    # Chain to chain: between two chains, or two picked nodes; never a new pillar.
+    count = len(pillars())
+    select(chains()["C1"], chains()["C2"])
+    g.new_at, g.new_peak = 0.25, 5.0
+    bpy.ops.gaudi.connect_to_chain()
+    roof = bpy.data.objects["Gaudi_Inverted"]
+    bpy.context.view_layer.objects.active = roof
+    select(roof)
+    bpy.ops.object.mode_set(mode="EDIT")
+    bm = bmesh.from_edit_mesh(roof.data)
+    chain_layer, node_layer = bm.verts.layers.int["chain_id"], bm.verts.layers.int["node_index"]
+    for v in bm.verts:
+        v.select = v[node_layer] == 3 and v[chain_layer] in (0, 1)
+    bmesh.update_edit_mesh(roof.data)
+    bpy.ops.gaudi.connect_nodes()
+    assert len(pillars()) == count, "chain-to-chain ends must not make pillars"
+    hung = [o for o in chains().values() if "chain" in json.loads(o["gaudi_start"]) and "chain" in json.loads(o["gaudi_end"])]
+    assert len(hung) == 2, [o["gaudi_id"] for o in hung]
+    bpy.ops.gaudi.solve()
+    assert json.loads(g.checks_json)["converged"]
+    for o in hung:
+        bpy.data.objects.remove(o)
+    bpy.ops.gaudi.refresh()
+    assert "Gaudi_Infill" not in bpy.data.objects and not hasattr(g, "tile_size")
+    print("chain to chain ok")
 
     # Taut chain: a whole number of links with no slack.
-    select(pillars()["P1"], pillars()["P2"])
-    g.new_slack = 1.0
     pillars()["P1"].location.z = 0.0
     add_pillar(1, 8)
     add_pillar(13, 8)
     bpy.context.view_layer.update()
     select(pillars()["P5"], pillars()["P6"])
     bpy.ops.gaudi.connect()
+    del chains()["C3"]["peak_height"]  # an old-style chain with a fixed slack, so it can be taut
+    chains()["C3"]["slack_ratio"] = 1.0
     bpy.ops.gaudi.solve()
     checks = json.loads(g.checks_json)
     assert "C3" in checks["taut_chains"], checks

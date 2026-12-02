@@ -49,8 +49,16 @@ An extra concentrated weight hung at a station, measured in link weights (20 = a
 _Avoid_: load, mass, weight object, kg, N
 
 **Slack ratio**:
-A chain's length divided by the straight distance between its anchors. It is the control for arch height.
+A chain's length divided by the straight distance between its anchors. Solve derives it from the peak height.
 _Avoid_: sag, droop, tension setting
+
+**Peak height**:
+The world Z of a chain's arch top. It is the design input; Solve sets the chain's slack ratio to reach it.
+_Avoid_: rise, sag, arch height
+
+**Chain group**:
+Chains that share one peak height, so repeated sides of a module stay identical.
+_Avoid_: set, family, module
 
 **Taut chain**:
 A chain with no usable slack: it would have to stretch to reach its anchors, or its slack is about the size of the accepted stretch, shown by tension over the limit (ADR 0004). It is flagged, never silently lengthened.
@@ -77,10 +85,6 @@ _Avoid_: settle frame, convergence frame
 **Infill**:
 Roof cladding generated later on a solved inverted shape: panels, shapes, hole patterns. Never part of form-finding.
 _Avoid_: tarp, skin, membrane
-
-**Tile**:
-One triangle of infill.
-_Avoid_: panel, facet, face
 
 **Draft link length**:
 A coarser link length used only while dragging, for speed; the exact shape is solved on release.

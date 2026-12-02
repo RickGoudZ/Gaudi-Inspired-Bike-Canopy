@@ -8,8 +8,9 @@ from bpy.props import BoolProperty, EnumProperty, FloatProperty, StringProperty
 from bpy_extras.io_utils import ExportHelper, ImportHelper
 from mathutils import Vector
 
-from . import exports, infill, scene as sc
-from .solver import ModelError, Relaxer, dumps, inverted, loads, remap_positions, run_checks
+from . import exports, scene as sc
+from .solver import ModelError, Relaxer, adjust_slack, dumps, first_slack, inverted, loads, remap_positions, run_checks
+from .solver.peaks import ROUNDS, peaks, tolerance
 
 CHUNK_SECONDS = 0.03
 TIMER_SECONDS = 0.05
@@ -46,24 +47,54 @@ class GAUDI_OT_connect(bpy.types.Operator):
 
 
 class GAUDI_OT_connect_to_chain(bpy.types.Operator):
-    """Hang a chain from a selected pillar to a station on a selected chain"""
+    """Hang a chain from a selected pillar or chain to the station on a selected chain; no pillar is made there"""
     bl_idname = "gaudi.connect_to_chain"
     bl_label = "Connect to chain"
     bl_options = {"REGISTER", "UNDO"}
 
     def execute(self, context):
         pillars, chains = _selected(context, "pillar"), _selected(context, "chain")
-        if len(pillars) != 1 or len(chains) != 1:
-            self.report({"ERROR"}, "Select one pillar and one chain")
+        at = round(context.scene.gaudi.new_at, 5)
+        if len(pillars) == 1 and len(chains) == 1:
+            return _add_chain(self, context, {"chain": chains[0]["gaudi_id"], "at": at}, {"pillar": pillars[0]["gaudi_id"]})
+        if not pillars and len(chains) == 2:
+            return _add_chain(self, context, *({"chain": c["gaudi_id"], "at": at} for c in chains))
+        self.report({"ERROR"}, "Select one pillar and one chain, or two chains")
+        return {"CANCELLED"}
+
+
+class GAUDI_OT_connect_nodes(bpy.types.Operator):
+    """Hang a chain between the two nodes selected on a result mesh; no pillars are made"""
+    bl_idname = "gaudi.connect_nodes"
+    bl_label = "Connect selected nodes"
+    bl_options = {"REGISTER", "UNDO"}
+
+    @classmethod
+    def poll(cls, context):
+        obj = context.active_object
+        return obj is not None and obj.mode == "EDIT" and obj.name in (sc.INVERTED, sc.HANGING)
+
+    def execute(self, context):
+        try:
+            stations = sc.selected_stations(context.scene, context.active_object)
+        except ModelError as e:
+            self.report({"ERROR"}, str(e))
             return {"CANCELLED"}
-        host = {"chain": chains[0]["gaudi_id"], "at": round(context.scene.gaudi.new_at, 5)}
-        return _add_chain(self, context, host, {"pillar": pillars[0]["gaudi_id"]})
+        if len(stations) != 2:
+            self.report({"ERROR"}, "Select exactly two nodes in Edit Mode")
+            return {"CANCELLED"}
+        bpy.ops.object.mode_set(mode="OBJECT")
+        return _add_chain(self, context, *({"chain": c, "at": round(at, 6)} for c, at in stations))
 
 
 def _add_chain(operator, context, start, end):
     scene = context.scene
-    obj = sc.add_chain(scene, start, end, round(scene.gaudi.new_slack, 5))
+    peak = round(scene.gaudi.new_peak, 5)
+    obj = sc.add_chain(scene, start, end, 1.15, peak_height=peak)
     try:
+        _, net = sc.refresh(scene)
+        a, b = inverted(net.X0[net.chain_nodes[obj["gaudi_id"]][[0, -1]]])
+        obj["slack_ratio"] = first_slack(float(((a - b)[:2] ** 2).sum() ** 0.5), peak - max(a[2], b[2]))
         sc.refresh(scene)
     except ModelError as e:
         bpy.data.objects.remove(obj)
@@ -143,9 +174,25 @@ class GAUDI_OT_solve(bpy.types.Operator):
             tension = sc.solved["tension"]
         self.model, self.net = model, net
         self.relaxer = Relaxer(net, model["settings"], X, tension)
+        self.rounds = getattr(self, "rounds", 0) + 1
+
+    def _next_round(self, context):
+        """Peak heights: nudge slack ratios and re-solve warm until each arch top sits at its target. True if re-solving."""
+        changed, self.misses = adjust_slack(self.model, self.net, self.relaxer.X, tolerance(self.model["settings"]))
+        if not changed or self.rounds >= ROUNDS or not self.relaxer.status.converged:
+            return False
+        slack = {c["id"]: c["slack_ratio"] for c in self.model["chains"]}
+        for o in sc.objects_of_kind(context.scene, "chain"):
+            o["slack_ratio"] = slack[o["gaudi_id"]]
+        sc.solved.update(net=self.net, X=self.relaxer.X.copy(), tension=self.relaxer.tension.copy())
+        self.warm = True
+        self._start(context)
+        return True
 
     def _finish(self, context):
         checks = run_checks(self.model, self.net, self.relaxer)
+        checks["peaks"] = peaks(self.net, self.relaxer.X)
+        checks["peak_misses"] = self.misses
         sc.apply_result(context.scene, self.model, self.net, self.relaxer, checks)
         s = self.relaxer.status
         if s.converged and not s.taut:
@@ -162,8 +209,11 @@ class GAUDI_OT_solve(bpy.types.Operator):
         except ModelError as e:
             self.report({"ERROR"}, str(e))
             return {"CANCELLED"}
-        while not self.relaxer.status.done:
-            self.relaxer.step(1000)
+        while True:
+            while not self.relaxer.status.done:
+                self.relaxer.step(1000)
+            if not self._next_round(context):
+                break
         self._finish(context)
         return {"FINISHED"}
 
@@ -204,7 +254,7 @@ class GAUDI_OT_solve(bpy.types.Operator):
         context.window_manager.progress_update(status.iterations)
         context.workspace.status_text_set(
             f"Solving: iteration {status.iterations}, residual {status.residual:.2e}, strain {status.max_strain:.2e}. Esc to cancel")
-        if not status.done:
+        if not status.done or self._next_round(context):
             return {"RUNNING_MODAL"}
         self._end(context)
         self._finish(context)
@@ -245,6 +295,26 @@ class GAUDI_OT_add_weight(bpy.types.Operator):
         return {"FINISHED"}
 
 
+class GAUDI_OT_group_chains(bpy.types.Operator):
+    """Put the selected chains in a new chain group that shares one peak height"""
+    bl_idname = "gaudi.group_chains"
+    bl_label = "Group selected chains"
+    bl_options = {"REGISTER", "UNDO"}
+
+    def execute(self, context):
+        chains = _selected(context, "chain")
+        if len(chains) < 2:
+            self.report({"ERROR"}, "Select at least two chains")
+            return {"CANCELLED"}
+        g = context.scene.gaudi
+        taken = {x.name for x in g.groups}
+        name = next(f"G{i}" for i in range(1, len(taken) + 2) if f"G{i}" not in taken)
+        for o in chains:
+            o["group"] = name
+        sc.sync_groups(context.scene, peak={name: chains[0].get("peak_height", g.new_peak)})
+        return {"FINISHED"}
+
+
 class GAUDI_OT_export(bpy.types.Operator, ExportHelper):
     """Export the solved inverted shape"""
     bl_idname = "gaudi.export"
@@ -273,31 +343,6 @@ class GAUDI_OT_export(bpy.types.Operator, ExportHelper):
             self.report({"ERROR"}, str(e))
             return {"CANCELLED"}
         self.report({"INFO"}, f"Exported {path}")
-        return {"FINISHED"}
-
-
-class GAUDI_OT_build_infill(bpy.types.Operator):
-    """Cover the solved net with one smooth tiled mesh (Gaudi_Infill)"""
-    bl_idname = "gaudi.build_infill"
-    bl_label = "Build infill"
-    bl_options = {"REGISTER", "UNDO"}
-
-    def execute(self, context):
-        scene, g = context.scene, context.scene.gaudi
-        roof = bpy.data.objects.get(sc.INVERTED)
-        checks = sc.parsed(g.checks_json) if g.checks_json else {}
-        if roof is None or not checks.get("converged"):
-            self.report({"ERROR"}, "Solve to a converged shape first")
-            return {"CANCELLED"}
-        try:
-            _, gap = infill.build(roof.data, sc.objects_of_kind(scene, "pillar"), sc.objects_of_kind(scene, "chain"), g.tile_size, g.smoothness, sc.collection(scene, infill.NAME), infill.material())
-        except ValueError as e:
-            self.report({"ERROR"}, str(e))
-            return {"CANCELLED"}
-        if checks["taut_chains"]:
-            self.report({"WARNING"}, "Built on taut chains: " + ", ".join(checks["taut_chains"]))
-        else:
-            self.report({"INFO"}, f"Infill built, max gap {gap:.3f} m")
         return {"FINISHED"}
 
 

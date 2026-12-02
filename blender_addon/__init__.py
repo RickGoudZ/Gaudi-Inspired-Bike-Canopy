@@ -5,12 +5,12 @@ from bpy.props import PointerProperty
 from . import operators as ops, panels, props
 
 classes = (
-    props.GaudiCrossing, props.GaudiSettings,
-    ops.GAUDI_OT_add_pillar, ops.GAUDI_OT_connect, ops.GAUDI_OT_connect_to_chain, ops.GAUDI_OT_refresh,
+    props.GaudiCrossing, props.GaudiGroup, props.GaudiSettings,
+    ops.GAUDI_OT_add_pillar, ops.GAUDI_OT_connect, ops.GAUDI_OT_connect_to_chain, ops.GAUDI_OT_connect_nodes, ops.GAUDI_OT_group_chains, ops.GAUDI_OT_refresh,
     ops.GAUDI_OT_save_model, ops.GAUDI_OT_load_model, ops.GAUDI_OT_solve, ops.GAUDI_OT_add_weight,
-    ops.GAUDI_OT_export, ops.GAUDI_OT_build_infill, ops.GAUDI_OT_render_report,
+    ops.GAUDI_OT_export, ops.GAUDI_OT_render_report,
     panels.GAUDI_PT_model, panels.GAUDI_PT_pillars, panels.GAUDI_PT_chains, panels.GAUDI_PT_weights,
-    panels.GAUDI_PT_junctions, panels.GAUDI_PT_solve, panels.GAUDI_PT_checks, panels.GAUDI_PT_infill, panels.GAUDI_PT_output,
+    panels.GAUDI_PT_junctions, panels.GAUDI_PT_solve, panels.GAUDI_PT_checks, panels.GAUDI_PT_output,
 )
 
 
