@@ -167,7 +167,7 @@ def validate(model):
         if "peak_height" in c:  # optional (ADR 0007): solve adjusts slack_ratio to reach this world Z
             _number(c["peak_height"], f"Chain {c['id']!r} peak_height")
         if "rise" in c:  # optional (ADR 0008): height square to the chord, in its vertical plane
-            _number(c["rise"], f"Chain {c['id']!r} rise", 0, exclusive=True)
+            _number(c["rise"], f"Chain {c['id']!r} rise", 0)
         if "group" in c and not (isinstance(c["group"], str) and c["group"]):
             raise ModelError(f"Chain {c['id']!r} group must be a non-empty name")
         _validate_anchor(c.get("start"), c["id"], "start", pillar_ids, chain_ids)

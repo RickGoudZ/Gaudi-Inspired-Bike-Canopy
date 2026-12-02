@@ -9,6 +9,6 @@ The team designs a modular canopy and reads arch heights against the ground in S
 - **Model file version 2.** Rejected for now: `peak_height` and `group` are optional chain fields in version 1, so older files load as before (slack-driven chains). The browser builder ignores them and drops them if it re-saves a file.
 
 ## Consequences
-- A peak is met only to about half a link, because chains have a whole number of links; misses are listed in Checks.
+- A peak is met only to about half a link, because chains have a whole number of links; misses are listed in Checks. (Superseded by ADR 0009: targets are now met within 2 mm.)
 - A peak below a chain's own anchors cannot be reached and is reported, never forced.
 - Weight hung from a chain makes the host sag, so its arch top rises; the peak loop re-balances grouped and targeted hosts together.

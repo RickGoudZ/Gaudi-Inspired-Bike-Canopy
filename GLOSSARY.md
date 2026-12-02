@@ -27,7 +27,7 @@ A weightless, inextensible, tension-only connection between two nodes, with the 
 _Avoid_: string, spring, chain segment, edge
 
 **Link length**:
-The length shared by every link in the model, unless graded links are on.
+The length shared by every link in the model, unless graded links are on; a chain with a height target stretches its links slightly to fit (ADR 0009).
 _Avoid_: density, resolution, segment length
 
 **Junction**:

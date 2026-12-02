@@ -10,7 +10,7 @@ from mathutils import Vector
 
 from . import exports, scene as sc
 from .solver import ModelError, Relaxer, adjust_slack, dumps, first_slack, inverted, loads, remap_positions, run_checks
-from .solver.peaks import ROUNDS, peaks, rises, tolerance
+from .solver.peaks import ROUNDS, peaks, rises, settle_counts, tolerance
 
 CHUNK_SECONDS = 0.03
 TIMER_SECONDS = 0.05
@@ -170,21 +170,27 @@ class GAUDI_OT_solve(bpy.types.Operator):
     warm: BoolProperty(name="Warm start", description="Start from the previous shape", default=False, options={"SKIP_SAVE"})
     running = False
 
+    def _reset(self):
+        """Every Solve starts fresh: no rounds or secant history carried over from an earlier one."""
+        self.rounds, self.history, self.misses, self.counts, self.recounts = 0, {}, {}, {}, {}
+
     def _start(self, context):
         scene = context.scene
-        model, net = sc.refresh(scene)
+        model, net = sc.refresh(scene, self.counts)
         X = tension = None
         if self.warm and sc.solved["net"] is not None:
             X = remap_positions(net, sc.solved["net"], sc.solved["X"])
             tension = sc.solved["tension"]
         self.model, self.net = model, net
         self.relaxer = Relaxer(net, model["settings"], X, tension)
-        self.rounds = getattr(self, "rounds", 0) + 1
+        self.rounds += 1
 
     def _next_round(self, context):
         """Peak heights: nudge slack ratios and re-solve warm until each arch top sits at its target. True if re-solving."""
-        changed, self.misses = adjust_slack(self.model, self.net, self.relaxer.X, tolerance(self.model["settings"]))
-        if not changed or self.rounds >= ROUNDS or not self.relaxer.status.converged:
+        changed, self.misses = adjust_slack(self.model, self.net, self.relaxer.X, tolerance(self.model["settings"]), self.history)
+        changed = changed or settle_counts(self.model, self.net, self.counts, self.recounts)  # re-fit counts only once heights are met
+        self.counts.update({c: len(ids) - 1 for c, ids in self.net.chain_nodes.items() if c not in self.counts})
+        if not changed or self.rounds >= ROUNDS or self.relaxer.status.out_of_iterations:  # strained rounds still teach the next
             return False
         slack = {c["id"]: c["slack_ratio"] for c in self.model["chains"]}
         for o in sc.objects_of_kind(context.scene, "chain"):
@@ -210,6 +216,7 @@ class GAUDI_OT_solve(bpy.types.Operator):
 
     def execute(self, context):
         # Blocking form, for scripts and background Blender.
+        self._reset()
         try:
             self._start(context)
         except ModelError as e:
@@ -227,6 +234,7 @@ class GAUDI_OT_solve(bpy.types.Operator):
         if GAUDI_OT_solve.running:
             self.report({"WARNING"}, "A solve is already running")
             return {"CANCELLED"}
+        self._reset()
         try:
             self._start(context)
         except ModelError as e:
