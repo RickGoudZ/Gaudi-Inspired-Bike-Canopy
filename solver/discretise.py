@@ -50,6 +50,9 @@ def _shape(settings, n):
     return lo + (hi - lo) * d * d * (3 - 2 * d)  # smoothstep: no kink where the change ends
 
 
+SAME_NODE = 0.9  # in links: closer anchors on one host share a node
+
+
 def snap(at, n):
     # floor(x + .5), not round(): Python's round() goes to even and would not match a JS port.
     return int(math.floor(at * n + 0.5))
@@ -121,6 +124,22 @@ def discretise(model, previous=None, hold=None):
     ends = {}         # chain_id -> (start, end) positions of the straight line
     counts = {}
     rests = {}        # chain_id -> link lengths
+    stations = {}     # host chain_id -> anchor stations already placed on it
+
+    def station(anchor):
+        """An anchor less than one link from an earlier anchor on the same host shares its node (ADR 0010).
+
+        Stations are fractions of the link count, so two chains picked on one node at different times
+        carry slightly different fractions and would split onto neighbours as the host's count changes.
+        Anchors picked on neighbouring nodes on purpose are a whole link apart and stay apart.
+        """
+        host, at = anchor["chain"], anchor["at"]
+        for seen in stations.setdefault(host, []):
+            if abs(seen - at) * counts[host] < SAME_NODE:
+                return seen
+        stations[host].append(at)
+        return at
+
     pillar_nodes = {}
 
     for chain in chain_order(model):
@@ -129,11 +148,12 @@ def discretise(model, previous=None, hold=None):
         def anchor_position(anchor):
             if "pillar" in anchor:
                 return pillars[anchor["pillar"]]
+            at = station(anchor)
             if "rise" in chain and previous is not None and anchor["chain"] in previous[0].chain_nodes:
                 ids = previous[0].chain_nodes[anchor["chain"]]
-                return previous[1][ids[snap(anchor["at"], len(ids) - 1)]].copy()  # where the node is now, not where it began
+                return previous[1][ids[snap(at, len(ids) - 1)]].copy()  # where the node is now, not where it began
             host = raw[anchor["chain"]]
-            node = snap(anchor["at"], counts[anchor["chain"]])
+            node = snap(at, counts[anchor["chain"]])
             return nodes.pos[nodes.find(host[node])].copy()
 
         a, b = anchor_position(chain["start"]), anchor_position(chain["end"])
@@ -159,7 +179,7 @@ def discretise(model, previous=None, hold=None):
                 else:
                     nodes.merge(nodes.find(pillar_nodes[pid]), nodes.find(node))
             else:
-                index = snap(anchor["at"], counts[anchor["chain"]])
+                index = snap(station(anchor), counts[anchor["chain"]])
                 host = nodes.find(raw[anchor["chain"]][index])
                 nodes.merge(host, nodes.find(node))
                 report.append({"kind": "anchor", "chain": cid, "end": end, "host": anchor["chain"],
