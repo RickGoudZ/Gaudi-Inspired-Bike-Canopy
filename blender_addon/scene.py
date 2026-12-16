@@ -148,6 +148,8 @@ def scene_to_model(scene):
             c["rise"] = _short(o["rise"])
         if o.get("group"):
             c["group"] = o["group"]
+        if o.get("flat"):
+            c["flat"] = True
         model["chains"].append(c)
     for o in objects_of_kind(scene, "weight"):
         model["point_weights"].append({"id": o["gaudi_id"], "chain": o["chain"], "at": o["at"],
@@ -184,7 +186,9 @@ def model_to_scene(scene, model):
     for p in model["pillars"]:
         add_pillar(scene, (p["x"], p["y"], p["z"]), p["id"])
     for c in model["chains"]:
-        add_chain(scene, c["start"], c["end"], c["slack_ratio"], c["id"], c.get("peak_height"), c.get("group"), c.get("rise"))
+        obj = add_chain(scene, c["start"], c["end"], c["slack_ratio"], c["id"], c.get("peak_height"), c.get("group"), c.get("rise"))
+        if c.get("flat"):
+            obj["flat"] = True
     for w in model["point_weights"]:
         add_weight(scene, w["chain"], w["at"], w["magnitude"], w["id"])
     bpy.context.view_layer.update()
@@ -198,6 +202,9 @@ def refresh(scene, counts=None):
     """
     columns.sync(scene, objects_of_kind(scene, "pillar"), collection(scene, PILLARS))  # before validate: a deleted pillar's column goes too
     sync_groups(scene)
+    for o in objects_of_kind(scene, "chain"):  # pillar-to-pillar chains get the Flat toggle (ADR 0011)
+        if "flat" not in o and all("pillar" in json.loads(o[k]) for k in ("gaudi_start", "gaudi_end")):
+            o["flat"] = False
     model = scene_to_model(scene)
     validate(model)
     # Rise chains span their hosts' solved nodes, so a chain joined after a solve starts where those nodes are now.

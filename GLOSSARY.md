@@ -64,6 +64,10 @@ _Avoid_: sag, perpendicular height, offset
 The world Z of a chain's arch top. It is the design input; Solve sets the chain's slack ratio to reach it.
 _Avoid_: rise, sag, arch height
 
+**Flat chain**:
+A chain between two pillars held in the vertical plane through them, so module edges stay planar; loads still shape its arch within that plane.
+_Avoid_: straight chain, locked chain, edge beam
+
 **Chain group**:
 Chains that share one peak height, so repeated sides of a module stay identical.
 _Avoid_: set, family, module

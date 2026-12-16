@@ -240,6 +240,20 @@ def run():
     assert "Gaudi_Infill" not in bpy.data.objects and not hasattr(g, "tile_size")
     print("chain to chain ok")
 
+    # Flat chain: C1 stays in the vertical plane through its pillars (y = 2) though C2 crosses it.
+    assert chains()["C1"]["flat"] is False or chains()["C1"]["flat"] == 0
+    chains()["C1"]["flat"] = True
+    bpy.ops.gaudi.solve()
+    assert json.loads(g.checks_json)["converged"]
+    mesh = bpy.data.objects["Gaudi_Inverted"].data
+    order = json.loads(mesh["gaudi_chains"])
+    ys = [v.co.y for v, c in zip(mesh.vertices, mesh.attributes["chain_id"].data) if order[c.value] == "C1"]
+    assert max(abs(y - 2.0) for y in ys) < 1e-5, max(abs(y - 2.0) for y in ys)
+    bpy.ops.gaudi.save_model(filepath=os.path.join(out, "flat.json"))
+    assert json.load(open(os.path.join(out, "flat.json")))["chains"][0]["flat"] is True
+    chains()["C1"]["flat"] = False
+    print("flat ok")
+
     # Taut chain: a whole number of links with no slack.
     pillars()["P1"].location.z = 0.0
     add_pillar(1, 8)
