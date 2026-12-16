@@ -142,11 +142,11 @@ def run():
     assert len(json.load(open(os.path.join(out, "roof.json")))["links"]) > 0
 
     # Peak height: Solve sets each chain's slack so its arch top sits at the asked world Z.
-    tol = max(0.01, 0.5 * g.link_length)
+    tol = 0.002  # targeted chains fit their length exactly (ADR 0009)
     chains()["C1"]["peak_height"] = 5.0
     bpy.ops.gaudi.solve()
     checks = json.loads(g.checks_json)
-    assert abs(checks["peaks"]["C1"] - 5.0) <= tol and not checks["peak_misses"], checks["peaks"]
+    assert abs(checks["peaks"]["C1"] - 5.0) <= tol and not checks["peak_misses"], (checks["peaks"], checks["converged"], checks["iterations"], checks["taut_chains"], checks["max_strain"])
 
     # Chain group: one peak drives every member.
     select(chains()["C1"], chains()["C2"])
@@ -158,6 +158,18 @@ def run():
     peaks = json.loads(g.checks_json)["peaks"]
     assert abs(peaks["C1"] - 4.5) <= tol and abs(peaks["C2"] - 4.5) <= tol, peaks
     print("peaks", peaks)
+
+    # Re-solve: A, then B, then back to A gives A's shape again.
+    def roof_points():
+        return [v.co.copy() for v in bpy.data.objects["Gaudi_Inverted"].data.vertices]
+    first = roof_points()
+    g.groups[0].peak_height = 5.0
+    bpy.ops.gaudi.solve()
+    assert abs(json.loads(g.checks_json)["peaks"]["C1"] - 5.0) <= tol
+    g.groups[0].peak_height = 4.5
+    bpy.ops.gaudi.solve()
+    again = roof_points()
+    assert len(again) == len(first) and max((p - q).length for p, q in zip(first, again)) < 0.01, ("revert must re-solve to A", len(first), len(again), max((p - q).length for p, q in zip(first, again)), json.loads(g.checks_json)["peaks"])
 
     # Chain to chain: between two chains, or two picked nodes; never a new pillar.
     count = len(pillars())
@@ -192,6 +204,19 @@ def run():
     for o in hung:
         assert abs(checks["rises"][o["gaudi_id"]] - 2.0) <= tol, checks["rises"]
     pillars()["P2"].location.z -= 0.5
+    bpy.context.view_layer.update()
+    # Rise 0: straight between the hosts' solved nodes and not flagged taut; small steps above that each show.
+    picked = hung[1]
+    picked["rise"] = 0.0
+    bpy.ops.gaudi.solve()
+    checks = json.loads(g.checks_json)
+    assert checks["rises"][picked["gaudi_id"]] < tol and picked["gaudi_id"] not in checks["taut_chains"], checks["rises"]
+    steps = []
+    for r in (0.6, 0.65, 0.7):
+        picked["rise"] = r
+        bpy.ops.gaudi.solve()
+        steps.append(json.loads(g.checks_json)["rises"][picked["gaudi_id"]])
+        assert abs(steps[-1] - r) <= tol, (r, steps)
     bpy.context.view_layer.update()
 
     # Graded links: short at the ends, long in the middle, then the reverse; links stay within min and max.

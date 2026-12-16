@@ -191,7 +191,7 @@ def model_to_scene(scene, model):
     refresh(scene)
 
 
-def refresh(scene):
+def refresh(scene, counts=None):
     """Re-read the objects: chain previews, crossing list and snap report. Returns (model, net).
 
     shortcut: previews follow pillars only here (Connect, Solve, Refresh), not live; a depsgraph handler if it annoys.
@@ -200,10 +200,10 @@ def refresh(scene):
     sync_groups(scene)
     model = scene_to_model(scene)
     validate(model)
-    net = discretise(model)
+    # Rise chains span their hosts' solved nodes, so a chain joined after a solve starts where those nodes are now.
+    net = discretise(model, None if solved["net"] is None else (solved["net"], solved["X"]), counts)
     for o in objects_of_kind(scene, "chain"):
-        ids = net.chain_nodes[o["gaudi_id"]]
-        a, b = inverted(net.X0[[ids[0], ids[-1]]])
+        a, b = inverted(np.array(net.ends[o["gaudi_id"]]))
         points = o.data.splines[0].points
         points[0].co = (*a, 1.0)
         points[1].co = (*b, 1.0)

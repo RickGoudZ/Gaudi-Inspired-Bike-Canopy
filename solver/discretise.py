@@ -1,5 +1,5 @@
 """model -> Network: real-chain nodes and links (DESIGN 4.3). Inputs stay z-up; X0 is the hanging frame."""
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from itertools import combinations
 import math
 
@@ -19,30 +19,35 @@ class Network:
     link_owner: list          # per link, its chain_id
     chain_nodes: dict         # chain_id -> (n+1,) node indices in chain order
     report: list              # dicts with a "kind": chain, weight, anchor, junction or warning
+    straight: frozenset = frozenset()  # rise-0 chains: kept straight, never flagged taut (ADR 0009)
+    ends: dict = field(default_factory=dict)  # chain_id -> (start, end) of its straight line, hanging frame
 
 
-def link_lengths(settings, target):
-    """Link lengths along one chain whose total is closest to `target`.
+def link_lengths(settings, target, exact=False, n=None):
+    """Link lengths along one chain: a whole number of links whose total is closest to `target`.
 
     Equal links of link_length unless settings has "grading" {min, max, spread, short_ends} (ADR 0008):
     links grow from one length at the ends to the other at the middle; spread is how far, as a
     share of half the chain, the change reaches. Stations stay fractions of the link count.
+    exact (ADR 0009): the links are scaled so the total is exactly `target`; `n` fixes their count.
     """
+    if n is None:
+        n0 = max(1, snap(target / _shape(settings, 64).mean(), 1))
+        n = min((n0, n0 - 1, n0 + 1), key=lambda k: abs(_shape(settings, k).sum() - target) if k >= 1 else math.inf)
+    lens = _shape(settings, n)
+    return lens * (target / lens.sum()) if exact else lens
+
+
+def _shape(settings, n):
     grading = settings.get("grading")
     if not grading:
-        n = max(1, snap(target / settings["link_length"], 1))
         return np.full(n, float(settings["link_length"]))
     lo, hi, spread = grading["min"], grading["max"], grading["spread"]
     if not grading["short_ends"]:
         lo, hi = hi, lo
-
-    def lengths(n):
-        u = (np.arange(n) + 0.5) / n
-        d = np.minimum(np.minimum(u, 1 - u) * 2 / spread, 1.0)
-        return lo + (hi - lo) * d * d * (3 - 2 * d)  # smoothstep: no kink where the change ends
-
-    n0 = max(1, snap(target / lengths(64).mean(), 1))
-    return min((lengths(n) for n in range(max(1, n0 - 1), n0 + 2)), key=lambda x: abs(x.sum() - target))
+    u = (np.arange(n) + 0.5) / n
+    d = np.minimum(np.minimum(u, 1 - u) * 2 / spread, 1.0)
+    return lo + (hi - lo) * d * d * (3 - 2 * d)  # smoothstep: no kink where the change ends
 
 
 def snap(at, n):
@@ -102,7 +107,9 @@ def _plan_crossing(a0, a1, b0, b1):
     return (t, u) if 0 <= t <= 1 and 0 <= u <= 1 else None
 
 
-def discretise(model):
+def discretise(model, previous=None, hold=None):
+    """previous: (Network, X) of the last solve; rise chains then span their hosts' solved nodes (ADR 0009).
+    hold: chain_id -> link count, so height-targeted chains keep their count while Solve tunes their length."""
     settings = model["settings"]
     L = float(settings["link_length"])
     pillars = {p["id"]: np.array([p["x"], p["y"], -p["z"]], float) for p in model["pillars"]}
@@ -122,6 +129,9 @@ def discretise(model):
         def anchor_position(anchor):
             if "pillar" in anchor:
                 return pillars[anchor["pillar"]]
+            if "rise" in chain and previous is not None and anchor["chain"] in previous[0].chain_nodes:
+                ids = previous[0].chain_nodes[anchor["chain"]]
+                return previous[1][ids[snap(anchor["at"], len(ids) - 1)]].copy()  # where the node is now, not where it began
             host = raw[anchor["chain"]]
             node = snap(anchor["at"], counts[anchor["chain"]])
             return nodes.pos[nodes.find(host[node])].copy()
@@ -130,7 +140,8 @@ def discretise(model):
         span = float(np.linalg.norm(b - a))
         if span < 1e-9:
             raise ModelError(f"Chain {cid!r} has coinciding anchors after snapping to nodes")
-        lens = link_lengths(settings, chain["slack_ratio"] * span)
+        exact = "rise" in chain or "peak_height" in chain
+        lens = link_lengths(settings, chain["slack_ratio"] * span, exact, (hold or {}).get(cid) if exact else None)
         n, total = len(lens), float(lens.sum())
         counts[cid], ends[cid], rests[cid] = n, (a, b), lens
         cum = np.r_[0.0, np.cumsum(lens)] / total
@@ -201,6 +212,7 @@ def discretise(model):
         fixed[i] = nodes.pillar[root] is not None
 
     chain_nodes, links, link_owner, rest = {}, [], [], []
+    straight = frozenset(c["id"] for c in model["chains"] if c.get("rise") == 0)
     for c in model["chains"]:
         cid = c["id"]
         ids = np.array([index_of[nodes.find(r)] for r in raw[cid]], int)
@@ -212,6 +224,10 @@ def discretise(model):
             link_owner.append(cid)
             rest.append(length)
             load[[p, q]] += 0.5 * length / L  # self-weight per length, as a real chain; 1 link weight = one link_length
+        if cid in straight:  # a rise-0 chain hands its weight to its two ends, so it stays a straight line
+            inner = ids[1:-1]
+            load[[ids[0], ids[-1]]] += load[inner].sum() / 2 if len(inner) else 0.0
+            load[inner] = 0.0
 
     for w in model["point_weights"]:
         k = snap(w["at"], counts[w["chain"]])
@@ -223,5 +239,5 @@ def discretise(model):
             load[i] += w["magnitude"]
 
     links = np.array(links, int).reshape(-1, 2)
-    return Network(X0=X0, fixed=fixed, load=load, links=links, rest=np.array(rest, float),
+    return Network(X0=X0, fixed=fixed, load=load, links=links, rest=np.array(rest, float), straight=straight, ends=ends,
                    node_owner=node_owner, link_owner=link_owner, chain_nodes=chain_nodes, report=report)

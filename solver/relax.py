@@ -176,7 +176,7 @@ class Relaxer:
         s = self.status
         s.done = True
         s.out_of_iterations = out_of_iterations
-        s.taut = [c for c, taut in zip(self.chain_names, self._taut_chains(X, tension)) if taut]
+        s.taut = [c for c, taut in zip(self.chain_names, self._taut_chains(X, tension)) if taut and c not in self.net.straight]
         return True
 
 
