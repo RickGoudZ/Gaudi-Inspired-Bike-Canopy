@@ -1,0 +1,383 @@
+joint,mass kg,middle x y z,bar,bar diameter mm,length from the middle mm,end,end point x y z
+Node-B010-B011-B081-B082-0,5.88,3808.6 1278.5 2910.6,stem to tube 06,52,120.8,"curved foot 4 mm fillet all round, 2840 mm along the tube, turned 93.6 deg",3727.5 1189.1 2915.7
+Node-B010-B011-B081-B082-0,5.88,3808.6 1278.5 2910.6,"arm to Rail-B010-B011, first end",40,183.2,"round cap 6 mm, welded on the rail, bar meets it from the side",3675.7 1317.0 3028.9
+Node-B010-B011-B081-B082-0,5.88,3808.6 1278.5 2910.6,"arm to Rail-B081-B082, first end",40,223.4,"round cap 6 mm, welded on the rail, bar meets it from the side",3768.3 1055.8 2915.9
+Node-B010-B011-F013-F014-1,3.71,4835.6 2463.9 3570.8,stem to tube 04,52,20.8,"curved foot 4 mm fillet all round, 4084 mm along the tube, turned 240.5 deg",4853.8 2457.3 3578.6
+Node-B010-B011-F013-F014-1,3.71,4835.6 2463.9 3570.8,"arm to Rail-B010-B011, last end",40,75.6,"round cap 6 mm, welded on the rail",4811.9 2395.4 3535.0
+Node-B010-B011-F013-F014-1,3.71,4835.6 2463.9 3570.8,"arm to Rail-B011-F013, last end",40,51.0,"round cap 6 mm, welded on the rail",4795.1 2425.2 3563.1
+Node-B010-B011-F013-F014-1,3.71,4835.6 2463.9 3570.8,"arm to Rail-F013-F014, last end",40,28.4,"round cap 6 mm, welded on the rail",4805.7 2466.2 3587.5
+Node-B010-B011-F013-F014-1,3.71,4835.6 2463.9 3570.8,"arm to Rail-F014-edge0, first end",40,48.0 + bend + 142.9,"flange 10 mm, bar through its bore, welded on the face and ground flat",4887.3 2636.8 3624.9
+Node-B011-F002-F003-F013-2,6.54,3165.0 1612.1 3409.5,stem to tube 06,58,98.4,"curved foot 4 mm fillet all round, 3688 mm along the tube, turned 194.8 deg",3228.7 1584.2 3479.1
+Node-B011-F002-F003-F013-2,6.54,3165.0 1612.1 3409.5,"arm to Rail-B011-F013, first end",40,195.6,"round cap 6 mm, welded on the rail, bar meets it from the side",3261.4 1694.7 3563.1
+Node-B011-F002-F003-F013-2,6.54,3165.0 1612.1 3409.5,"arm to Rail-F002-F003, last end",45,208.0,"round cap 6 mm, welded on the rail",3149.6 1556.4 3614.1
+Node-B017-B018-B083-B084-3,5.69,3793.7 -1293.4 2933.7,stem to tube 17,52,120.8,"curved foot 4 mm fillet all round, 2871 mm along the tube, turned 266.5 deg",3712.5 -1204.1 2938.8
+Node-B017-B018-B083-B084-3,5.69,3793.7 -1293.4 2933.7,"arm to Rail-B017-B018, first end",40,155.0,"round cap 6 mm, welded on the rail, bar meets it from the side",3675.7 -1317.0 3028.9
+Node-B017-B018-B083-B084-3,5.69,3793.7 -1293.4 2933.7,"arm to Rail-B083-B084, first end",40,236.1,"round cap 6 mm, welded on the rail, bar meets it from the side",3768.3 -1055.8 2915.9
+Node-B017-B018-F018-F019-4,4.20,4851.4 -2452.4 3535.1,stem to tube 03,52,20.8,"curved foot 4 mm fillet all round, 9428 mm along the tube, turned 222.0 deg",4865.3 -2442.3 3546.7
+Node-B017-B018-F018-F019-4,4.20,4851.4 -2452.4 3535.1,"arm to Rail-B017-B018, last end",40,63.8,"round cap 6 mm, welded on the rail",4811.9 -2395.4 3535.0
+Node-B017-B018-F018-F019-4,4.20,4851.4 -2452.4 3535.1,"arm to Rail-B018-F018, last end",40,63.1,"round cap 6 mm, welded on the rail",4795.1 -2425.2 3563.1
+Node-B017-B018-F018-F019-4,4.20,4851.4 -2452.4 3535.1,"arm to Rail-F018-F019, last end",40,65.7,"round cap 6 mm, welded on the rail",4805.7 -2466.2 3587.5
+Node-B017-B018-F018-F019-4,4.20,4851.4 -2452.4 3535.1,"arm to Rail-F019-edge2, last end",40,48.0 + bend + 161.4,"flange 10 mm, bar through its bore, welded on the face and ground flat",4887.3 -2637.0 3624.4
+Node-B018-F005-F006-F018-5,7.64,3247.0 -1549.9 3344.4,stem to tube 17,58,73.4,"curved foot 4 mm fillet all round, 3567 mm along the tube, turned 168.5 deg",3292.4 -1525.3 3396.5
+Node-B018-F005-F006-F018-5,7.64,3247.0 -1549.9 3344.4,"arm to Rail-B018-F018, first end",40,261.1,"round cap 6 mm, welded on the rail, bar meets it from the side",3261.4 -1694.7 3563.1
+Node-B018-F005-F006-F018-5,7.64,3247.0 -1549.9 3344.4,"arm to Rail-F005-F006, last end",45,283.5,"round cap 6 mm, welded on the rail, bar meets it from the side",3149.6 -1556.4 3614.1
+Node-B024-B025-B085-B086-7,5.69,-3793.7 1293.4 2933.7,stem to tube 08,52,120.8,"curved foot 4 mm fillet all round, 2871 mm along the tube, turned 266.5 deg",-3712.5 1204.1 2938.8
+Node-B024-B025-B085-B086-7,5.69,-3793.7 1293.4 2933.7,"arm to Rail-B024-B025, last end",40,155.0,"round cap 6 mm, welded on the rail, bar meets it from the side",-3675.7 1317.0 3028.9
+Node-B024-B025-B085-B086-7,5.69,-3793.7 1293.4 2933.7,"arm to Rail-B085-B086, last end",40,236.1,"round cap 6 mm, welded on the rail, bar meets it from the side",-3768.3 1055.8 2915.9
+Node-B024-B025-F023-F024-6,4.20,-4851.4 2452.4 3535.1,stem to tube 10,52,20.8,"curved foot 4 mm fillet all round, 9428 mm along the tube, turned 222.0 deg",-4865.3 2442.3 3546.7
+Node-B024-B025-F023-F024-6,4.20,-4851.4 2452.4 3535.1,"arm to Rail-B024-B025, first end",40,63.8,"round cap 6 mm, welded on the rail",-4811.9 2395.4 3535.0
+Node-B024-B025-F023-F024-6,4.20,-4851.4 2452.4 3535.1,"arm to Rail-B025-F023, first end",40,63.1,"round cap 6 mm, welded on the rail",-4795.1 2425.2 3563.1
+Node-B024-B025-F023-F024-6,4.20,-4851.4 2452.4 3535.1,"arm to Rail-F023-F024, first end",40,65.7,"round cap 6 mm, welded on the rail",-4805.7 2466.2 3587.5
+Node-B024-B025-F023-F024-6,4.20,-4851.4 2452.4 3535.1,"arm to Rail-F024-edge2, last end",40,48.0 + bend + 161.5,"flange 10 mm, bar through its bore, welded on the face and ground flat",-4887.3 2636.9 3624.5
+Node-B025-F008-F009-F023-8,7.64,-3247.0 1549.9 3344.4,stem to tube 08,58,73.4,"curved foot 4 mm fillet all round, 3567 mm along the tube, turned 168.5 deg",-3292.4 1525.3 3396.5
+Node-B025-F008-F009-F023-8,7.64,-3247.0 1549.9 3344.4,"arm to Rail-B025-F023, last end",40,261.1,"round cap 6 mm, welded on the rail, bar meets it from the side",-3261.4 1694.7 3563.1
+Node-B025-F008-F009-F023-8,7.64,-3247.0 1549.9 3344.4,"arm to Rail-F008-F009, first end",45,283.5,"round cap 6 mm, welded on the rail, bar meets it from the side",-3149.6 1556.4 3614.1
+Node-B031-B032-B087-B088-10,5.88,-3808.6 -1278.5 2910.6,stem to tube 11,52,120.8,"curved foot 4 mm fillet all round, 2840 mm along the tube, turned 93.6 deg",-3727.5 -1189.1 2915.7
+Node-B031-B032-B087-B088-10,5.88,-3808.6 -1278.5 2910.6,"arm to Rail-B031-B032, last end",40,183.2,"round cap 6 mm, welded on the rail, bar meets it from the side",-3675.7 -1317.0 3028.9
+Node-B031-B032-B087-B088-10,5.88,-3808.6 -1278.5 2910.6,"arm to Rail-B087-B088, last end",40,223.4,"round cap 6 mm, welded on the rail, bar meets it from the side",-3768.3 -1055.8 2915.9
+Node-B031-B032-F028-F029-9,3.71,-4835.6 -2463.9 3570.8,stem to tube 01,52,20.8,"curved foot 4 mm fillet all round, 4084 mm along the tube, turned 240.5 deg",-4853.8 -2457.3 3578.6
+Node-B031-B032-F028-F029-9,3.71,-4835.6 -2463.9 3570.8,"arm to Rail-B031-B032, first end",40,75.6,"round cap 6 mm, welded on the rail",-4811.9 -2395.4 3535.0
+Node-B031-B032-F028-F029-9,3.71,-4835.6 -2463.9 3570.8,"arm to Rail-B032-F028, first end",40,51.0,"round cap 6 mm, welded on the rail",-4795.1 -2425.2 3563.1
+Node-B031-B032-F028-F029-9,3.71,-4835.6 -2463.9 3570.8,"arm to Rail-F028-F029, first end",40,28.4,"round cap 6 mm, welded on the rail",-4805.7 -2466.2 3587.5
+Node-B031-B032-F028-F029-9,3.71,-4835.6 -2463.9 3570.8,"arm to Rail-F029-edge0, first end",40,48.0 + bend + 143.0,"flange 10 mm, bar through its bore, welded on the face and ground flat",-4887.5 -2637.0 3624.3
+Node-B032-F011-F012-F028-11,6.54,-3165.0 -1612.1 3409.5,stem to tube 11,58,98.4,"curved foot 4 mm fillet all round, 3688 mm along the tube, turned 194.8 deg",-3228.7 -1584.2 3479.1
+Node-B032-F011-F012-F028-11,6.54,-3165.0 -1612.1 3409.5,"arm to Rail-B032-F028, last end",40,195.6,"round cap 6 mm, welded on the rail, bar meets it from the side",-3261.4 -1694.7 3563.1
+Node-B032-F011-F012-F028-11,6.54,-3165.0 -1612.1 3409.5,"arm to Rail-F011-F012, first end",45,208.0,"round cap 6 mm, welded on the rail",-3149.6 -1556.4 3614.1
+Node-B055-B056-13,1.63,3484.5 8371.7 3023.8,stem to tube 05,52,20.8,"curved foot 4 mm fillet all round, 3021 mm along the tube, turned 124.7 deg",3502.7 8365.6 3031.9
+Node-B055-B056-13,1.63,3484.5 8371.7 3023.8,"arm to Rail-B055-B056, last end",40,95.0,"round cap 6 mm, welded on the rail, bar meets it from the side",3437.8 8349.5 3105.6
+Node-B055-B056-F041-F042-12,4.29,2391.7 9687.6 3571.0,stem to tube 14,58,23.4,"curved foot 4 mm fillet all round, 4100 mm along the tube, turned 242.1 deg",2398.8 9708.3 3579.2
+Node-B055-B056-F041-F042-12,4.29,2391.7 9687.6 3571.0,"arm to Rail-B055-B056, first end",40,55.3,"round cap 6 mm, welded on the rail",2442.7 9670.6 3544.0
+Node-B055-B056-F041-F042-12,4.29,2391.7 9687.6 3571.0,"arm to Rail-B056-F041, first end",40,51.1,"round cap 6 mm, welded on the rail",2424.6 9641.3 3572.0
+Node-B055-B056-F041-F042-12,4.29,2391.7 9687.6 3571.0,"arm to Rail-F041-F042, last end",40,42.6,"round cap 6 mm, welded on the rail",2385.6 9644.7 3592.9
+Node-B055-B056-F041-F042-12,4.29,2391.7 9687.6 3571.0,"arm to Rail-F042-edge0, first end",45,48.0 + bend + 141.2,"flange 10 mm, bar through its bore, welded on the face and ground flat",2220.6 9742.2 3620.4
+Node-B056-F041-14,2.42,3078.4 7966.3 3539.9,stem to tube 05,52,45.8,"curved foot 4 mm fillet all round, 3796 mm along the tube, turned 142.2 deg",3115.6 7963.7 3566.5
+Node-B056-F041-14,2.42,3078.4 7966.3 3539.9,"arm to Rail-B056-F041, last end",40,132.9,"round cap 6 mm, welded on the rail, bar meets it from the side",3027.8 7950.0 3661.3
+Node-B059-B060-15,1.85,-3385.3 8288.0 3190.7,stem to tube 09,52,20.8,"curved foot 4 mm fillet all round, 3231 mm along the tube, turned 253.5 deg",-3402.4 8276.9 3194.8
+Node-B059-B060-15,1.85,-3385.3 8288.0 3190.7,"arm to Rail-B059-B060, first end",40,117.8,"round cap 6 mm, welded on the rail, bar meets it from the side",-3437.8 8349.5 3105.6
+Node-B059-B060-F043-F044-16,5.91,-2428.6 9696.2 3521.1,stem to tube 14,58,23.4,"curved foot 4 mm fillet all round, 9430 mm along the tube, turned 230.9 deg",-2438.4 9714.4 3532.1
+Node-B059-B060-F043-F044-16,5.91,-2428.6 9696.2 3521.1,"arm to Rail-B059-B060, last end",40,33.9,"round cap 6 mm, welded on the rail, bar meets it from the side",-2442.7 9670.6 3544.0
+Node-B059-B060-F043-F044-16,5.91,-2428.6 9696.2 3521.1,"arm to Rail-B060-F043, last end",40,70.9,"round cap 6 mm, welded on the rail, bar meets it from the side",-2424.6 9641.3 3572.0
+Node-B059-B060-F043-F044-16,5.91,-2428.6 9696.2 3521.1,"arm to Rail-F043-F044, first end",40,48.0 + bend + 137.6,"flange 10 mm, bar through its bore, welded on the face and ground flat",-2380.4 9555.7 3625.6
+Node-B059-B060-F043-F044-16,5.91,-2428.6 9696.2 3521.1,"arm to Rail-F044-edge2, last end",45,48.0 + bend + 188.4,"flange 10 mm, bar through its bore, welded on the face and ground flat",-2220.5 9742.3 3620.0
+Node-B060-F043-17,2.48,-2938.3 7827.5 3765.5,stem to tube 09,52,20.8,"curved foot 4 mm fillet all round, 4095 mm along the tube, turned 234.5 deg",-2955.9 7821.1 3774.6
+Node-B060-F043-17,2.48,-2938.3 7827.5 3765.5,"arm to Rail-B060-F043, first end",40,179.6,"round cap 6 mm, welded on the rail, bar meets it from the side",-3028.9 7946.8 3661.5
+Node-B063-B064-19,1.85,3385.3 -8288.0 3190.7,stem to tube 16,52,20.8,"curved foot 4 mm fillet all round, 3231 mm along the tube, turned 253.5 deg",3402.4 -8276.9 3194.8
+Node-B063-B064-19,1.85,3385.3 -8288.0 3190.7,"arm to Rail-B063-B064, last end",40,117.8,"round cap 6 mm, welded on the rail, bar meets it from the side",3437.8 -8349.5 3105.6
+Node-B063-B064-F045-F046-18,5.91,2428.6 -9696.2 3521.1,stem to tube 02,58,23.4,"curved foot 4 mm fillet all round, 9430 mm along the tube, turned 230.9 deg",2438.4 -9714.4 3532.1
+Node-B063-B064-F045-F046-18,5.91,2428.6 -9696.2 3521.1,"arm to Rail-B063-B064, first end",40,33.9,"round cap 6 mm, welded on the rail, bar meets it from the side",2442.7 -9670.6 3544.0
+Node-B063-B064-F045-F046-18,5.91,2428.6 -9696.2 3521.1,"arm to Rail-B064-F045, first end",40,70.9,"round cap 6 mm, welded on the rail, bar meets it from the side",2424.6 -9641.3 3572.0
+Node-B063-B064-F045-F046-18,5.91,2428.6 -9696.2 3521.1,"arm to Rail-F045-F046, last end",40,48.0 + bend + 137.9,"flange 10 mm, bar through its bore, welded on the face and ground flat",2380.0 -9555.8 3626.0
+Node-B063-B064-F045-F046-18,5.91,2428.6 -9696.2 3521.1,"arm to Rail-F046-edge2, last end",45,48.0 + bend + 188.4,"flange 10 mm, bar through its bore, welded on the face and ground flat",2220.5 -9742.3 3620.0
+Node-B064-F045-20,2.48,2938.3 -7827.5 3765.5,stem to tube 16,52,20.8,"curved foot 4 mm fillet all round, 4095 mm along the tube, turned 234.5 deg",2955.9 -7821.1 3774.6
+Node-B064-F045-20,2.48,2938.3 -7827.5 3765.5,"arm to Rail-B064-F045, last end",40,179.6,"round cap 6 mm, welded on the rail, bar meets it from the side",3028.9 -7946.8 3661.5
+Node-B067-B068-21,1.63,-3484.5 -8371.7 3023.8,stem to tube 12,52,20.8,"curved foot 4 mm fillet all round, 3021 mm along the tube, turned 124.7 deg",-3502.7 -8365.6 3031.9
+Node-B067-B068-21,1.63,-3484.5 -8371.7 3023.8,"arm to Rail-B067-B068, first end",40,95.0,"round cap 6 mm, welded on the rail, bar meets it from the side",-3437.8 -8349.5 3105.6
+Node-B067-B068-F047-F048-22,4.29,-2391.7 -9687.6 3571.0,stem to tube 02,58,23.4,"curved foot 4 mm fillet all round, 4100 mm along the tube, turned 242.1 deg",-2398.8 -9708.3 3579.2
+Node-B067-B068-F047-F048-22,4.29,-2391.7 -9687.6 3571.0,"arm to Rail-B067-B068, last end",40,55.3,"round cap 6 mm, welded on the rail",-2442.7 -9670.6 3544.0
+Node-B067-B068-F047-F048-22,4.29,-2391.7 -9687.6 3571.0,"arm to Rail-B068-F047, last end",40,51.1,"round cap 6 mm, welded on the rail",-2424.6 -9641.3 3572.0
+Node-B067-B068-F047-F048-22,4.29,-2391.7 -9687.6 3571.0,"arm to Rail-F047-F048, first end",40,42.6,"round cap 6 mm, welded on the rail",-2385.6 -9644.7 3592.9
+Node-B067-B068-F047-F048-22,4.29,-2391.7 -9687.6 3571.0,"arm to Rail-F048-edge0, first end",45,48.0 + bend + 141.2,"flange 10 mm, bar through its bore, welded on the face and ground flat",-2220.6 -9742.2 3620.4
+Node-B068-F047-23,2.42,-3078.4 -7966.3 3539.9,stem to tube 12,52,45.8,"curved foot 4 mm fillet all round, 3796 mm along the tube, turned 142.2 deg",-3115.6 -7963.7 3566.5
+Node-B068-F047-23,2.42,-3078.4 -7966.3 3539.9,"arm to Rail-B068-F047, first end",40,132.9,"round cap 6 mm, welded on the rail, bar meets it from the side",-3027.8 -7950.0 3661.3
+Node-B069-B070-24,3.37,3766.2 7815.9 2818.6,stem to tube 13,52,45.8,"curved foot 4 mm fillet all round, 23027 mm along the tube, turned 297.3 deg",3796.3 7785.2 2802.9
+Node-B069-B070-24,3.37,3766.2 7815.9 2818.6,"arm to Rail-B069-B070, first end",40,241.3,"round cap 6 mm, welded on the rail",3953.1 7944.1 2721.8
+Node-B069-B070-B071-W001-W002-25,2.42,4853.3 9709.1 2305.3,"arm to Rail-B069-B070, last end",40,128.7,"round cap 6 mm, welded on the rail",4780.5 9599.0 2332.1
+Node-B069-B070-B071-W001-W002-25,2.42,4853.3 9709.1 2305.3,"arm to Rail-B070-B071, last end",40,129.4,"round cap 6 mm, welded on the rail",4753.2 9625.2 2340.6
+Node-B069-B070-B071-W001-W002-25,2.42,4853.3 9709.1 2305.3,"arm to Rail-W001-W002, last end",40,38.2,"round cap 6 mm, welded on the rail",4831.5 9710.6 2268.0
+Node-B070-B071-26,1.08,3777.7 8584.1 2811.1,stem to tube 05,52,20.8,"curved foot 4 mm fillet all round, 2623 mm along the tube, turned 5.9 deg",3768.1 8571.6 2797.5
+Node-B070-B071-26,1.08,3777.7 8584.1 2811.1,"arm to Rail-B070-B071, first end",40,31.8,"round cap 6 mm, welded on the rail",3798.6 8606.2 2789.3
+Node-B072-B073-27,3.37,3766.2 -7815.9 2818.6,stem to tube 15,52,45.8,"curved foot 4 mm fillet all round, 23027 mm along the tube, turned 62.7 deg",3796.3 -7785.2 2802.9
+Node-B072-B073-27,3.37,3766.2 -7815.9 2818.6,"arm to Rail-B072-B073, first end",40,241.3,"round cap 6 mm, welded on the rail",3953.1 -7944.0 2721.8
+Node-B072-B073-B074-W003-W004-28,2.42,4853.3 -9709.1 2305.3,"arm to Rail-B072-B073, last end",40,128.7,"round cap 6 mm, welded on the rail",4780.5 -9599.0 2332.1
+Node-B072-B073-B074-W003-W004-28,2.42,4853.3 -9709.1 2305.3,"arm to Rail-B073-B074, last end",40,129.4,"round cap 6 mm, welded on the rail",4753.2 -9625.2 2340.6
+Node-B072-B073-B074-W003-W004-28,2.42,4853.3 -9709.1 2305.3,"arm to Rail-W003-W004, last end",40,38.2,"round cap 6 mm, welded on the rail",4831.5 -9710.6 2268.0
+Node-B073-B074-29,1.08,3777.7 -8584.1 2811.1,stem to tube 16,52,20.8,"curved foot 4 mm fillet all round, 2623 mm along the tube, turned 354.1 deg",3768.1 -8571.6 2797.5
+Node-B073-B074-29,1.08,3777.7 -8584.1 2811.1,"arm to Rail-B073-B074, first end",40,31.8,"round cap 6 mm, welded on the rail",3798.6 -8606.2 2789.3
+Node-B075-B076-31,3.48,-3764.9 7813.3 2821.1,stem to tube 15,52,45.8,"curved foot 4 mm fillet all round, 3774 mm along the tube, turned 297.3 deg",-3795.1 7782.6 2805.4
+Node-B075-B076-31,3.48,-3764.9 7813.3 2821.1,"arm to Rail-B075-B076, last end",40,244.6,"round cap 6 mm, welded on the rail",-3953.1 7944.0 2721.6
+Node-B075-B076-B077-W005-W006-30,2.42,-4853.3 9709.1 2305.3,"arm to Rail-B075-B076, first end",40,128.7,"round cap 6 mm, welded on the rail",-4780.5 9598.9 2332.0
+Node-B075-B076-B077-W005-W006-30,2.42,-4853.3 9709.1 2305.3,"arm to Rail-B076-B077, first end",40,129.4,"round cap 6 mm, welded on the rail",-4753.2 9625.2 2340.6
+Node-B075-B076-B077-W005-W006-30,2.42,-4853.3 9709.1 2305.3,"arm to Rail-W005-W006, last end",40,38.2,"round cap 6 mm, welded on the rail",-4831.5 9710.6 2268.0
+Node-B076-B077-32,1.08,-3777.7 8584.1 2811.1,stem to tube 09,52,20.8,"curved foot 4 mm fillet all round, 2623 mm along the tube, turned 354.1 deg",-3768.1 8571.6 2797.5
+Node-B076-B077-32,1.08,-3777.7 8584.1 2811.1,"arm to Rail-B076-B077, last end",40,31.8,"round cap 6 mm, welded on the rail",-3798.6 8606.2 2789.3
+Node-B078-B079-34,3.48,-3764.9 -7813.3 2821.1,stem to tube 13,52,45.8,"curved foot 4 mm fillet all round, 3774 mm along the tube, turned 62.7 deg",-3795.1 -7782.6 2805.4
+Node-B078-B079-34,3.48,-3764.9 -7813.3 2821.1,"arm to Rail-B078-B079, last end",40,244.6,"round cap 6 mm, welded on the rail",-3953.1 -7944.0 2721.6
+Node-B078-B079-B080-W007-W008-33,2.42,-4853.3 -9709.1 2305.3,"arm to Rail-B078-B079, first end",40,128.7,"round cap 6 mm, welded on the rail",-4780.5 -9598.9 2332.0
+Node-B078-B079-B080-W007-W008-33,2.42,-4853.3 -9709.1 2305.3,"arm to Rail-B079-B080, first end",40,129.4,"round cap 6 mm, welded on the rail",-4753.2 -9625.2 2340.6
+Node-B078-B079-B080-W007-W008-33,2.42,-4853.3 -9709.1 2305.3,"arm to Rail-W007-W008, last end",40,38.2,"round cap 6 mm, welded on the rail",-4831.5 -9710.6 2268.0
+Node-B079-B080-35,1.08,-3777.7 -8584.1 2811.1,stem to tube 12,52,20.8,"curved foot 4 mm fillet all round, 2623 mm along the tube, turned 5.9 deg",-3768.1 -8571.6 2797.5
+Node-B079-B080-35,1.08,-3777.7 -8584.1 2811.1,"arm to Rail-B079-B080, last end",40,31.8,"round cap 6 mm, welded on the rail",-3798.6 -8606.2 2789.3
+Node-B081-B082-B083-B084-W009-W010-36,0.90,4884.0 0.0 2463.0,"arm to Rail-B081-B082, last end",40,33.5,"round cap 6 mm, welded on the rail",4858.5 29.7 2463.7
+Node-B081-B082-B083-B084-W009-W010-36,0.90,4884.0 0.0 2463.0,"arm to Rail-B083-B084, last end",40,33.5,"round cap 6 mm, welded on the rail",4858.5 -29.7 2463.7
+Node-B081-B082-B083-B084-W009-W010-36,0.90,4884.0 0.0 2463.0,"arm to Rail-W009-W010, last end",40,32.8,"round cap 6 mm, welded on the rail",4866.8 0.0 2429.0
+Node-B085-B086-B087-B088-W011-W012-37,0.90,-4884.0 -0.0 2463.0,"arm to Rail-B085-B086, first end",40,33.5,"round cap 6 mm, welded on the rail",-4858.5 29.7 2463.7
+Node-B085-B086-B087-B088-W011-W012-37,0.90,-4884.0 -0.0 2463.0,"arm to Rail-B087-B088, first end",40,33.5,"round cap 6 mm, welded on the rail",-4858.5 -29.7 2463.7
+Node-B085-B086-B087-B088-W011-W012-37,0.90,-4884.0 -0.0 2463.0,"arm to Rail-W011-W012, last end",40,32.8,"round cap 6 mm, welded on the rail",-4866.8 0.0 2429.0
+Node-C001-C002-C009-C017-C029-C030-38,20.05,1496.0 3053.7 5800.6,stem to tube 13,91,61.4,"curved foot 4 mm fillet all round, 16906 mm along the tube, turned 190.0 deg",1514.0 3065.8 5858.1
+Node-C001-C002-C009-C017-C029-C030-38,20.05,1496.0 3053.7 5800.6,"arm to Rail-C001-C002, first end",70,89.1,"round cap 6 mm, welded on the rail, bar meets it from the side",1584.4 3071.3 5798.6
+Node-C001-C002-C009-C017-C029-C030-38,20.05,1496.0 3053.7 5800.6,"arm to Rail-C001-C029, first end",70,48.0 + bend + 184.6,"flange 10 mm, bar through its bore, welded on the face and ground flat",1398.4 2856.1 5872.9
+Node-C001-C002-C009-C017-C029-C030-38,20.05,1496.0 3053.7 5800.6,"arm to Rail-C002-C009, last end",45,192.2,"round cap 6 mm, welded on the rail, bar meets it from the side",1565.1 3232.0 5775.3
+Node-C001-C002-C009-C017-C029-C030-38,20.05,1496.0 3053.7 5800.6,"arm to Rail-C017-C030, last end",55,231.8,"round cap 6 mm, welded on the rail, bar meets it from the side",1510.6 3288.1 5818.7
+Node-C001-C002-C009-C017-C029-C030-38,20.05,1496.0 3053.7 5800.6,"arm to Rail-C029-C030, last end",55,48.0 + bend + 157.7,"flange 10 mm, bar through its bore, welded on the face and ground flat",1422.2 3203.7 5841.5
+Node-C001-C002-F001-F002-40,16.19,2838.3 107.3 4590.0,stem to tube 07,91,36.4,"curved foot 4 mm fillet all round, 5119 mm along the tube, turned 126.3 deg",2855.9 78.0 4602.5
+Node-C001-C002-F001-F002-40,16.19,2838.3 107.3 4590.0,"arm to Rail-C001-C002, last end",70,359.0,"round cap 6 mm, welded on the rail",2717.4 438.8 4683.2
+Node-C001-C002-F001-F002-40,16.19,2838.3 107.3 4590.0,"arm to Rail-C001-edge1, first end",70,55.8,"round cap 6 mm, welded on the rail, bar meets it from the side",2810.3 158.1 4597.0
+Node-C001-C002-F001-F002-40,16.19,2838.3 107.3 4590.0,"arm to Rail-C002-F001, last end",40,369.9,"round cap 6 mm, welded on the rail",2739.8 467.8 4631.1
+Node-C001-C002-F001-F002-40,16.19,2838.3 107.3 4590.0,"arm to Rail-F001-F002, last end",40,142.2,"round cap 6 mm, welded on the rail",2862.9 251.6 4570.4
+Node-C001-C005-43,8.24,35.3 200.2 6378.3,stem to tube 13,91,36.4,"curved foot 4 mm fillet all round, 13596 mm along the tube, turned 205.8 deg",49.7 193.6 6411.1
+Node-C001-C005-43,8.24,35.3 200.2 6378.3,"arm to Rail-C001-edge1, last end",70,80.0,"round cap 6 mm, welded on the rail",104.7 158.1 6352.8
+Node-C001-C005-43,8.24,35.3 200.2 6378.3,"arm to Rail-C005-edge1, first end",70,143.2,"round cap 6 mm, welded on the rail",-104.7 158.1 6352.8
+Node-C001-C005-C029-42,12.68,63.2 277.4 6381.7,stem to tube 13,91,36.4,"curved foot 4 mm fillet all round, 13678 mm along the tube, turned 210.4 deg",80.1 269.8 6413.1
+Node-C001-C005-C029-42,12.68,63.2 277.4 6381.7,"arm to Rail-C001-C029, last end",70,48.0 + bend + 74.7,"flange 10 mm, bar through its bore, welded on the face and ground flat",128.0 374.6 6347.5
+Node-C001-C005-C029-42,12.68,63.2 277.4 6381.7,"arm to Rail-C005-C029, first end",70,48.0 + bend + 180.4,"flange 10 mm, bar through its bore, welded on the face and ground flat",-128.2 374.6 6348.2
+Node-C002-C009-F001-F015-44,10.43,1523.1 3325.6 5310.2,stem to tube 06,58,123.4,"curved foot 4 mm fillet all round, 6719 mm along the tube, turned 5.5 deg",1485.7 3346.0 5194.4
+Node-C002-C009-F001-F015-44,10.43,1523.1 3325.6 5310.2,"arm to Rail-C002-C009, first end",45,177.4,"round cap 6 mm, welded on the rail, bar meets it from the side",1565.1 3232.0 5171.4
+Node-C002-C009-F001-F015-44,10.43,1523.1 3325.6 5310.2,"arm to Rail-C002-F001, first end",40,379.6,"round cap 6 mm, welded on the rail",1615.5 3080.2 5029.3
+Node-C002-C009-F001-F015-44,10.43,1523.1 3325.6 5310.2,"arm to Rail-F015-C009, first end",45,310.5,"round cap 6 mm, welded on the rail, bar meets it from the side",1649.8 3290.5 5026.0
+Node-C003-C004-C011-C019-C031-C032-45,19.94,1494.4 -3054.6 5801.0,stem to tube 15,91,61.4,"curved foot 4 mm fillet all round, 16906 mm along the tube, turned 169.3 deg",1513.0 -3066.3 5858.3
+Node-C003-C004-C011-C019-C031-C032-45,19.94,1494.4 -3054.6 5801.0,"arm to Rail-C003-C004, first end",70,90.5,"round cap 6 mm, welded on the rail, bar meets it from the side",1584.4 -3071.3 5798.6
+Node-C003-C004-C011-C019-C031-C032-45,19.94,1494.4 -3054.6 5801.0,"arm to Rail-C003-C031, last end",70,48.0 + bend + 184.7,"flange 10 mm, bar through its bore, welded on the face and ground flat",1397.7 -2856.6 5873.5
+Node-C003-C004-C011-C019-C031-C032-45,19.94,1494.4 -3054.6 5801.0,"arm to Rail-C004-C011, last end",45,191.5,"round cap 6 mm, welded on the rail, bar meets it from the side",1558.5 -3234.4 5779.3
+Node-C003-C004-C011-C019-C031-C032-45,19.94,1494.4 -3054.6 5801.0,"arm to Rail-C019-C032, last end",55,231.0,"round cap 6 mm, welded on the rail, bar meets it from the side",1510.6 -3288.1 5818.7
+Node-C003-C004-C011-C019-C031-C032-45,19.94,1494.4 -3054.6 5801.0,"arm to Rail-C031-C032, last end",55,48.0 + bend + 156.4,"flange 10 mm, bar through its bore, welded on the face and ground flat",1422.2 -3203.7 5841.5
+Node-C003-C004-F004-F005-47,16.19,2838.3 -107.3 4590.0,stem to tube 07,91,36.4,"curved foot 4 mm fillet all round, 5119 mm along the tube, turned 233.7 deg",2855.9 -78.0 4602.5
+Node-C003-C004-F004-F005-47,16.19,2838.3 -107.3 4590.0,"arm to Rail-C003-C004, last end",70,359.0,"round cap 6 mm, welded on the rail",2717.4 -438.8 4683.2
+Node-C003-C004-F004-F005-47,16.19,2838.3 -107.3 4590.0,"arm to Rail-C003-edge1, last end",70,55.8,"round cap 6 mm, welded on the rail, bar meets it from the side",2810.3 -158.1 4597.0
+Node-C003-C004-F004-F005-47,16.19,2838.3 -107.3 4590.0,"arm to Rail-C004-F004, last end",40,369.9,"round cap 6 mm, welded on the rail",2739.8 -467.8 4631.1
+Node-C003-C004-F004-F005-47,16.19,2838.3 -107.3 4590.0,"arm to Rail-F004-F005, last end",40,142.2,"round cap 6 mm, welded on the rail",2862.9 -251.6 4570.4
+Node-C003-C007-50,8.11,-32.7 -195.0 6378.5,stem to tube 13,91,36.4,"curved foot 4 mm fillet all round, 13208 mm along the tube, turned 154.2 deg",-47.1 -188.4 6411.2
+Node-C003-C007-50,8.11,-32.7 -195.0 6378.5,"arm to Rail-C003-edge1, first end",70,139.2,"round cap 6 mm, welded on the rail",104.7 -158.1 6352.8
+Node-C003-C007-50,8.11,-32.7 -195.0 6378.5,"arm to Rail-C007-edge1, last end",70,79.6,"round cap 6 mm, welded on the rail",-104.7 -158.1 6352.8
+Node-C003-C007-C031-49,12.82,-60.6 -272.2 6381.9,stem to tube 13,91,36.4,"curved foot 4 mm fillet all round, 13125 mm along the tube, turned 149.6 deg",-77.5 -264.6 6413.2
+Node-C003-C007-C031-49,12.82,-60.6 -272.2 6381.9,"arm to Rail-C003-C031, first end",70,48.0 + bend + 179.0,"flange 10 mm, bar through its bore, welded on the face and ground flat",127.3 -375.1 6348.2
+Node-C003-C007-C031-49,12.82,-60.6 -272.2 6381.9,"arm to Rail-C007-C031, last end",70,48.0 + bend + 79.9,"flange 10 mm, bar through its bore, welded on the face and ground flat",-127.3 -375.1 6348.2
+Node-C004-C011-F004-F020-51,10.38,1521.2 -3323.5 5310.5,stem to tube 17,58,123.4,"curved foot 4 mm fillet all round, 6719 mm along the tube, turned 355.4 deg",1485.1 -3345.3 5194.5
+Node-C004-C011-F004-F020-51,10.38,1521.2 -3323.5 5310.5,"arm to Rail-C004-C011, first end",45,171.0,"round cap 6 mm, welded on the rail, bar meets it from the side",1558.5 -3234.4 5175.4
+Node-C004-C011-F004-F020-51,10.38,1521.2 -3323.5 5310.5,"arm to Rail-C004-F004, first end",40,378.9,"round cap 6 mm, welded on the rail",1615.5 -3080.2 5029.3
+Node-C004-C011-F004-F020-51,10.38,1521.2 -3323.5 5310.5,"arm to Rail-F020-C011, first end",45,311.3,"round cap 6 mm, welded on the rail, bar meets it from the side",1649.8 -3290.5 5026.0
+Node-C005-C006-C013-C021-C029-C030-54,20.03,-1492.0 3049.7 5802.8,stem to tube 15,91,61.4,"curved foot 4 mm fillet all round, 9897 mm along the tube, turned 190.7 deg",-1510.6 3061.4 5860.1
+Node-C005-C006-C013-C021-C029-C030-54,20.03,-1492.0 3049.7 5802.8,"arm to Rail-C005-C006, last end",70,94.2,"round cap 6 mm, welded on the rail, bar meets it from the side",-1584.4 3071.3 5798.6
+Node-C005-C006-C013-C021-C029-C030-54,20.03,-1492.0 3049.7 5802.8,"arm to Rail-C005-C029, last end",70,48.0 + bend + 178.9,"flange 10 mm, bar through its bore, welded on the face and ground flat",-1398.6 2856.2 5873.6
+Node-C005-C006-C013-C021-C029-C030-54,20.03,-1492.0 3049.7 5802.8,"arm to Rail-C006-C013, last end",45,197.2,"round cap 6 mm, welded on the rail, bar meets it from the side",-1558.5 3234.4 5779.3
+Node-C005-C006-C013-C021-C029-C030-54,20.03,-1492.0 3049.7 5802.8,"arm to Rail-C021-C030, last end",55,235.9,"round cap 6 mm, welded on the rail, bar meets it from the side",-1510.5 3288.0 5818.7
+Node-C005-C006-C013-C021-C029-C030-54,20.03,-1492.0 3049.7 5802.8,"arm to Rail-C029-C030, first end",55,48.0 + bend + 160.4,"flange 10 mm, bar through its bore, welded on the face and ground flat",-1422.2 3203.7 5841.5
+Node-C005-C006-F007-F008-52,16.23,-2840.1 107.3 4587.6,stem to tube 07,91,36.4,"curved foot 4 mm fillet all round, 12352 mm along the tube, turned 126.3 deg",-2857.7 78.0 4600.0
+Node-C005-C006-F007-F008-52,16.23,-2840.1 107.3 4587.6,"arm to Rail-C005-C006, first end",70,360.2,"round cap 6 mm, welded on the rail",-2717.4 438.8 4683.2
+Node-C005-C006-F007-F008-52,16.23,-2840.1 107.3 4587.6,"arm to Rail-C005-edge1, last end",70,56.8,"round cap 6 mm, welded on the rail, bar meets it from the side",-2810.3 158.1 4597.0
+Node-C005-C006-F007-F008-52,16.23,-2840.1 107.3 4587.6,"arm to Rail-C006-F007, first end",40,370.7,"round cap 6 mm, welded on the rail",-2739.8 467.8 4631.1
+Node-C005-C006-F007-F008-52,16.23,-2840.1 107.3 4587.6,"arm to Rail-F007-F008, first end",40,141.6,"round cap 6 mm, welded on the rail",-2862.9 251.6 4570.4
+Node-C006-C013-F007-F025-56,10.38,-1521.2 3323.5 5310.5,stem to tube 08,58,123.4,"curved foot 4 mm fillet all round, 6719 mm along the tube, turned 355.4 deg",-1485.1 3345.3 5194.5
+Node-C006-C013-F007-F025-56,10.38,-1521.2 3323.5 5310.5,"arm to Rail-C006-C013, first end",45,171.0,"round cap 6 mm, welded on the rail, bar meets it from the side",-1558.5 3234.4 5175.4
+Node-C006-C013-F007-F025-56,10.38,-1521.2 3323.5 5310.5,"arm to Rail-C006-F007, last end",40,378.9,"round cap 6 mm, welded on the rail",-1615.5 3080.2 5029.3
+Node-C006-C013-F007-F025-56,10.38,-1521.2 3323.5 5310.5,"arm to Rail-F025-C013, last end",45,311.3,"round cap 6 mm, welded on the rail, bar meets it from the side",-1649.8 3290.5 5026.0
+Node-C007-C008-C015-C023-C031-C032-59,20.06,-1465.6 -3099.4 5809.1,stem to tube 13,91,61.4,"curved foot 4 mm fillet all round, 9868 mm along the tube, turned 151.6 deg",-1499.3 -3101.5 5860.4
+Node-C007-C008-C015-C023-C031-C032-59,20.06,-1465.6 -3099.4 5809.1,"arm to Rail-C007-C008, last end",70,119.2,"round cap 6 mm, welded on the rail, bar meets it from the side",-1584.4 -3071.3 5798.6
+Node-C007-C008-C015-C023-C031-C032-59,20.06,-1465.6 -3099.4 5809.1,"arm to Rail-C007-C031, first end",70,48.0 + bend + 213.5,"flange 10 mm, bar through its bore, welded on the face and ground flat",-1397.7 -2856.6 5873.5
+Node-C007-C008-C015-C023-C031-C032-59,20.06,-1465.6 -3099.4 5809.1,"arm to Rail-C008-C015, last end",45,168.2,"round cap 6 mm, welded on the rail, bar meets it from the side",-1565.1 -3232.0 5775.3
+Node-C007-C008-C015-C023-C031-C032-59,20.06,-1465.6 -3099.4 5809.1,"arm to Rail-C023-C032, first end",55,191.2,"round cap 6 mm, welded on the rail, bar meets it from the side",-1510.5 -3288.0 5818.7
+Node-C007-C008-C015-C023-C031-C032-59,20.06,-1465.6 -3099.4 5809.1,"arm to Rail-C031-C032, first end",55,48.0 + bend + 109.4,"flange 10 mm, bar through its bore, welded on the face and ground flat",-1422.2 -3203.7 5841.5
+Node-C007-C008-F010-F011-57,16.23,-2840.1 -107.3 4587.6,stem to tube 07,91,36.4,"curved foot 4 mm fillet all round, 12352 mm along the tube, turned 233.7 deg",-2857.7 -78.0 4600.0
+Node-C007-C008-F010-F011-57,16.23,-2840.1 -107.3 4587.6,"arm to Rail-C007-C008, first end",70,360.2,"round cap 6 mm, welded on the rail",-2717.4 -438.8 4683.2
+Node-C007-C008-F010-F011-57,16.23,-2840.1 -107.3 4587.6,"arm to Rail-C007-edge1, first end",70,56.8,"round cap 6 mm, welded on the rail, bar meets it from the side",-2810.3 -158.1 4597.0
+Node-C007-C008-F010-F011-57,16.23,-2840.1 -107.3 4587.6,"arm to Rail-C008-F010, first end",40,370.7,"round cap 6 mm, welded on the rail",-2739.8 -467.8 4631.1
+Node-C007-C008-F010-F011-57,16.23,-2840.1 -107.3 4587.6,"arm to Rail-F010-F011, first end",40,141.6,"round cap 6 mm, welded on the rail",-2862.9 -251.6 4570.4
+Node-C008-C015-F010-F030-61,10.43,-1523.1 -3325.6 5310.2,stem to tube 11,58,123.4,"curved foot 4 mm fillet all round, 6719 mm along the tube, turned 5.5 deg",-1485.7 -3346.0 5194.4
+Node-C008-C015-F010-F030-61,10.43,-1523.1 -3325.6 5310.2,"arm to Rail-C008-C015, first end",45,177.4,"round cap 6 mm, welded on the rail, bar meets it from the side",-1565.1 -3232.0 5171.4
+Node-C008-C015-F010-F030-61,10.43,-1523.1 -3325.6 5310.2,"arm to Rail-C008-F010, last end",40,379.6,"round cap 6 mm, welded on the rail",-1615.5 -3080.2 5029.3
+Node-C008-C015-F010-F030-61,10.43,-1523.1 -3325.6 5310.2,"arm to Rail-F030-C015, last end",45,310.5,"round cap 6 mm, welded on the rail, bar meets it from the side",-1649.8 -3290.5 5026.0
+Node-C009-C010-39,0.89,1755.4 3396.1 5705.7,stem to tube 13,52,20.8,"curved foot 4 mm fillet all round, 17341 mm along the tube, turned 154.2 deg",1750.2 3406.0 5723.2
+Node-C009-C010-39,0.89,1755.4 3396.1 5705.7,"arm to Rail-C009-C010, first end",40,13.2,"round cap 6 mm, welded on the rail, bar meets it from the side",1759.1 3389.9 5693.8
+Node-C009-C010-F015-62,1.57,4435.7 4721.5 4567.4,"arm to Rail-C009-C010, last end",40,53.5,"round cap 6 mm, welded on the rail",4378.2 4714.9 4579.0
+Node-C009-C010-F015-62,1.57,4435.7 4721.5 4567.4,"arm to Rail-F015-C009, last end",45,77.4,"round cap 6 mm, welded on the rail",4373.2 4668.2 4555.9
+Node-C010-C017-C018-F016-64,9.33,2866.3 5561.1 4328.7,stem to tube 13,58,123.4,"curved foot 4 mm fillet all round, 20175 mm along the tube, turned 159.6 deg",2856.1 5636.9 4425.6
+Node-C010-C017-C018-F016-64,9.33,2866.3 5561.1 4328.7,"arm to Rail-C010-F016, first end",40,230.5,"round cap 6 mm, welded on the rail, bar meets it from the side",2884.3 5499.1 4550.6
+Node-C010-C017-C018-F016-64,9.33,2866.3 5561.1 4328.7,"arm to Rail-C017-C018, last end",45,360.0,"round cap 6 mm, welded on the rail",2623.8 5508.0 4596.5
+Node-C010-F014-F015-F016-F017-63,11.48,4832.6 4889.2 4379.7,stem to tube 04,72,78.6,"curved foot 4 mm fillet all round, 6750 mm along the tube, turned 207.6 deg",4869.0 4889.5 4449.3
+Node-C010-F014-F015-F016-F017-63,11.48,4832.6 4889.2 4379.7,"arm to Rail-C010-F016, last end",40,121.3,"round cap 6 mm, welded on the rail",4739.2 4902.2 4462.9
+Node-C010-F014-F015-F016-F017-63,11.48,4832.6 4889.2 4379.7,"arm to Rail-F014-F015, last end",55,48.0 + bend + 110.2,"flange 10 mm, bar through its bore, welded on the face and ground flat",4751.0 4786.4 4452.0
+Node-C010-F014-F015-F016-F017-63,11.48,4832.6 4889.2 4379.7,"arm to Rail-F014-edge0, last end",40,48.0 + bend + 142.4,"flange 10 mm, bar through its bore, welded on the face and ground flat",4880.4 4712.9 4390.6
+Node-C010-F014-F015-F016-F017-63,11.48,4832.6 4889.2 4379.7,"arm to Rail-F016-F017, last end",40,48.0 + bend + 74.5,"flange 10 mm, bar through its bore, welded on the face and ground flat",4787.4 4990.0 4395.2
+Node-C010-F014-F015-F016-F017-63,11.48,4832.6 4889.2 4379.7,"arm to Rail-F017-edge0, first end",40,48.0 + bend + 138.6,"flange 10 mm, bar through its bore, welded on the face and ground flat",4899.6 5051.8 4393.9
+Node-C011-C012-46,0.89,1755.4 -3396.1 5705.7,stem to tube 15,52,20.8,"curved foot 4 mm fillet all round, 17341 mm along the tube, turned 205.8 deg",1750.2 -3406.0 5723.3
+Node-C011-C012-46,0.89,1755.4 -3396.1 5705.7,"arm to Rail-C011-C012, first end",40,13.2,"round cap 6 mm, welded on the rail, bar meets it from the side",1759.1 -3389.9 5693.8
+Node-C011-C012-F020-65,1.57,4435.7 -4721.5 4567.4,"arm to Rail-C011-C012, last end",40,53.5,"round cap 6 mm, welded on the rail",4378.2 -4714.9 4579.0
+Node-C011-C012-F020-65,1.57,4435.7 -4721.5 4567.4,"arm to Rail-F020-C011, last end",45,77.4,"round cap 6 mm, welded on the rail",4373.2 -4668.2 4555.9
+Node-C012-C019-C020-F021-67,7.28,2800.9 -5588.1 4375.4,stem to tube 15,58,73.4,"curved foot 4 mm fillet all round, 20145 mm along the tube, turned 182.1 deg",2816.4 -5625.0 4436.9
+Node-C012-C019-C020-F021-67,7.28,2800.9 -5588.1 4375.4,"arm to Rail-C012-F021, first end",40,210.8,"round cap 6 mm, welded on the rail, bar meets it from the side",2884.3 -5499.1 4550.6
+Node-C012-C019-C020-F021-67,7.28,2800.9 -5588.1 4375.4,"arm to Rail-C019-C020, last end",45,289.3,"round cap 6 mm, welded on the rail",2623.8 -5508.0 4596.5
+Node-C012-F019-F020-F021-F022-66,11.13,4877.6 -4918.1 4390.5,stem to tube 03,72,53.6,"curved foot 4 mm fillet all round, 6700 mm along the tube, turned 189.2 deg",4886.2 -4918.6 4443.4
+Node-C012-F019-F020-F021-F022-66,11.13,4877.6 -4918.1 4390.5,"arm to Rail-C012-F021, last end",40,152.2,"round cap 6 mm, welded on the rail",4739.2 -4902.2 4462.9
+Node-C012-F019-F020-F021-F022-66,11.13,4877.6 -4918.1 4390.5,"arm to Rail-F019-F020, last end",55,48.0 + bend + 147.7,"flange 10 mm, bar through its bore, welded on the face and ground flat",4751.0 -4786.4 4452.0
+Node-C012-F019-F020-F021-F022-66,11.13,4877.6 -4918.1 4390.5,"arm to Rail-F019-edge2, first end",40,48.0 + bend + 160.8,"flange 10 mm, bar through its bore, welded on the face and ground flat",4880.4 -4713.1 4390.1
+Node-C012-F019-F020-F021-F022-66,11.13,4877.6 -4918.1 4390.5,"arm to Rail-F021-F022, last end",40,48.0 + bend + 75.0,"flange 10 mm, bar through its bore, welded on the face and ground flat",4787.4 -4990.0 4395.2
+Node-C012-F019-F020-F021-F022-66,11.13,4877.6 -4918.1 4390.5,"arm to Rail-F022-edge2, last end",40,48.0 + bend + 93.2,"flange 10 mm, bar through its bore, welded on the face and ground flat",4899.7 -5051.7 4393.6
+Node-C013-C014-55,0.89,-1755.4 3396.1 5705.7,stem to tube 15,52,20.8,"curved foot 4 mm fillet all round, 9456 mm along the tube, turned 154.2 deg",-1750.2 3406.0 5723.3
+Node-C013-C014-55,0.89,-1755.4 3396.1 5705.7,"arm to Rail-C013-C014, last end",40,13.2,"round cap 6 mm, welded on the rail, bar meets it from the side",-1759.1 3389.9 5693.8
+Node-C013-C014-F025-68,1.57,-4435.7 4721.5 4567.4,"arm to Rail-C013-C014, first end",40,53.5,"round cap 6 mm, welded on the rail",-4378.2 4714.9 4579.0
+Node-C013-C014-F025-68,1.57,-4435.7 4721.5 4567.4,"arm to Rail-F025-C013, first end",45,77.4,"round cap 6 mm, welded on the rail",-4373.2 4668.2 4555.9
+Node-C014-C021-C022-F026-70,9.27,-2864.9 5558.3 4330.7,stem to tube 15,58,123.4,"curved foot 4 mm fillet all round, 6626 mm along the tube, turned 159.6 deg",-2854.7 5634.1 4427.6
+Node-C014-C021-C022-F026-70,9.27,-2864.9 5558.3 4330.7,"arm to Rail-C014-F026, last end",40,227.9,"round cap 6 mm, welded on the rail, bar meets it from the side",-2884.3 5499.1 4550.6
+Node-C014-C021-C022-F026-70,9.27,-2864.9 5558.3 4330.7,"arm to Rail-C021-C022, first end",45,357.2,"round cap 6 mm, welded on the rail",-2623.8 5508.0 4596.5
+Node-C014-F024-F025-F026-F027-69,11.13,-4877.6 4918.1 4390.5,stem to tube 10,72,53.6,"curved foot 4 mm fillet all round, 6700 mm along the tube, turned 189.2 deg",-4886.2 4918.6 4443.4
+Node-C014-F024-F025-F026-F027-69,11.13,-4877.6 4918.1 4390.5,"arm to Rail-C014-F026, first end",40,152.2,"round cap 6 mm, welded on the rail",-4739.2 4902.2 4462.9
+Node-C014-F024-F025-F026-F027-69,11.13,-4877.6 4918.1 4390.5,"arm to Rail-F024-F025, first end",55,48.0 + bend + 147.7,"flange 10 mm, bar through its bore, welded on the face and ground flat",-4751.0 4786.4 4452.0
+Node-C014-F024-F025-F026-F027-69,11.13,-4877.6 4918.1 4390.5,"arm to Rail-F024-edge2, first end",40,48.0 + bend + 160.9,"flange 10 mm, bar through its bore, welded on the face and ground flat",-4880.5 4713.0 4390.3
+Node-C014-F024-F025-F026-F027-69,11.13,-4877.6 4918.1 4390.5,"arm to Rail-F026-F027, first end",40,48.0 + bend + 75.0,"flange 10 mm, bar through its bore, welded on the face and ground flat",-4787.4 4990.0 4395.2
+Node-C014-F024-F025-F026-F027-69,11.13,-4877.6 4918.1 4390.5,"arm to Rail-F027-edge2, last end",40,48.0 + bend + 93.1,"flange 10 mm, bar through its bore, welded on the face and ground flat",-4899.8 5051.6 4393.4
+Node-C015-C016-60,0.89,-1755.4 -3396.1 5705.7,stem to tube 13,52,20.8,"curved foot 4 mm fillet all round, 9456 mm along the tube, turned 205.8 deg",-1750.2 -3406.0 5723.2
+Node-C015-C016-60,0.89,-1755.4 -3396.1 5705.7,"arm to Rail-C015-C016, last end",40,13.2,"round cap 6 mm, welded on the rail, bar meets it from the side",-1759.1 -3389.9 5693.8
+Node-C015-C016-F030-71,1.57,-4435.7 -4721.5 4567.4,"arm to Rail-C015-C016, first end",40,53.5,"round cap 6 mm, welded on the rail",-4378.2 -4714.9 4579.0
+Node-C015-C016-F030-71,1.57,-4435.7 -4721.5 4567.4,"arm to Rail-F030-C015, first end",45,77.4,"round cap 6 mm, welded on the rail",-4373.2 -4668.2 4555.9
+Node-C016-C023-C024-F031-73,9.46,-2801.1 -5597.1 4340.1,stem to tube 13,58,98.4,"curved foot 4 mm fillet all round, 6626 mm along the tube, turned 180.7 deg",-2824.1 -5645.7 4422.5
+Node-C016-C023-C024-F031-73,9.46,-2801.1 -5597.1 4340.1,"arm to Rail-C016-F031, last end",40,244.3,"round cap 6 mm, welded on the rail, bar meets it from the side",-2884.3 -5499.1 4550.6
+Node-C016-C023-C024-F031-73,9.46,-2801.1 -5597.1 4340.1,"arm to Rail-C023-C024, first end",45,48.0 + bend + 333.2,"flange 10 mm, bar through its bore, welded on the face and ground flat",-2569.4 -5493.5 4614.1
+Node-C016-F029-F030-F031-F032-72,11.48,-4832.6 -4889.2 4379.7,stem to tube 01,72,78.6,"curved foot 4 mm fillet all round, 6750 mm along the tube, turned 207.6 deg",-4869.0 -4889.5 4449.3
+Node-C016-F029-F030-F031-F032-72,11.48,-4832.6 -4889.2 4379.7,"arm to Rail-C016-F031, first end",40,121.3,"round cap 6 mm, welded on the rail",-4739.2 -4902.2 4462.9
+Node-C016-F029-F030-F031-F032-72,11.48,-4832.6 -4889.2 4379.7,"arm to Rail-F029-F030, first end",55,48.0 + bend + 110.2,"flange 10 mm, bar through its bore, welded on the face and ground flat",-4751.0 -4786.4 4452.0
+Node-C016-F029-F030-F031-F032-72,11.48,-4832.6 -4889.2 4379.7,"arm to Rail-F029-edge0, last end",40,48.0 + bend + 142.1,"flange 10 mm, bar through its bore, welded on the face and ground flat",-4880.6 -4713.1 4390.1
+Node-C016-F029-F030-F031-F032-72,11.48,-4832.6 -4889.2 4379.7,"arm to Rail-F031-F032, first end",40,48.0 + bend + 74.5,"flange 10 mm, bar through its bore, welded on the face and ground flat",-4787.4 -4990.0 4395.2
+Node-C016-F029-F030-F031-F032-72,11.48,-4832.6 -4889.2 4379.7,"arm to Rail-F032-edge0, first end",40,48.0 + bend + 138.4,"flange 10 mm, bar through its bore, welded on the face and ground flat",-4899.8 -5051.6 4393.2
+Node-C017-C018-C021-C022-C025-C026-74,8.88,46.3 4888.9 5403.6,stem to tube 05,91,36.4,"curved foot 4 mm fillet all round, 8682 mm along the tube, turned 168.2 deg",51.9 4884.0 5439.2
+Node-C017-C018-C021-C022-C025-C026-74,8.88,46.3 4888.9 5403.6,"arm to Rail-C017-C018, first end",45,70.7,"round cap 6 mm, welded on the rail, bar meets it from the side",84.9 4829.2 5415.0
+Node-C017-C018-C021-C022-C025-C026-74,8.88,46.3 4888.9 5403.6,"arm to Rail-C018-C025, first end",45,48.0 + bend + 64.8,"flange 10 mm, bar through its bore, welded on the face and ground flat",134.6 4954.5 5385.7
+Node-C017-C018-C021-C022-C025-C026-74,8.88,46.3 4888.9 5403.6,"arm to Rail-C021-C022, last end",45,140.4,"round cap 6 mm, welded on the rail",-84.9 4829.2 5415.0
+Node-C017-C018-C021-C022-C025-C026-74,8.88,46.3 4888.9 5403.6,"arm to Rail-C022-C026, last end",45,48.0 + bend + 151.9,"flange 10 mm, bar through its bore, welded on the face and ground flat",-134.6 4954.5 5385.7
+Node-C017-C018-C021-C022-C025-C026-74,8.88,46.3 4888.9 5403.6,"arm to Rail-C025-C026, last end",70,46.0,"round cap 6 mm, welded on the rail, bar meets it from the side",1.4 4903.9 5399.3
+Node-C017-C030-75,1.98,474.1 4324.2 5543.2,stem to tube 06,72,28.6,"curved foot 4 mm fillet all round, 8156 mm along the tube, turned 350.4 deg",475.3 4329.7 5515.2
+Node-C017-C030-75,1.98,474.1 4324.2 5543.2,"arm to Rail-C017-C030, first end",55,14.9,"round cap 6 mm, welded on the rail, bar meets it from the side",472.9 4321.8 5558.1
+Node-C018-C025-F041-F042-77,8.45,2261.3 7089.7 4481.7,stem to tube 05,72,28.6,"curved foot 4 mm fillet all round, 5336 mm along the tube, turned 168.1 deg",2276.1 7096.1 4505.4
+Node-C018-C025-F041-F042-77,8.45,2261.3 7089.7 4481.7,"arm to Rail-C018-C025, last end",45,48.0 + bend + 234.2,"flange 10 mm, bar through its bore, welded on the face and ground flat",2092.9 6902.0 4606.1
+Node-C018-C025-F041-F042-77,8.45,2261.3 7089.7 4481.7,"arm to Rail-F041-F042, first end",40,72.6,"round cap 6 mm, welded on the rail, bar meets it from the side",2234.3 7152.8 4514.6
+Node-C018-C025-F041-F042-77,8.45,2261.3 7089.7 4481.7,"arm to Rail-F042-C025, last end",55,48.0 + bend + 116.3,"flange 10 mm, bar through its bore, welded on the face and ground flat",2136.1 7161.0 4538.8
+Node-C019-C020-C023-C024-C027-C028-78,10.73,-51.0 -4875.8 5401.9,stem to tube 12,91,36.4,"curved foot 4 mm fillet all round, 8688 mm along the tube, turned 176.0 deg",-53.2 -4874.3 5438.2
+Node-C019-C020-C023-C024-C027-C028-78,10.73,-51.0 -4875.8 5401.9,"arm to Rail-C019-C020, first end",45,139.8,"round cap 6 mm, welded on the rail",84.9 -4829.2 5415.0
+Node-C019-C020-C023-C024-C027-C028-78,10.73,-51.0 -4875.8 5401.9,"arm to Rail-C020-C027, first end",45,48.0 + bend + 159.8,"flange 10 mm, bar through its bore, welded on the face and ground flat",134.6 -4954.5 5385.7
+Node-C019-C020-C023-C024-C027-C028-78,10.73,-51.0 -4875.8 5401.9,"arm to Rail-C023-C024, last end",45,48.0 + bend + 121.9,"flange 10 mm, bar through its bore, welded on the face and ground flat",-214.0 -4863.7 5373.4
+Node-C019-C020-C023-C024-C027-C028-78,10.73,-51.0 -4875.8 5401.9,"arm to Rail-C024-C028, last end",45,48.0 + bend + 68.7,"flange 10 mm, bar through its bore, welded on the face and ground flat",-134.6 -4954.5 5385.7
+Node-C019-C020-C023-C024-C027-C028-78,10.73,-51.0 -4875.8 5401.9,"arm to Rail-C027-C028, last end",70,57.0,"round cap 6 mm, welded on the rail, bar meets it from the side",1.4 -4903.9 5399.3
+Node-C019-C032-79,1.98,474.1 -4324.2 5543.2,stem to tube 17,72,28.6,"curved foot 4 mm fillet all round, 8156 mm along the tube, turned 9.6 deg",475.3 -4329.7 5515.2
+Node-C019-C032-79,1.98,474.1 -4324.2 5543.2,"arm to Rail-C019-C032, first end",55,14.9,"round cap 6 mm, welded on the rail, bar meets it from the side",472.9 -4321.8 5558.1
+Node-C020-C027-F046-81,6.72,2138.8 -6967.8 4587.1,stem to tube 16,72,28.6,"curved foot 4 mm fillet all round, 5542 mm along the tube, turned 191.9 deg",2153.0 -6973.6 4611.2
+Node-C020-C027-F046-81,6.72,2138.8 -6967.8 4587.1,"arm to Rail-C020-C027, last end",45,48.0 + bend + 36.2,"flange 10 mm, bar through its bore, welded on the face and ground flat",2092.9 -6902.0 4606.1
+Node-C020-C027-F046-81,6.72,2138.8 -6967.8 4587.1,"arm to Rail-F046-C027, last end",55,48.0 + bend + 183.5,"flange 10 mm, bar through its bore, welded on the face and ground flat",2118.4 -7181.5 4537.6
+Node-C021-C030-76,1.98,-471.8 4324.8 5543.2,stem to tube 08,72,28.6,"curved foot 4 mm fillet all round, 8158 mm along the tube, turned 10.4 deg",-473.3 4330.6 5515.3
+Node-C021-C030-76,1.98,-471.8 4324.8 5543.2,"arm to Rail-C021-C030, first end",55,14.8,"round cap 6 mm, welded on the rail, bar meets it from the side",-470.5 4322.3 5558.0
+Node-C022-C026-F044-83,6.72,-2138.8 6967.8 4587.1,stem to tube 09,72,28.6,"curved foot 4 mm fillet all round, 5542 mm along the tube, turned 191.9 deg",-2153.0 6973.6 4611.2
+Node-C022-C026-F044-83,6.72,-2138.8 6967.8 4587.1,"arm to Rail-C022-C026, first end",45,48.0 + bend + 36.2,"flange 10 mm, bar through its bore, welded on the face and ground flat",-2092.9 6902.0 4606.1
+Node-C022-C026-F044-83,6.72,-2138.8 6967.8 4587.1,"arm to Rail-F044-C026, first end",55,48.0 + bend + 183.3,"flange 10 mm, bar through its bore, welded on the face and ground flat",-2118.0 7181.1 4537.0
+Node-C023-C032-80,1.98,-471.8 -4324.8 5543.2,stem to tube 11,72,28.6,"curved foot 4 mm fillet all round, 8158 mm along the tube, turned 349.6 deg",-473.3 -4330.6 5515.3
+Node-C023-C032-80,1.98,-471.8 -4324.8 5543.2,"arm to Rail-C023-C032, last end",55,14.8,"round cap 6 mm, welded on the rail, bar meets it from the side",-470.5 -4322.3 5558.0
+Node-C024-C028-F047-F048-85,8.34,-2261.3 -7089.7 4481.7,stem to tube 12,72,28.6,"curved foot 4 mm fillet all round, 5336 mm along the tube, turned 168.1 deg",-2276.1 -7096.1 4505.4
+Node-C024-C028-F047-F048-85,8.34,-2261.3 -7089.7 4481.7,"arm to Rail-C024-C028, first end",45,48.0 + bend + 234.2,"flange 10 mm, bar through its bore, welded on the face and ground flat",-2092.9 -6902.0 4606.1
+Node-C024-C028-F047-F048-85,8.34,-2261.3 -7089.7 4481.7,"arm to Rail-F047-F048, last end",40,72.6,"round cap 6 mm, welded on the rail, bar meets it from the side",-2234.3 -7152.8 4514.6
+Node-C024-C028-F047-F048-85,8.34,-2261.3 -7089.7 4481.7,"arm to Rail-F048-C028, first end",55,48.0 + bend + 116.4,"flange 10 mm, bar through its bore, welded on the face and ground flat",-2135.6 -7160.6 4538.5
+Node-C025-C026-F042-F044-86,14.48,-1.4 9660.7 4433.4,stem to tube 14,91,61.4,"curved foot 4 mm fillet all round, 6736 mm along the tube, turned 235.8 deg",-1.4 9711.5 4467.9
+Node-C025-C026-F042-F044-86,14.48,-1.4 9660.7 4433.4,"arm to Rail-C025-C026, first end",70,61.4,"round cap 6 mm, welded on the rail",0.0 9596.4 4453.7
+Node-C025-C026-F042-F044-86,14.48,-1.4 9660.7 4433.4,"arm to Rail-F042-C025, first end",55,48.0 + bend + 99.8,"flange 10 mm, bar through its bore, welded on the face and ground flat",119.2 9582.7 4449.2
+Node-C025-C026-F042-F044-86,14.48,-1.4 9660.7 4433.4,"arm to Rail-F042-edge0, last end",45,48.0 + bend + 145.8,"flange 10 mm, bar through its bore, welded on the face and ground flat",160.9 9742.2 4387.8
+Node-C025-C026-F042-F044-86,14.48,-1.4 9660.7 4433.4,"arm to Rail-F044-C026, last end",55,48.0 + bend + 99.5,"flange 10 mm, bar through its bore, welded on the face and ground flat",-120.3 9579.6 4448.3
+Node-C025-C026-F042-F044-86,14.48,-1.4 9660.7 4433.4,"arm to Rail-F044-edge2, first end",45,48.0 + bend + 143.6,"flange 10 mm, bar through its bore, welded on the face and ground flat",-160.8 9742.3 4387.3
+Node-C027-C028-F046-F048-87,14.49,-1.4 -9660.7 4433.4,stem to tube 02,91,61.4,"curved foot 4 mm fillet all round, 6733 mm along the tube, turned 235.8 deg",-1.4 -9711.5 4467.9
+Node-C027-C028-F046-F048-87,14.49,-1.4 -9660.7 4433.4,"arm to Rail-C027-C028, first end",70,61.4,"round cap 6 mm, welded on the rail",0.0 -9596.4 4453.7
+Node-C027-C028-F046-F048-87,14.49,-1.4 -9660.7 4433.4,"arm to Rail-F046-C027, first end",55,48.0 + bend + 99.6,"flange 10 mm, bar through its bore, welded on the face and ground flat",118.8 -9582.3 4448.8
+Node-C027-C028-F046-F048-87,14.49,-1.4 -9660.7 4433.4,"arm to Rail-F046-edge2, first end",45,48.0 + bend + 145.8,"flange 10 mm, bar through its bore, welded on the face and ground flat",160.8 -9742.3 4387.3
+Node-C027-C028-F046-F048-87,14.49,-1.4 -9660.7 4433.4,"arm to Rail-F048-C028, last end",55,48.0 + bend + 99.8,"flange 10 mm, bar through its bore, welded on the face and ground flat",-120.6 -9580.0 4449.0
+Node-C027-C028-F046-F048-87,14.49,-1.4 -9660.7 4433.4,"arm to Rail-F048-edge0, last end",45,48.0 + bend + 143.6,"flange 10 mm, bar through its bore, welded on the face and ground flat",-160.9 -9742.2 4387.8
+Node-F001-F002-F013-F014-F015-88,9.23,2275.6 2500.3 4427.4,stem to tube 06,72,78.6,"curved foot 4 mm fillet all round, 5333 mm along the tube, turned 195.9 deg",2319.3 2487.1 4491.4
+Node-F001-F002-F013-F014-F015-88,9.23,2275.6 2500.3 4427.4,"arm to Rail-F001-F002, first end",40,155.0,"round cap 6 mm, welded on the rail, bar meets it from the side",2273.0 2434.8 4570.4
+Node-F001-F002-F013-F014-F015-88,9.23,2275.6 2500.3 4427.4,"arm to Rail-F013-F014, first end",40,144.6,"round cap 6 mm, welded on the rail, bar meets it from the side",2372.4 2567.6 4514.9
+Node-F001-F002-F013-F014-F015-88,9.23,2275.6 2500.3 4427.4,"arm to Rail-F014-F015, first end",55,48.0 + bend + 187.4,"flange 10 mm, bar through its bore, welded on the face and ground flat",2371.4 2665.8 4543.0
+Node-F002-F003-41,1.71,2913.6 114.0 4554.0,stem to tube 07,58,23.4,"curved foot 4 mm fillet all round, 5046 mm along the tube, turned 108.5 deg",2919.7 91.8 4558.2
+Node-F002-F003-41,1.71,2913.6 114.0 4554.0,"arm to Rail-F002-F003, first end",45,69.0,"round cap 6 mm, welded on the rail",2893.7 184.1 4541.6
+Node-F004-F005-F018-F019-F020-89,10.26,2261.7 -2504.5 4407.1,stem to tube 17,72,103.6,"curved foot 4 mm fillet all round, 5333 mm along the tube, turned 164.1 deg",2319.3 -2487.1 4491.4
+Node-F004-F005-F018-F019-F020-89,10.26,2261.7 -2504.5 4407.1,"arm to Rail-F004-F005, first end",40,175.6,"round cap 6 mm, welded on the rail, bar meets it from the side",2273.0 -2434.8 4570.4
+Node-F004-F005-F018-F019-F020-89,10.26,2261.7 -2504.5 4407.1,"arm to Rail-F018-F019, first end",40,164.8,"round cap 6 mm, welded on the rail, bar meets it from the side",2372.4 -2567.6 4514.9
+Node-F004-F005-F018-F019-F020-89,10.26,2261.7 -2504.5 4407.1,"arm to Rail-F019-F020, first end",55,48.0 + bend + 202.6,"flange 10 mm, bar through its bore, welded on the face and ground flat",2371.4 -2665.8 4543.0
+Node-F005-F006-48,1.71,2913.6 -114.0 4554.0,stem to tube 07,58,23.4,"curved foot 4 mm fillet all round, 5046 mm along the tube, turned 251.5 deg",2919.7 -91.8 4558.2
+Node-F005-F006-48,1.71,2913.6 -114.0 4554.0,"arm to Rail-F005-F006, first end",45,69.0,"round cap 6 mm, welded on the rail",2893.7 -184.1 4541.6
+Node-F007-F008-F023-F024-F025-90,10.26,-2261.7 2504.5 4407.1,stem to tube 08,72,103.6,"curved foot 4 mm fillet all round, 5333 mm along the tube, turned 164.1 deg",-2319.3 2487.1 4491.4
+Node-F007-F008-F023-F024-F025-90,10.26,-2261.7 2504.5 4407.1,"arm to Rail-F007-F008, last end",40,175.6,"round cap 6 mm, welded on the rail, bar meets it from the side",-2273.0 2434.8 4570.4
+Node-F007-F008-F023-F024-F025-90,10.26,-2261.7 2504.5 4407.1,"arm to Rail-F023-F024, last end",40,164.8,"round cap 6 mm, welded on the rail, bar meets it from the side",-2372.4 2567.6 4514.9
+Node-F007-F008-F023-F024-F025-90,10.26,-2261.7 2504.5 4407.1,"arm to Rail-F024-F025, last end",55,48.0 + bend + 202.6,"flange 10 mm, bar through its bore, welded on the face and ground flat",-2371.4 2665.8 4543.0
+Node-F008-F009-53,1.70,-2913.6 114.0 4554.0,stem to tube 07,58,23.4,"curved foot 4 mm fillet all round, 12422 mm along the tube, turned 108.5 deg",-2919.7 91.8 4558.2
+Node-F008-F009-53,1.70,-2913.6 114.0 4554.0,"arm to Rail-F008-F009, last end",45,69.0,"round cap 6 mm, welded on the rail",-2893.7 184.1 4541.6
+Node-F010-F011-F028-F029-F030-91,9.23,-2275.6 -2500.3 4427.4,stem to tube 11,72,78.6,"curved foot 4 mm fillet all round, 5333 mm along the tube, turned 195.9 deg",-2319.3 -2487.1 4491.4
+Node-F010-F011-F028-F029-F030-91,9.23,-2275.6 -2500.3 4427.4,"arm to Rail-F010-F011, last end",40,155.0,"round cap 6 mm, welded on the rail, bar meets it from the side",-2273.0 -2434.8 4570.4
+Node-F010-F011-F028-F029-F030-91,9.23,-2275.6 -2500.3 4427.4,"arm to Rail-F028-F029, last end",40,144.6,"round cap 6 mm, welded on the rail, bar meets it from the side",-2372.4 -2567.6 4514.9
+Node-F010-F011-F028-F029-F030-91,9.23,-2275.6 -2500.3 4427.4,"arm to Rail-F029-F030, last end",55,48.0 + bend + 187.4,"flange 10 mm, bar through its bore, welded on the face and ground flat",-2371.4 -2665.8 4543.0
+Node-F011-F012-58,1.70,-2913.6 -114.0 4554.0,stem to tube 07,58,23.4,"curved foot 4 mm fillet all round, 12422 mm along the tube, turned 251.5 deg",-2919.7 -91.8 4558.2
+Node-F011-F012-58,1.70,-2913.6 -114.0 4554.0,"arm to Rail-F011-F012, last end",45,69.0,"round cap 6 mm, welded on the rail",-2893.7 -184.1 4541.6
+Node-F016-F017-92,2.62,3447.9 6734.1 3535.8,stem to tube 13,52,20.8,"curved foot 4 mm fillet all round, 21714 mm along the tube, turned 142.1 deg",3441.0 6748.8 3548.8
+Node-F016-F017-92,2.62,3447.9 6734.1 3535.8,"arm to Rail-F016-F017, first end",40,48.0 + bend + 135.8,"flange 10 mm, bar through its bore, welded on the face and ground flat",3492.2 6619.1 3660.6
+Node-F017-93,2.34,4891.5 7177.5 3616.4,stem to tube 04,52,20.8,"curved foot 4 mm fillet all round, 9274 mm along the tube, turned 177.4 deg",4890.5 7190.4 3632.6
+Node-F017-93,2.34,4891.5 7177.5 3616.4,"arm to Rail-F017-edge0, last end",40,48.0 + bend + 98.0,"flange 10 mm, bar through its bore, welded on the face and ground flat",4893.0 7049.2 3684.4
+Node-F021-F022-94,2.49,3478.3 -6737.7 3557.5,stem to tube 15,52,20.8,"curved foot 4 mm fillet all round, 21714 mm along the tube, turned 236.3 deg",3466.0 -6751.8 3566.6
+Node-F021-F022-94,2.49,3478.3 -6737.7 3557.5,"arm to Rail-F021-F022, first end",40,48.0 + bend + 121.3,"flange 10 mm, bar through its bore, welded on the face and ground flat",3492.2 -6619.1 3660.6
+Node-F022-95,2.27,4891.5 -7175.2 3618.2,stem to tube 03,52,20.8,"curved foot 4 mm fillet all round, 4208 mm along the tube, turned 177.4 deg",4890.5 -7188.2 3634.4
+Node-F022-95,2.27,4891.5 -7175.2 3618.2,"arm to Rail-F022-edge2, first end",40,48.0 + bend + 95.1,"flange 10 mm, bar through its bore, welded on the face and ground flat",4893.1 -7049.1 3684.1
+Node-F026-F027-96,2.46,-3477.0 6735.1 3559.8,stem to tube 15,52,20.8,"curved foot 4 mm fillet all round, 5087 mm along the tube, turned 123.7 deg",-3464.6 6749.1 3568.9
+Node-F026-F027-96,2.46,-3477.0 6735.1 3559.8,"arm to Rail-F026-F027, last end",40,48.0 + bend + 117.7,"flange 10 mm, bar through its bore, welded on the face and ground flat",-3492.2 6619.1 3660.6
+Node-F027-97,2.60,-4866.7 7201.7 3600.4,stem to tube 10,52,20.8,"curved foot 4 mm fillet all round, 4176 mm along the tube, turned 195.7 deg",-4872.3 7214.4 3615.9
+Node-F027-97,2.60,-4866.7 7201.7 3600.4,"arm to Rail-F027-edge2, first end",40,48.0 + bend + 129.6,"flange 10 mm, bar through its bore, welded on the face and ground flat",-4893.2 7049.0 3683.9
+Node-F031-F032-98,2.59,-3446.6 -6731.4 3538.1,stem to tube 13,52,20.8,"curved foot 4 mm fillet all round, 5087 mm along the tube, turned 218.0 deg",-3439.7 -6746.1 3551.1
+Node-F031-F032-98,2.59,-3446.6 -6731.4 3538.1,"arm to Rail-F031-F032, last end",40,48.0 + bend + 132.6,"flange 10 mm, bar through its bore, welded on the face and ground flat",-3492.2 -6619.1 3660.6
+Node-F032-99,2.64,-4866.7 -7201.7 3600.4,stem to tube 01,52,20.8,"curved foot 4 mm fillet all round, 9304 mm along the tube, turned 195.7 deg",-4872.3 -7214.4 3615.9
+Node-F032-99,2.64,-4866.7 -7201.7 3600.4,"arm to Rail-F032-edge0, last end",40,48.0 + bend + 129.6,"flange 10 mm, bar through its bore, welded on the face and ground flat",-4893.2 -7048.9 3683.8
+Node-F043-F044-84,1.45,-2251.2 7158.7 4525.0,stem to tube 09,52,20.8,"curved foot 4 mm fillet all round, 5324 mm along the tube, turned 251.2 deg",-2267.6 7147.3 4530.7
+Node-F043-F044-84,1.45,-2251.2 7158.7 4525.0,"arm to Rail-F043-F044, last end",40,48.0 + bend + 20.4,"flange 10 mm, bar through its bore, welded on the face and ground flat",-2237.4 7199.6 4497.1
+Node-F045-F046-82,1.45,2251.2 -7158.7 4525.0,stem to tube 16,52,20.8,"curved foot 4 mm fillet all round, 5324 mm along the tube, turned 251.2 deg",2267.6 -7147.3 4530.7
+Node-F045-F046-82,1.45,2251.2 -7158.7 4525.0,"arm to Rail-F045-F046, first end",40,48.0 + bend + 20.5,"flange 10 mm, bar through its bore, welded on the face and ground flat",2237.0 -7199.7 4497.5
+Node-W001-102,0.94,4852.7 8790.6 1803.6,stem to tube 04,52,20.8,"curved foot 4 mm fillet all round, 11728 mm along the tube, turned 202.5 deg",4860.7 8806.3 1814.8
+Node-W001-102,0.94,4852.7 8790.6 1803.6,"arm to Rail-W001-edge1, last end",40,14.5,"round cap 6 mm, welded on the rail, bar meets it from the side",4847.4 8780.3 1795.8
+Node-W001-W002-100,1.21,4813.7 9671.9 668.5,stem to tube 13,52,20.8,"curved foot 4 mm fillet all round, 26041 mm along the tube, turned 350.2 deg",4809.7 9656.2 655.5
+Node-W001-W002-100,1.21,4813.7 9671.9 668.5,"arm to Rail-W001-W002, first end",40,62.3,"round cap 6 mm, welded on the rail, bar meets it from the side",4831.5 9710.6 629.0
+Node-W001-W002-101,1.73,4859.5 9752.5 179.3,stem to tube 13,52,20.8,"curved foot 4 mm fillet all round, 26481 mm along the tube, turned 187.3 deg",4869.1 9765.9 192.0
+Node-W001-W002-101,1.73,4859.5 9752.5 179.3,"arm to Rail-W001-edge1, first end",40,71.8,"round cap 6 mm, welded on the rail, bar meets it from the side",4844.4 9694.3 141.4
+Node-W001-W002-101,1.73,4859.5 9752.5 179.3,"arm to Rail-W002-edge1, last end",40,64.8,"round cap 6 mm, welded on the rail, bar meets it from the side",4815.0 9727.9 141.4
+Node-W002-103,1.06,3864.1 9731.4 1872.9,stem to tube 14,52,20.8,"curved foot 4 mm fillet all round, 1837 mm along the tube, turned 200.6 deg",3879.8 9738.7 1884.3
+Node-W002-103,1.06,3864.1 9731.4 1872.9,"arm to Rail-W002-edge1, first end",40,27.9,"round cap 6 mm, welded on the rail",3875.6 9727.9 1841.4
+Node-W003-106,0.94,4852.7 -8790.6 1803.6,stem to tube 03,52,20.8,"curved foot 4 mm fillet all round, 1752 mm along the tube, turned 202.5 deg",4860.7 -8806.3 1814.8
+Node-W003-106,0.94,4852.7 -8790.6 1803.6,"arm to Rail-W003-edge1, first end",40,14.5,"round cap 6 mm, welded on the rail, bar meets it from the side",4847.4 -8780.3 1795.8
+Node-W003-W004-104,1.21,4813.7 -9671.9 668.5,stem to tube 15,52,20.8,"curved foot 4 mm fillet all round, 26041 mm along the tube, turned 9.8 deg",4809.7 -9656.2 655.5
+Node-W003-W004-104,1.21,4813.7 -9671.9 668.5,"arm to Rail-W003-W004, first end",40,62.3,"round cap 6 mm, welded on the rail, bar meets it from the side",4831.5 -9710.6 629.0
+Node-W003-W004-105,1.73,4859.5 -9752.5 179.3,stem to tube 15,52,20.8,"curved foot 4 mm fillet all round, 26481 mm along the tube, turned 172.7 deg",4869.1 -9765.9 192.0
+Node-W003-W004-105,1.73,4859.5 -9752.5 179.3,"arm to Rail-W003-edge1, last end",40,71.8,"round cap 6 mm, welded on the rail, bar meets it from the side",4844.4 -9694.3 141.4
+Node-W003-W004-105,1.73,4859.5 -9752.5 179.3,"arm to Rail-W004-edge1, first end",40,64.8,"round cap 6 mm, welded on the rail, bar meets it from the side",4815.0 -9727.9 141.4
+Node-W004-107,1.04,3865.2 -9731.4 1871.3,stem to tube 02,52,20.8,"curved foot 4 mm fillet all round, 11634 mm along the tube, turned 200.6 deg",3881.0 -9738.7 1882.8
+Node-W004-107,1.04,3865.2 -9731.4 1871.3,"arm to Rail-W004-edge1, last end",40,26.0,"round cap 6 mm, welded on the rail",3875.6 -9727.9 1841.4
+Node-W005-110,0.94,-4852.7 8790.6 1803.6,stem to tube 10,52,20.8,"curved foot 4 mm fillet all round, 1752 mm along the tube, turned 202.5 deg",-4860.7 8806.3 1814.8
+Node-W005-110,0.94,-4852.7 8790.6 1803.6,"arm to Rail-W005-edge1, first end",40,14.5,"round cap 6 mm, welded on the rail, bar meets it from the side",-4847.4 8780.3 1795.8
+Node-W005-W006-108,1.24,-4812.6 9669.8 671.4,stem to tube 15,52,20.8,"curved foot 4 mm fillet all round, 760 mm along the tube, turned 350.2 deg",-4808.7 9654.0 658.5
+Node-W005-W006-108,1.24,-4812.6 9669.8 671.4,"arm to Rail-W005-W006, first end",40,66.1,"round cap 6 mm, welded on the rail, bar meets it from the side",-4831.5 9710.6 629.0
+Node-W005-W006-109,1.73,-4859.5 9752.5 179.3,stem to tube 15,52,20.8,"curved foot 4 mm fillet all round, 316 mm along the tube, turned 187.3 deg",-4869.1 9765.9 192.0
+Node-W005-W006-109,1.73,-4859.5 9752.5 179.3,"arm to Rail-W005-edge1, last end",40,71.8,"round cap 6 mm, welded on the rail, bar meets it from the side",-4844.4 9694.3 141.4
+Node-W005-W006-109,1.73,-4859.5 9752.5 179.3,"arm to Rail-W006-edge1, first end",40,64.8,"round cap 6 mm, welded on the rail, bar meets it from the side",-4815.0 9727.9 141.4
+Node-W006-111,1.04,-3865.2 9731.4 1871.3,stem to tube 14,52,20.8,"curved foot 4 mm fillet all round, 11634 mm along the tube, turned 200.6 deg",-3881.0 9738.7 1882.8
+Node-W006-111,1.04,-3865.2 9731.4 1871.3,"arm to Rail-W006-edge1, last end",40,26.0,"round cap 6 mm, welded on the rail",-3875.6 9727.9 1841.4
+Node-W007-114,0.94,-4852.7 -8790.6 1803.6,stem to tube 01,52,20.8,"curved foot 4 mm fillet all round, 11728 mm along the tube, turned 202.5 deg",-4860.7 -8806.3 1814.8
+Node-W007-114,0.94,-4852.7 -8790.6 1803.6,"arm to Rail-W007-edge1, last end",40,14.5,"round cap 6 mm, welded on the rail, bar meets it from the side",-4847.4 -8780.3 1795.8
+Node-W007-W008-112,1.24,-4812.6 -9669.8 671.4,stem to tube 13,52,20.8,"curved foot 4 mm fillet all round, 760 mm along the tube, turned 9.8 deg",-4808.7 -9654.0 658.5
+Node-W007-W008-112,1.24,-4812.6 -9669.8 671.4,"arm to Rail-W007-W008, first end",40,66.1,"round cap 6 mm, welded on the rail, bar meets it from the side",-4831.5 -9710.6 629.0
+Node-W007-W008-113,1.73,-4859.5 -9752.5 179.3,stem to tube 13,52,20.8,"curved foot 4 mm fillet all round, 316 mm along the tube, turned 172.7 deg",-4869.1 -9765.9 192.0
+Node-W007-W008-113,1.73,-4859.5 -9752.5 179.3,"arm to Rail-W007-edge1, first end",40,71.8,"round cap 6 mm, welded on the rail, bar meets it from the side",-4844.4 -9694.3 141.4
+Node-W007-W008-113,1.73,-4859.5 -9752.5 179.3,"arm to Rail-W008-edge1, last end",40,64.8,"round cap 6 mm, welded on the rail, bar meets it from the side",-4815.0 -9727.9 141.4
+Node-W008-115,1.06,-3864.1 -9731.4 1872.9,stem to tube 02,52,20.8,"curved foot 4 mm fillet all round, 1837 mm along the tube, turned 200.6 deg",-3879.8 -9738.7 1884.3
+Node-W008-115,1.06,-3864.1 -9731.4 1872.9,"arm to Rail-W008-edge1, first end",40,27.9,"round cap 6 mm, welded on the rail",-3875.6 -9727.9 1841.4
+Node-W009-118,0.94,4878.3 1095.0 1978.9,stem to tube 04,52,20.8,"curved foot 4 mm fillet all round, 1969 mm along the tube, turned 202.4 deg",4886.3 1079.5 1990.3
+Node-W009-118,0.94,4878.3 1095.0 1978.9,"arm to Rail-W009-edge0, last end",40,15.3,"round cap 6 mm, welded on the rail, bar meets it from the side",4872.8 1106.1 1971.8
+Node-W009-W010-116,0.87,4857.5 0.0 957.4,stem to tube 07,52,20.8,"curved foot 4 mm fillet all round, 957 mm along the tube, turned 0.0 deg",4837.7 0.0 951.2
+Node-W009-W010-116,0.87,4857.5 0.0 957.4,"arm to Rail-W009-W010, first end",40,9.6,"round cap 6 mm, welded on the rail, bar meets it from the side",4866.8 0.0 961.0
+Node-W009-W010-117,3.47,4801.7 -0.0 206.9,stem to tube 07,52,45.8,"curved foot 4 mm fillet all round, 250 mm along the tube, turned 180.0 deg",4846.1 -0.0 218.3
+Node-W009-W010-117,3.47,4801.7 -0.0 206.9,"arm to Rail-W009-edge0, first end",40,134.8,"round cap 6 mm, welded on the rail, bar meets it from the side",4876.1 114.5 226.7
+Node-W009-W010-117,3.47,4801.7 -0.0 206.9,"arm to Rail-W010-edge2, last end",40,134.8,"round cap 6 mm, welded on the rail, bar meets it from the side",4876.1 -114.5 226.7
+Node-W010-119,0.94,4878.3 -1095.0 1978.9,stem to tube 03,52,20.8,"curved foot 4 mm fillet all round, 11510 mm along the tube, turned 202.4 deg",4886.3 -1079.5 1990.3
+Node-W010-119,0.94,4878.3 -1095.0 1978.9,"arm to Rail-W010-edge2, first end",40,15.3,"round cap 6 mm, welded on the rail, bar meets it from the side",4872.8 -1106.1 1971.8
+Node-W011-122,0.94,-4878.3 1095.0 1978.9,stem to tube 10,52,20.8,"curved foot 4 mm fillet all round, 11510 mm along the tube, turned 202.4 deg",-4886.3 1079.5 1990.3
+Node-W011-122,0.94,-4878.3 1095.0 1978.9,"arm to Rail-W011-edge2, first end",40,15.3,"round cap 6 mm, welded on the rail, bar meets it from the side",-4872.8 1106.1 1971.8
+Node-W011-W012-120,0.87,-4857.5 0.0 957.4,stem to tube 07,52,20.8,"curved foot 4 mm fillet all round, 16511 mm along the tube, turned 0.0 deg",-4837.7 0.0 951.2
+Node-W011-W012-120,0.87,-4857.5 0.0 957.4,"arm to Rail-W011-W012, first end",40,9.6,"round cap 6 mm, welded on the rail, bar meets it from the side",-4866.8 0.0 961.0
+Node-W011-W012-121,3.47,-4801.7 -0.0 206.9,stem to tube 07,52,45.8,"curved foot 4 mm fillet all round, 17218 mm along the tube, turned 180.0 deg",-4846.1 -0.0 218.3
+Node-W011-W012-121,3.47,-4801.7 -0.0 206.9,"arm to Rail-W011-edge2, last end",40,134.8,"round cap 6 mm, welded on the rail, bar meets it from the side",-4876.1 114.5 226.7
+Node-W011-W012-121,3.47,-4801.7 -0.0 206.9,"arm to Rail-W012-edge0, first end",40,134.8,"round cap 6 mm, welded on the rail, bar meets it from the side",-4876.1 -114.5 226.7
+Node-W012-123,0.94,-4878.3 -1095.0 1978.9,stem to tube 01,52,20.8,"curved foot 4 mm fillet all round, 1969 mm along the tube, turned 202.4 deg",-4886.3 -1079.5 1990.3
+Node-W012-123,0.94,-4878.3 -1095.0 1978.9,"arm to Rail-W012-edge0, last end",40,15.3,"round cap 6 mm, welded on the rail, bar meets it from the side",-4872.8 -1106.1 1971.8
