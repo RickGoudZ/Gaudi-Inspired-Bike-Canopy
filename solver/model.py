@@ -166,6 +166,10 @@ def validate(model):
         _number(c.get("slack_ratio"), f"Chain {c['id']!r} slack_ratio", 1.0)
         if "peak_height" in c:  # optional (ADR 0007): solve adjusts slack_ratio to reach this world Z
             _number(c["peak_height"], f"Chain {c['id']!r} peak_height")
+        if c.get("flat") and not ("pillar" in c.get("start", {}) and "pillar" in c.get("end", {})):
+            raise ModelError(f"Chain {c['id']!r} can only be flat between two pillars")
+        if "flat" in c and not isinstance(c["flat"], bool):
+            raise ModelError(f"Chain {c['id']!r} flat must be true or false")
         if "rise" in c:  # optional (ADR 0008): height square to the chord, in its vertical plane
             _number(c["rise"], f"Chain {c['id']!r} rise", 0)
         if "group" in c and not (isinstance(c["group"], str) and c["group"]):

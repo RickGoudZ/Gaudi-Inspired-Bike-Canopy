@@ -1,0 +1,92 @@
+{
+ "complete": {
+  "what": "Everything in the contract is there.",
+  "passes": true,
+  "faults": []
+ },
+ "envelope": {
+  "what": "Rims and sheets stay inside the R06 panel, so they fit the R06 collars. Panels stay whole and without holes.",
+  "passes": true,
+  "faults": []
+ },
+ "sheet": {
+  "what": "Sheets fit on stock 2100 mm wide with cells downhill, have room to grow 40 degrees, and have 20 mm grip in the rim.",
+  "passes": true,
+  "faults": []
+ },
+ "heat": {
+  "what": "Both rims can grow 40 degrees without touching the bolt or each other.",
+  "passes": true,
+  "faults": []
+ },
+ "collide": {
+  "what": "No two parts share more than 0.5 mm3, steel and collars included.",
+  "passes": true,
+  "faults": []
+ },
+ "seal": {
+  "what": "Strips lie flat on both rims and flashings touch their tube.",
+  "passes": true,
+  "faults": []
+ },
+ "cover": {
+  "what": "No open gap in the skin: every facet is closed against straight and driving rain.",
+  "passes": true,
+  "faults": []
+ },
+ "plan": {
+  "what": "Seen from above the roof has no opening, the crown slit included.",
+  "passes": true,
+  "faults": []
+ },
+ "pond": {
+  "what": "No puddle deeper than 8 mm that holds more than 0.3 litre.",
+  "passes": true,
+  "faults": []
+ },
+ "drain": {
+  "what": "At least 90 percent of the rain lands on a drain (100 mm splash margin). Drains stay clear of the foot plates.",
+  "passes": true,
+  "faults": []
+ },
+ "bom": {
+  "what": "The parts list agrees with the solids, line by line.",
+  "passes": true,
+  "faults": []
+ },
+ "blend": {
+  "what": "The Blender file opens and holds the same parts at the same places.",
+  "passes": true,
+  "faults": []
+ },
+ "look": {
+  "what": "A separate reviewer looked at the renders and found nothing wrong. The verdict must be about this very file.",
+  "passes": true,
+  "faults": []
+ },
+ "lap": {
+  "what": "Two closed lines of rubber (lip and tape) keep water off every covered seam; clamps, covers and butt joints lie on rubber.",
+  "passes": true,
+  "faults": []
+ },
+ "under": {
+  "what": "Every support of plan.json is built: rails end on joints that sit on tubes, wings lie under the rims, screws go up into the rims, and all hangs inside the roof.",
+  "passes": true,
+  "faults": []
+ },
+ "strength": {
+  "what": "No part of the load model is used for more than 100 percent (EN 1991 loads, concept level).",
+  "passes": true,
+  "faults": []
+ },
+ "make": {
+  "what": "Every panel can be made: straight saw-cut bars of one extrusion, two halves that close round the sheet, blocks and pins that go in, sheet parts that fold from flat stock.",
+  "passes": true,
+  "faults": []
+ },
+ "mount": {
+  "what": "It can be put together: every panel slides in past the steel that is up already, every late rail goes up with its clips, and a spanner reaches every nut.",
+  "passes": true,
+  "faults": []
+ }
+}

@@ -64,6 +64,10 @@ _Avoid_: sag, perpendicular height, offset
 The world Z of a chain's arch top. It is the design input; Solve sets the chain's slack ratio to reach it.
 _Avoid_: rise, sag, arch height
 
+**Flat chain**:
+A chain between two pillars held in the vertical plane through them, so module edges stay planar; loads still shape its arch within that plane.
+_Avoid_: straight chain, locked chain, edge beam
+
 **Chain group**:
 Chains that share one peak height, so repeated sides of a module stay identical.
 _Avoid_: set, family, module
@@ -71,6 +75,44 @@ _Avoid_: set, family, module
 **Taut chain**:
 A chain with no usable slack: it would have to stretch to reach its anchors, or its slack is about the size of the accepted stretch, shown by tension over the limit (ADR 0004). It is flagged, never silently lengthened.
 _Avoid_: overstretched, failed chain
+
+### Modular canopy
+
+**Module**:
+One square 5 × 5 m roof unit with two feet and two couplers on opposite corners, numbered 1 to 4 around the plan (1 and 3 feet, 2 and 4 couplers). It is complete on its own, with its own edge arches.
+_Avoid_: canopy (for one unit), tile, cell, bay
+
+**Foot**:
+A low corner of a module (1 or 3): a pillar at ground level from which the roof springs, with no column drawn.
+_Avoid_: base, low pillar, footing
+
+**Coupler**:
+The fitting on a high corner of a module (2 or 4), all at one fixed height, joining it to up to three mates. It is not a support: its weight goes through the modules to their feet (ADR 0013).
+_Avoid_: high pillar, connector, node (a node is a chain point)
+
+**Mate**:
+Another module joined to a module at one of its couplers.
+_Avoid_: neighbour, partner
+
+**Configuration**:
+A set of modules joined at their couplers, side by side on the square grid or at other angles in plan.
+_Avoid_: canopy chain, assembly, cluster
+
+**End prop**:
+A separately sold support placed under a coupler that has no mate, so the module or configuration can stand.
+_Avoid_: pillar (a pillar is a support point in the model), post, leg, end column
+
+**Ghost foot**:
+A mirrored foot beyond a coupler, used only while form-finding one module as a grid unit (ADR 0013); it and its chain half are dropped from the result.
+_Avoid_: dummy pillar, virtual support
+
+**Bike zone**:
+The quarter ring 0.5 to 2.3 m around a foot, inside the module, where bikes park with their front wheel toward the foot; the roof must clear 1.2 m there.
+_Avoid_: parking area, low zone
+
+**Walking zone**:
+The rest of a module's floor, where the roof must clear 2.1 m.
+_Avoid_: clearance area, aisle
 
 ### Shapes
 

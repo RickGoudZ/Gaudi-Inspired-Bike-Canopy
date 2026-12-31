@@ -1,0 +1,12 @@
+rubber half as stiff    bar 55%, clamp 84%, clip 45%, collar 42%, flange 82%, hanger 35%, joint 67%, rail 100%, rim 73%, sheet 98%, split 63%, tube 44%, weld 87%
+rubber twice as stiff   bar 55%, clamp 85%, clip 72%, collar 46%, flange 82%, hanger 58%, joint 65%, rail 96%, rim 85%, sheet 98%, split 101%, tube 43%, weld 101%
+    OVER split C014-6 used 101%: pinned joint of the two halves, 0.9 G + 1.5 W up other half
+    OVER split C016-7 used 101%: pinned joint of the two halves, 0.9 G + 1.5 W up other half
+    OVER split C010-6 used 101%: pinned joint of the two halves, 0.9 G + 1.5 W up half
+    OVER weld B006-1 used 101%: welded corner, 0.9 G + 1.5 W up other half
+rubber stuck and hard   bar 55%, clamp 84%, clip 52%, collar 49%, flange 82%, hanger 49%, joint 65%, rail 98%, rim 80%, sheet 98%, split 80%, tube 44%, weld 92%
+feet fixed              bar 55%, clamp 84%, clip 50%, collar 42%, flange 82%, hanger 37%, joint 41%, rail 175%, rim 62%, sheet 98%, split 64%, tube 54%, weld 91%
+    OVER rail W004-edge1 used 175%: strength 1.75, sag 1/5606 of the length, 0.9 G + 1.5 W up other half
+    OVER rail W002-edge1 used 175%: strength 1.75, sag 1/5492 of the length, 0.9 G + 1.5 W up other half
+    OVER rail W006-edge1 used 174%: strength 1.74, sag 1/5624 of the length, 0.9 G + 1.5 W up half
+    OVER rail W008-edge1 used 173%: strength 1.73, sag 1/5581 of the length, 0.9 G + 1.5 W up half

@@ -1,0 +1,363 @@
+{
+ "arches_count": 17,
+ "apexO_sw": [
+  0.0,
+  6.5000901,
+  -0.0
+ ],
+ "points": [
+  {
+   "id": "T1-1",
+   "tier": 1,
+   "color": "Red",
+   "sw_xyz": [
+    0.0,
+    6.5000901,
+    -0.0
+   ],
+   "arch_indices": [
+    12,
+    14,
+    6
+   ],
+   "max_err_mm": 0.0,
+   "reason": "Center crown apex O"
+  },
+  {
+   "id": "T1-2",
+   "tier": 1,
+   "color": "Red",
+   "sw_xyz": [
+    0.0,
+    5.4957719,
+    -5.1573715
+   ],
+   "arch_indices": [
+    4,
+    5,
+    7,
+    8
+   ],
+   "max_err_mm": 0.0086,
+   "reason": "North 4-arch hub H_N"
+  },
+  {
+   "id": "T1-3",
+   "tier": 1,
+   "color": "Red",
+   "sw_xyz": [
+    0.0,
+    5.4957719,
+    5.1573715
+   ],
+   "arch_indices": [
+    10,
+    11,
+    15,
+    16
+   ],
+   "max_err_mm": 0.0086,
+   "reason": "South 4-arch hub H_S"
+  },
+  {
+   "id": "T2-1",
+   "tier": 2,
+   "color": "Orange",
+   "sw_xyz": [
+    1.6816169,
+    5.8413873,
+    -3.3632339
+   ],
+   "arch_indices": [
+    12
+   ],
+   "max_err_mm": 0.0,
+   "reason": "Long-diagonal K_hi step crossing"
+  },
+  {
+   "id": "T2-2",
+   "tier": 2,
+   "color": "Orange",
+   "sw_xyz": [
+    -1.6816163,
+    5.8413934,
+    -3.3632327
+   ],
+   "arch_indices": [
+    14
+   ],
+   "max_err_mm": 0.0,
+   "reason": "Long-diagonal K_hi step crossing"
+  },
+  {
+   "id": "T2-3",
+   "tier": 2,
+   "color": "Orange",
+   "sw_xyz": [
+    1.6816163,
+    5.8413934,
+    3.3632327
+   ],
+   "arch_indices": [
+    14
+   ],
+   "max_err_mm": 0.0,
+   "reason": "Long-diagonal K_hi step crossing"
+  },
+  {
+   "id": "T2-4",
+   "tier": 2,
+   "color": "Orange",
+   "sw_xyz": [
+    -1.6816169,
+    5.8413873,
+    3.3632339
+   ],
+   "arch_indices": [
+    12
+   ],
+   "max_err_mm": 0.0,
+   "reason": "Long-diagonal K_hi step crossing"
+  },
+  {
+   "id": "T2-5",
+   "tier": 2,
+   "color": "Orange",
+   "sw_xyz": [
+    -3.413906,
+    3.6,
+    -6.827812
+   ],
+   "arch_indices": [
+    14
+   ],
+   "max_err_mm": 0.0,
+   "reason": "Long-diagonal lower haunch Y=3.60m"
+  },
+  {
+   "id": "T2-6",
+   "tier": 2,
+   "color": "Orange",
+   "sw_xyz": [
+    3.4139001,
+    3.6,
+    -6.8278002
+   ],
+   "arch_indices": [
+    12
+   ],
+   "max_err_mm": 0.0,
+   "reason": "Long-diagonal lower haunch Y=3.60m"
+  },
+  {
+   "id": "T2-7",
+   "tier": 2,
+   "color": "Orange",
+   "sw_xyz": [
+    -3.4139001,
+    3.6,
+    6.8278002
+   ],
+   "arch_indices": [
+    12
+   ],
+   "max_err_mm": 0.0,
+   "reason": "Long-diagonal lower haunch Y=3.60m"
+  },
+  {
+   "id": "T2-8",
+   "tier": 2,
+   "color": "Orange",
+   "sw_xyz": [
+    3.413906,
+    3.6,
+    6.827812
+   ],
+   "arch_indices": [
+    14
+   ],
+   "max_err_mm": 0.0,
+   "reason": "Long-diagonal lower haunch Y=3.60m"
+  },
+  {
+   "id": "T2-9",
+   "tier": 2,
+   "color": "Orange",
+   "sw_xyz": [
+    -1.6828056,
+    4.9612436,
+    -3.3650922
+   ],
+   "arch_indices": [
+    7
+   ],
+   "max_err_mm": 0.0,
+   "reason": "7.18 m half-arch K_lo step crossing"
+  },
+  {
+   "id": "T2-10",
+   "tier": 2,
+   "color": "Orange",
+   "sw_xyz": [
+    1.6828056,
+    4.9612436,
+    -3.3650922
+   ],
+   "arch_indices": [
+    5
+   ],
+   "max_err_mm": 0.0,
+   "reason": "7.18 m half-arch K_lo step crossing"
+  },
+  {
+   "id": "T2-11",
+   "tier": 2,
+   "color": "Orange",
+   "sw_xyz": [
+    -1.6828056,
+    4.9612436,
+    3.3650922
+   ],
+   "arch_indices": [
+    10
+   ],
+   "max_err_mm": 0.0,
+   "reason": "7.18 m half-arch K_lo step crossing"
+  },
+  {
+   "id": "T2-12",
+   "tier": 2,
+   "color": "Orange",
+   "sw_xyz": [
+    1.6828056,
+    4.9612436,
+    3.3650922
+   ],
+   "arch_indices": [
+    16
+   ],
+   "max_err_mm": 0.0,
+   "reason": "7.18 m half-arch K_lo step crossing"
+  },
+  {
+   "id": "T2-13",
+   "tier": 2,
+   "color": "Orange",
+   "sw_xyz": [
+    -2.9279274,
+    4.6,
+    0.0
+   ],
+   "arch_indices": [
+    6
+   ],
+   "max_err_mm": 0.0001,
+   "reason": "Cross arch C13 haunch Y=4.60m"
+  },
+  {
+   "id": "T2-14",
+   "tier": 2,
+   "color": "Orange",
+   "sw_xyz": [
+    2.9279274,
+    4.6,
+    0.0
+   ],
+   "arch_indices": [
+    6
+   ],
+   "max_err_mm": 0.0001,
+   "reason": "Cross arch C13 haunch Y=4.60m"
+  },
+  {
+   "id": "T3-1",
+   "tier": 3,
+   "color": "Magenta",
+   "sw_xyz": [
+    2e-07,
+    4.5,
+    -9.7587426
+   ],
+   "arch_indices": [
+    13
+   ],
+   "max_err_mm": 0.0,
+   "reason": "Perimeter arch crown peak"
+  },
+  {
+   "id": "T3-2",
+   "tier": 3,
+   "color": "Magenta",
+   "sw_xyz": [
+    2e-07,
+    4.5,
+    9.7587426
+   ],
+   "arch_indices": [
+    1
+   ],
+   "max_err_mm": 0.0,
+   "reason": "Perimeter arch crown peak"
+  },
+  {
+   "id": "T3-3",
+   "tier": 3,
+   "color": "Magenta",
+   "sw_xyz": [
+    -4.8955107,
+    4.5,
+    -4.8793711
+   ],
+   "arch_indices": [
+    9
+   ],
+   "max_err_mm": 0.0,
+   "reason": "Perimeter arch crown peak"
+  },
+  {
+   "id": "T3-4",
+   "tier": 3,
+   "color": "Magenta",
+   "sw_xyz": [
+    4.8955107,
+    4.5,
+    -4.8793711
+   ],
+   "arch_indices": [
+    3
+   ],
+   "max_err_mm": 0.0,
+   "reason": "Perimeter arch crown peak"
+  },
+  {
+   "id": "T3-5",
+   "tier": 3,
+   "color": "Magenta",
+   "sw_xyz": [
+    -4.8955107,
+    4.5,
+    4.8793711
+   ],
+   "arch_indices": [
+    0
+   ],
+   "max_err_mm": 0.0,
+   "reason": "Perimeter arch crown peak"
+  },
+  {
+   "id": "T3-6",
+   "tier": 3,
+   "color": "Magenta",
+   "sw_xyz": [
+    4.8955107,
+    4.5,
+    4.8793711
+   ],
+   "arch_indices": [
+    2
+   ],
+   "max_err_mm": 0.0,
+   "reason": "Perimeter arch crown peak"
+  }
+ ]
+}

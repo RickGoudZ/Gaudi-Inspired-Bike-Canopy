@@ -1,0 +1,31 @@
+kind in parts.csv,ids that start with,number,made or bought,files in make/,note
+Rim,,180,made,sections.dxf bars.csv stock.csv panels.dxf blocks.dxf,
+Cleat,,360,made,blocks.dxf,
+Pin,,1440,bought,fasteners.csv,
+Sheet,,240,made (cut to shape),panels.dxf tape.csv,
+Bar,,60,"made, needs an extrusion or welded strips",sections.dxf joint-bars.csv,
+Gasket,,180,"bought, cut from a roll",rubber.csv sections.dxf,
+Tape,,1630,"bought, cut from a roll",rubber.csv sections.dxf,
+Lip,,228,"bought or moulded profile, cut",rubber.csv sections.dxf,
+Strip,,196,made,strips.dxf,
+Slit,,2,made,strips.dxf,
+Flashing,,156,made,flashings.dxf,
+Cover,Cover-,146,made,covers.dxf,
+Cover,Boot-,118,made on site,boots.csv,
+Cover,Plug-,8,made (cut or moulded),plugs/,
+Bed,Bed-Cover,150,made: 1.5 mm EPDM cut to the outline of its cover,covers.dxf beds/,
+Bed,,388,made,clamps.csv,clamps.csv comes from another script
+Pad,,1552,made,clamps.csv sections.dxf,clamps.csv comes from another script
+Cap,,388,made,clamps.csv,clamps.csv comes from another script
+Back,,388,made,clamps.csv,clamps.csv comes from another script
+Bolt,,388,bought,clamps.csv fasteners.csv,clamps.csv comes from another script
+Channel,,6,made (cast concrete),drains.dxf drains/,
+Grate,,6,made,drains.dxf drains/,
+Rail,,134,made,rails.csv flanges.dxf,
+Node,,124,made,joints.csv joint-feet.csv joints/,
+Shim,,74,made,flanges.dxf,
+FlangeBolt,,296,bought,fasteners.csv,
+Screw,,1018,"made (T-nut) and bought (stud, nut)",tnut.dxf fasteners.csv,
+Clip,,430,made,clips.csv clips.dxf step/,
+Hanger,,210,made,hangers.csv clips.dxf step/,
+Rubber,,1018,made,rubber-pad.dxf rubber-pads.csv,

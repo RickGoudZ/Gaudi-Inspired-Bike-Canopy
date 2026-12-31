@@ -1,0 +1,4074 @@
+{
+"Clip-C001-C002-1-Screw-C001": {
+"mm": 46,
+"wait": true
+},
+"Clip-C001-C002-2-Screw-C001": {
+"mm": 46,
+"wait": true
+},
+"Clip-C001-C002-3-Screw-C001": {
+"mm": 46,
+"wait": true
+},
+"Clip-C001-C002-4-Screw-C001": {
+"mm": 46,
+"wait": true
+},
+"Clip-C001-C002-5-Screw-C001": {
+"mm": 46,
+"wait": true
+},
+"Clip-C001-C029-1-Screw-C001": {
+"mm": 22,
+"wait": true
+},
+"Clip-C001-C029-2-Screw-C001": {
+"mm": 22,
+"wait": true
+},
+"Clip-C001-C029-3-Screw-C001": {
+"mm": 22,
+"wait": true
+},
+"Clip-C001-C029-4-Screw-C001": {
+"mm": 22,
+"wait": true
+},
+"Clip-C001-C029-5-Screw-C001": {
+"mm": 22,
+"wait": true
+},
+"Clip-C001-edge1-1-Screw-C001": {
+"mm": 22,
+"wait": true
+},
+"Clip-C001-edge1-2-Screw-C001": {
+"mm": 22,
+"wait": true
+},
+"Clip-C001-edge1-3-Screw-C001": {
+"mm": 22,
+"wait": true
+},
+"Clip-C001-edge1-4-Screw-C001": {
+"mm": 22,
+"wait": true
+},
+"Hanger-C001-0-Screw-C001": {
+"mm": 24,
+"wait": true
+},
+"Hanger-C001-1-Screw-C001": {
+"mm": 22,
+"wait": true
+},
+"Clip-C001-C002-1-Screw-C002": {
+"mm": 38,
+"wait": true
+},
+"Clip-C001-C002-2-Screw-C002": {
+"mm": 38,
+"wait": true
+},
+"Clip-C001-C002-3-Screw-C002": {
+"mm": 22,
+"wait": true
+},
+"Clip-C001-C002-4-Screw-C002": {
+"mm": 38,
+"wait": true
+},
+"Clip-C001-C002-5-Screw-C002": {
+"mm": 38,
+"wait": true
+},
+"Clip-C002-F001-1-Screw-C002": {
+"mm": 32,
+"wait": true
+},
+"Clip-C002-F001-2-Screw-C002": {
+"mm": 32,
+"wait": true
+},
+"Clip-C002-F001-3-Screw-C002": {
+"mm": 32,
+"wait": true
+},
+"Clip-C002-F001-4-Screw-C002": {
+"mm": 32,
+"wait": true
+},
+"Clip-C002-F001-5-Screw-C002": {
+"mm": 32,
+"wait": true
+},
+"Clip-C002-F001-6-Screw-C002": {
+"mm": 32,
+"wait": true
+},
+"Clip-C002-C009-1-Screw-C002": {
+"mm": 22,
+"wait": true
+},
+"Clip-C002-F001-1-Screw-F001": {
+"mm": 30,
+"wait": true
+},
+"Clip-C002-F001-2-Screw-F001": {
+"mm": 30,
+"wait": true
+},
+"Clip-C002-F001-3-Screw-F001": {
+"mm": 30,
+"wait": true
+},
+"Clip-C002-F001-4-Screw-F001": {
+"mm": 30,
+"wait": true
+},
+"Clip-C002-F001-5-Screw-F001": {
+"mm": 30,
+"wait": true
+},
+"Clip-C002-F001-6-Screw-F001": {
+"mm": 30,
+"wait": true
+},
+"Clip-F001-F002-1-Screw-F001": {
+"mm": 34,
+"wait": true
+},
+"Clip-F001-F002-2-Screw-F001": {
+"mm": 34,
+"wait": true
+},
+"Clip-F001-F002-3-Screw-F001": {
+"mm": 34,
+"wait": true
+},
+"Clip-F001-F002-4-Screw-F001": {
+"mm": 34,
+"wait": true
+},
+"Hanger-F001-2-Screw-F001": {
+"mm": 24,
+"wait": true
+},
+"Clip-F001-F002-1-Screw-F002": {
+"mm": 22,
+"wait": true
+},
+"Clip-F001-F002-2-Screw-F002": {
+"mm": 36,
+"wait": true
+},
+"Clip-F001-F002-3-Screw-F002": {
+"mm": 36,
+"wait": true
+},
+"Clip-F001-F002-4-Screw-F002": {
+"mm": 36,
+"wait": true
+},
+"Clip-F002-F003-1-Screw-F002": {
+"mm": 22,
+"wait": true
+},
+"Clip-F002-F003-2-Screw-F002": {
+"mm": 22,
+"wait": true
+},
+"Clip-F002-F003-3-Screw-F002": {
+"mm": 22,
+"wait": true
+},
+"Hanger-F002-3-Screw-F002": {
+"mm": 24,
+"wait": true
+},
+"Hanger-F002-4-Screw-F002": {
+"mm": 24,
+"wait": true
+},
+"Clip-F002-F003-1-Screw-F003": {
+"mm": 22,
+"wait": true
+},
+"Clip-F002-F003-2-Screw-F003": {
+"mm": 22,
+"wait": true
+},
+"Clip-F002-F003-3-Screw-F003": {
+"mm": 22,
+"wait": true
+},
+"Hanger-B001-5-Screw-B001": {
+"mm": 24,
+"wait": true
+},
+"Hanger-B002-6-Screw-B002": {
+"mm": 22,
+"wait": true
+},
+"Clip-C003-C004-2-Screw-C003": {
+"mm": 46,
+"wait": true
+},
+"Clip-C003-C004-3-Screw-C003": {
+"mm": 46,
+"wait": true
+},
+"Clip-C003-C004-4-Screw-C003": {
+"mm": 46,
+"wait": true
+},
+"Clip-C003-C004-5-Screw-C003": {
+"mm": 46,
+"wait": true
+},
+"Clip-C003-C031-1-Screw-C003": {
+"mm": 22,
+"wait": true
+},
+"Clip-C003-C031-2-Screw-C003": {
+"mm": 22,
+"wait": true
+},
+"Clip-C003-C031-3-Screw-C003": {
+"mm": 22,
+"wait": true
+},
+"Clip-C003-C031-4-Screw-C003": {
+"mm": 22,
+"wait": true
+},
+"Clip-C003-C031-5-Screw-C003": {
+"mm": 22,
+"wait": true
+},
+"Clip-C003-C031-6-Screw-C003": {
+"mm": 22,
+"wait": true
+},
+"Clip-C003-edge1-1-Screw-C003": {
+"mm": 46,
+"wait": true
+},
+"Clip-C003-edge1-2-Screw-C003": {
+"mm": 46,
+"wait": true
+},
+"Clip-C003-edge1-3-Screw-C003": {
+"mm": 46,
+"wait": true
+},
+"Clip-C003-edge1-4-Screw-C003": {
+"mm": 46,
+"wait": true
+},
+"Hanger-C003-7-Screw-C003": {
+"mm": 26,
+"wait": true
+},
+"Hanger-C003-8-Screw-C003": {
+"mm": 24,
+"wait": true
+},
+"Clip-C003-C004-2-Screw-C004": {
+"mm": 24,
+"wait": true
+},
+"Clip-C003-C004-3-Screw-C004": {
+"mm": 24,
+"wait": true
+},
+"Clip-C003-C004-4-Screw-C004": {
+"mm": 24,
+"wait": true
+},
+"Clip-C003-C004-5-Screw-C004": {
+"mm": 24,
+"wait": true
+},
+"Clip-C004-F004-1-Screw-C004": {
+"mm": 22,
+"wait": true
+},
+"Clip-C004-F004-2-Screw-C004": {
+"mm": 22,
+"wait": true
+},
+"Clip-C004-F004-3-Screw-C004": {
+"mm": 22,
+"wait": true
+},
+"Clip-C004-F004-4-Screw-C004": {
+"mm": 22,
+"wait": true
+},
+"Clip-C004-F004-5-Screw-C004": {
+"mm": 22,
+"wait": true
+},
+"Clip-C004-F004-6-Screw-C004": {
+"mm": 22,
+"wait": true
+},
+"Clip-C004-C011-1-Screw-C004": {
+"mm": 22,
+"wait": true
+},
+"Clip-C004-F004-1-Screw-F004": {
+"mm": 30,
+"wait": true
+},
+"Clip-C004-F004-2-Screw-F004": {
+"mm": 30,
+"wait": true
+},
+"Clip-C004-F004-3-Screw-F004": {
+"mm": 30,
+"wait": true
+},
+"Clip-C004-F004-4-Screw-F004": {
+"mm": 30,
+"wait": true
+},
+"Clip-C004-F004-5-Screw-F004": {
+"mm": 30,
+"wait": true
+},
+"Clip-C004-F004-6-Screw-F004": {
+"mm": 30,
+"wait": true
+},
+"Clip-F004-F005-1-Screw-F004": {
+"mm": 34,
+"wait": true
+},
+"Clip-F004-F005-2-Screw-F004": {
+"mm": 34,
+"wait": true
+},
+"Clip-F004-F005-3-Screw-F004": {
+"mm": 34,
+"wait": true
+},
+"Clip-F004-F005-4-Screw-F004": {
+"mm": 34,
+"wait": true
+},
+"Hanger-F004-9-Screw-F004": {
+"mm": 24,
+"wait": true
+},
+"Clip-F004-F005-1-Screw-F005": {
+"mm": 22,
+"wait": true
+},
+"Clip-F004-F005-2-Screw-F005": {
+"mm": 36,
+"wait": true
+},
+"Clip-F004-F005-3-Screw-F005": {
+"mm": 36,
+"wait": true
+},
+"Clip-F004-F005-4-Screw-F005": {
+"mm": 36,
+"wait": true
+},
+"Clip-F005-F006-1-Screw-F005": {
+"mm": 22,
+"wait": true
+},
+"Clip-F005-F006-2-Screw-F005": {
+"mm": 22,
+"wait": true
+},
+"Clip-F005-F006-3-Screw-F005": {
+"mm": 22,
+"wait": true
+},
+"Hanger-F005-10-Screw-F005": {
+"mm": 24,
+"wait": true
+},
+"Hanger-F005-11-Screw-F005": {
+"mm": 24,
+"wait": true
+},
+"Clip-F005-F006-1-Screw-F006": {
+"mm": 22,
+"wait": true
+},
+"Clip-F005-F006-2-Screw-F006": {
+"mm": 22,
+"wait": true
+},
+"Clip-F005-F006-3-Screw-F006": {
+"mm": 22,
+"wait": true
+},
+"Hanger-B003-12-Screw-B003": {
+"mm": 24,
+"wait": true
+},
+"Hanger-B004-13-Screw-B004": {
+"mm": 22,
+"wait": true
+},
+"Clip-C005-C006-1-Screw-C005": {
+"mm": 22,
+"wait": true
+},
+"Clip-C005-C006-2-Screw-C005": {
+"mm": 22,
+"wait": true
+},
+"Clip-C005-C006-3-Screw-C005": {
+"mm": 22,
+"wait": true
+},
+"Clip-C005-C006-4-Screw-C005": {
+"mm": 22,
+"wait": true
+},
+"Clip-C005-C029-1-Screw-C005": {
+"mm": 22,
+"wait": true
+},
+"Clip-C005-C029-2-Screw-C005": {
+"mm": 22,
+"wait": true
+},
+"Clip-C005-C029-3-Screw-C005": {
+"mm": 22,
+"wait": true
+},
+"Clip-C005-C029-4-Screw-C005": {
+"mm": 22,
+"wait": true
+},
+"Clip-C005-C029-5-Screw-C005": {
+"mm": 22,
+"wait": true
+},
+"Clip-C005-C029-6-Screw-C005": {
+"mm": 22,
+"wait": true
+},
+"Clip-C005-edge1-1-Screw-C005": {
+"mm": 46,
+"wait": true
+},
+"Clip-C005-edge1-2-Screw-C005": {
+"mm": 46,
+"wait": true
+},
+"Clip-C005-edge1-3-Screw-C005": {
+"mm": 46,
+"wait": true
+},
+"Clip-C005-edge1-4-Screw-C005": {
+"mm": 46,
+"wait": true
+},
+"Hanger-C005-14-Screw-C005": {
+"mm": 26,
+"wait": true
+},
+"Hanger-C005-15-Screw-C005": {
+"mm": 24,
+"wait": true
+},
+"Clip-C005-C006-1-Screw-C006": {
+"mm": 24,
+"wait": true
+},
+"Clip-C005-C006-2-Screw-C006": {
+"mm": 24,
+"wait": true
+},
+"Clip-C005-C006-3-Screw-C006": {
+"mm": 24,
+"wait": true
+},
+"Clip-C005-C006-4-Screw-C006": {
+"mm": 24,
+"wait": true
+},
+"Clip-C006-F007-1-Screw-C006": {
+"mm": 26,
+"wait": true
+},
+"Clip-C006-F007-2-Screw-C006": {
+"mm": 26,
+"wait": true
+},
+"Clip-C006-F007-3-Screw-C006": {
+"mm": 26,
+"wait": true
+},
+"Clip-C006-F007-4-Screw-C006": {
+"mm": 26,
+"wait": true
+},
+"Clip-C006-F007-5-Screw-C006": {
+"mm": 26,
+"wait": true
+},
+"Clip-C006-F007-6-Screw-C006": {
+"mm": 26,
+"wait": true
+},
+"Clip-C006-C013-1-Screw-C006": {
+"mm": 22,
+"wait": true
+},
+"Clip-C006-F007-1-Screw-F007": {
+"mm": 22,
+"wait": true
+},
+"Clip-C006-F007-2-Screw-F007": {
+"mm": 22,
+"wait": true
+},
+"Clip-C006-F007-3-Screw-F007": {
+"mm": 22,
+"wait": true
+},
+"Clip-C006-F007-4-Screw-F007": {
+"mm": 22,
+"wait": true
+},
+"Clip-C006-F007-5-Screw-F007": {
+"mm": 22,
+"wait": true
+},
+"Clip-C006-F007-6-Screw-F007": {
+"mm": 30,
+"wait": true
+},
+"Clip-F007-F008-1-Screw-F007": {
+"mm": 40,
+"wait": true
+},
+"Clip-F007-F008-2-Screw-F007": {
+"mm": 22,
+"wait": true
+},
+"Clip-F007-F008-3-Screw-F007": {
+"mm": 22,
+"wait": true
+},
+"Clip-F007-F008-4-Screw-F007": {
+"mm": 22,
+"wait": true
+},
+"Hanger-F007-16-Screw-F007": {
+"mm": 24,
+"wait": true
+},
+"Clip-F007-F008-1-Screw-F008": {
+"mm": 22,
+"wait": true
+},
+"Clip-F007-F008-2-Screw-F008": {
+"mm": 22,
+"wait": true
+},
+"Clip-F007-F008-3-Screw-F008": {
+"mm": 22,
+"wait": true
+},
+"Clip-F007-F008-4-Screw-F008": {
+"mm": 22,
+"wait": true
+},
+"Clip-F008-F009-1-Screw-F008": {
+"mm": 46,
+"wait": true
+},
+"Clip-F008-F009-2-Screw-F008": {
+"mm": 46,
+"wait": true
+},
+"Clip-F008-F009-3-Screw-F008": {
+"mm": 46,
+"wait": true
+},
+"Hanger-F008-17-Screw-F008": {
+"mm": 24,
+"wait": true
+},
+"Hanger-F008-18-Screw-F008": {
+"mm": 24,
+"wait": true
+},
+"Clip-F008-F009-1-Screw-F009": {
+"mm": 46,
+"wait": true
+},
+"Clip-F008-F009-2-Screw-F009": {
+"mm": 46,
+"wait": true
+},
+"Clip-F008-F009-3-Screw-F009": {
+"mm": 46,
+"wait": true
+},
+"Hanger-B005-19-Screw-B005": {
+"mm": 24,
+"wait": true
+},
+"Hanger-B006-20-Screw-B006": {
+"mm": 26,
+"wait": true
+},
+"Clip-C007-C008-1-Screw-C007": {
+"mm": 22,
+"wait": true
+},
+"Clip-C007-C008-2-Screw-C007": {
+"mm": 22,
+"wait": true
+},
+"Clip-C007-C008-3-Screw-C007": {
+"mm": 22,
+"wait": true
+},
+"Clip-C007-C008-4-Screw-C007": {
+"mm": 22,
+"wait": true
+},
+"Clip-C007-C008-5-Screw-C007": {
+"mm": 22,
+"wait": true
+},
+"Clip-C007-C031-1-Screw-C007": {
+"mm": 22,
+"wait": true
+},
+"Clip-C007-C031-2-Screw-C007": {
+"mm": 22,
+"wait": true
+},
+"Clip-C007-C031-3-Screw-C007": {
+"mm": 22,
+"wait": true
+},
+"Clip-C007-C031-4-Screw-C007": {
+"mm": 22,
+"wait": true
+},
+"Clip-C007-C031-5-Screw-C007": {
+"mm": 22,
+"wait": true
+},
+"Clip-C007-edge1-1-Screw-C007": {
+"mm": 22,
+"wait": true
+},
+"Clip-C007-edge1-2-Screw-C007": {
+"mm": 22,
+"wait": true
+},
+"Clip-C007-edge1-3-Screw-C007": {
+"mm": 22,
+"wait": true
+},
+"Clip-C007-edge1-4-Screw-C007": {
+"mm": 22,
+"wait": true
+},
+"Hanger-C007-21-Screw-C007": {
+"mm": 24,
+"wait": true
+},
+"Hanger-C007-22-Screw-C007": {
+"mm": 22,
+"wait": true
+},
+"Clip-C007-C008-1-Screw-C008": {
+"mm": 22,
+"wait": true
+},
+"Clip-C007-C008-2-Screw-C008": {
+"mm": 22,
+"wait": true
+},
+"Clip-C007-C008-3-Screw-C008": {
+"mm": 22,
+"wait": true
+},
+"Clip-C007-C008-4-Screw-C008": {
+"mm": 22,
+"wait": true
+},
+"Clip-C007-C008-5-Screw-C008": {
+"mm": 22,
+"wait": true
+},
+"Clip-C008-F010-1-Screw-C008": {
+"mm": 22,
+"wait": true
+},
+"Clip-C008-F010-2-Screw-C008": {
+"mm": 22,
+"wait": true
+},
+"Clip-C008-F010-3-Screw-C008": {
+"mm": 22,
+"wait": true
+},
+"Clip-C008-F010-4-Screw-C008": {
+"mm": 22,
+"wait": true
+},
+"Clip-C008-F010-5-Screw-C008": {
+"mm": 22,
+"wait": true
+},
+"Clip-C008-F010-6-Screw-C008": {
+"mm": 22,
+"wait": true
+},
+"Clip-C008-C015-1-Screw-C008": {
+"mm": 22,
+"wait": true
+},
+"Clip-C008-F010-1-Screw-F010": {
+"mm": 22,
+"wait": true
+},
+"Clip-C008-F010-2-Screw-F010": {
+"mm": 22,
+"wait": true
+},
+"Clip-C008-F010-3-Screw-F010": {
+"mm": 22,
+"wait": true
+},
+"Clip-C008-F010-4-Screw-F010": {
+"mm": 22,
+"wait": true
+},
+"Clip-C008-F010-5-Screw-F010": {
+"mm": 22,
+"wait": true
+},
+"Clip-C008-F010-6-Screw-F010": {
+"mm": 30,
+"wait": true
+},
+"Clip-F010-F011-1-Screw-F010": {
+"mm": 40,
+"wait": true
+},
+"Clip-F010-F011-2-Screw-F010": {
+"mm": 22,
+"wait": true
+},
+"Clip-F010-F011-3-Screw-F010": {
+"mm": 22,
+"wait": true
+},
+"Clip-F010-F011-4-Screw-F010": {
+"mm": 22,
+"wait": true
+},
+"Hanger-F010-23-Screw-F010": {
+"mm": 24,
+"wait": true
+},
+"Clip-F010-F011-1-Screw-F011": {
+"mm": 22,
+"wait": true
+},
+"Clip-F010-F011-2-Screw-F011": {
+"mm": 22,
+"wait": true
+},
+"Clip-F010-F011-3-Screw-F011": {
+"mm": 22,
+"wait": true
+},
+"Clip-F010-F011-4-Screw-F011": {
+"mm": 22,
+"wait": true
+},
+"Clip-F011-F012-1-Screw-F011": {
+"mm": 46,
+"wait": true
+},
+"Clip-F011-F012-2-Screw-F011": {
+"mm": 46,
+"wait": true
+},
+"Clip-F011-F012-3-Screw-F011": {
+"mm": 46,
+"wait": true
+},
+"Hanger-F011-24-Screw-F011": {
+"mm": 24,
+"wait": true
+},
+"Hanger-F011-25-Screw-F011": {
+"mm": 24,
+"wait": true
+},
+"Clip-F011-F012-1-Screw-F012": {
+"mm": 34,
+"wait": true
+},
+"Clip-F011-F012-2-Screw-F012": {
+"mm": 34,
+"wait": true
+},
+"Clip-F011-F012-3-Screw-F012": {
+"mm": 34,
+"wait": true
+},
+"Hanger-B007-26-Screw-B007": {
+"mm": 24,
+"wait": true
+},
+"Hanger-B008-27-Screw-B008": {
+"mm": 26,
+"wait": true
+},
+"Hanger-B009-28-Screw-B009": {
+"mm": 24,
+"wait": true
+},
+"Clip-B010-B011-1-Screw-B010": {
+"mm": 22,
+"wait": true
+},
+"Clip-B010-B011-2-Screw-B010": {
+"mm": 22,
+"wait": true
+},
+"Hanger-B010-29-Screw-B010": {
+"mm": 24,
+"wait": true
+},
+"Clip-B010-B011-1-Screw-B011": {
+"mm": 48,
+"wait": true
+},
+"Clip-B010-B011-2-Screw-B011": {
+"mm": 48,
+"wait": true
+},
+"Clip-B011-F013-1-Screw-B011": {
+"mm": 46,
+"wait": true
+},
+"Clip-B011-F013-2-Screw-B011": {
+"mm": 46,
+"wait": true
+},
+"Hanger-B011-30-Screw-B011": {
+"mm": 24,
+"wait": true
+},
+"Clip-B011-F013-1-Screw-F013": {
+"mm": 46,
+"wait": true
+},
+"Clip-B011-F013-2-Screw-F013": {
+"mm": 46,
+"wait": true
+},
+"Clip-F013-F014-1-Screw-F013": {
+"mm": 34,
+"wait": true
+},
+"Clip-F013-F014-2-Screw-F013": {
+"mm": 34,
+"wait": true
+},
+"Clip-F013-F014-3-Screw-F013": {
+"mm": 34,
+"wait": true
+},
+"Clip-F013-F014-4-Screw-F013": {
+"mm": 34,
+"wait": true
+},
+"Hanger-F013-31-Screw-F013": {
+"mm": 24,
+"wait": true
+},
+"Hanger-F013-32-Screw-F013": {
+"mm": 24,
+"wait": true
+},
+"Clip-F013-F014-1-Screw-F014": {
+"mm": 24,
+"wait": true
+},
+"Clip-F013-F014-2-Screw-F014": {
+"mm": 24,
+"wait": true
+},
+"Clip-F013-F014-3-Screw-F014": {
+"mm": 24,
+"wait": true
+},
+"Clip-F013-F014-4-Screw-F014": {
+"mm": 24,
+"wait": true
+},
+"Clip-F014-F015-1-Screw-F014": {
+"mm": 22,
+"wait": true
+},
+"Clip-F014-F015-2-Screw-F014": {
+"mm": 22,
+"wait": true
+},
+"Clip-F014-F015-3-Screw-F014": {
+"mm": 22,
+"wait": true
+},
+"Clip-F014-F015-4-Screw-F014": {
+"mm": 22,
+"wait": true
+},
+"Clip-F014-F015-5-Screw-F014": {
+"mm": 22,
+"wait": true
+},
+"Clip-F014-edge0-1-Screw-F014": {
+"mm": 22,
+"wait": true
+},
+"Clip-F014-edge0-2-Screw-F014": {
+"mm": 22,
+"wait": true
+},
+"Clip-F014-edge0-3-Screw-F014": {
+"mm": 22,
+"wait": true
+},
+"Clip-F014-F015-1-Screw-F015": {
+"mm": 22,
+"wait": true
+},
+"Clip-F014-F015-2-Screw-F015": {
+"mm": 22,
+"wait": true
+},
+"Clip-F014-F015-3-Screw-F015": {
+"mm": 22,
+"wait": true
+},
+"Clip-F014-F015-4-Screw-F015": {
+"mm": 22,
+"wait": true
+},
+"Clip-F014-F015-5-Screw-F015": {
+"mm": 22,
+"wait": true
+},
+"Clip-F015-C009-1-Screw-F015": {
+"mm": 46,
+"wait": true
+},
+"Clip-F015-C009-2-Screw-F015": {
+"mm": 46,
+"wait": true
+},
+"Clip-F015-C009-3-Screw-F015": {
+"mm": 46,
+"wait": true
+},
+"Clip-F015-C009-4-Screw-F015": {
+"mm": 46,
+"wait": true
+},
+"Clip-F015-C009-5-Screw-F015": {
+"mm": 46,
+"wait": true
+},
+"Clip-F015-C009-6-Screw-F015": {
+"mm": 46,
+"wait": true
+},
+"Hanger-F015-33-Screw-F015": {
+"mm": 24,
+"wait": true
+},
+"Clip-F015-C009-1-Screw-C009": {
+"mm": 48,
+"wait": true
+},
+"Clip-F015-C009-2-Screw-C009": {
+"mm": 48,
+"wait": true
+},
+"Clip-F015-C009-3-Screw-C009": {
+"mm": 48,
+"wait": true
+},
+"Clip-F015-C009-4-Screw-C009": {
+"mm": 48,
+"wait": true
+},
+"Clip-F015-C009-5-Screw-C009": {
+"mm": 48,
+"wait": true
+},
+"Clip-F015-C009-6-Screw-C009": {
+"mm": 48,
+"wait": true
+},
+"Clip-C009-C010-1-Screw-C009": {
+"mm": 22,
+"wait": true
+},
+"Clip-C009-C010-2-Screw-C009": {
+"mm": 46,
+"wait": true
+},
+"Clip-C009-C010-3-Screw-C009": {
+"mm": 46,
+"wait": true
+},
+"Clip-C009-C010-4-Screw-C009": {
+"mm": 46,
+"wait": true
+},
+"Clip-C009-C010-5-Screw-C009": {
+"mm": 46,
+"wait": true
+},
+"Clip-C009-C010-6-Screw-C009": {
+"mm": 46,
+"wait": true
+},
+"Clip-C002-C009-1-Screw-C009": {
+"mm": 24,
+"wait": true
+},
+"Clip-C009-C010-1-Screw-C010": {
+"mm": 32,
+"wait": true
+},
+"Clip-C009-C010-2-Screw-C010": {
+"mm": 32,
+"wait": true
+},
+"Clip-C009-C010-3-Screw-C010": {
+"mm": 32,
+"wait": true
+},
+"Clip-C009-C010-4-Screw-C010": {
+"mm": 32,
+"wait": true
+},
+"Clip-C009-C010-5-Screw-C010": {
+"mm": 32,
+"wait": true
+},
+"Clip-C009-C010-6-Screw-C010": {
+"mm": 32,
+"wait": true
+},
+"Clip-C010-F016-1-Screw-C010": {
+"mm": 48,
+"wait": true
+},
+"Clip-C010-F016-2-Screw-C010": {
+"mm": 48,
+"wait": true
+},
+"Clip-C010-F016-3-Screw-C010": {
+"mm": 48,
+"wait": true
+},
+"Hanger-C010-34-Screw-C010": {
+"mm": 24,
+"wait": true
+},
+"Hanger-C010-35-Screw-C010": {
+"mm": 24,
+"wait": true
+},
+"Hanger-C010-36-Screw-C010": {
+"mm": 24,
+"wait": true
+},
+"Clip-C010-F016-1-Screw-F016": {
+"mm": 48,
+"wait": true
+},
+"Clip-C010-F016-2-Screw-F016": {
+"mm": 48,
+"wait": true
+},
+"Clip-C010-F016-3-Screw-F016": {
+"mm": 48,
+"wait": true
+},
+"Clip-F016-F017-1-Screw-F016": {
+"mm": 22,
+"wait": true
+},
+"Clip-F016-F017-2-Screw-F016": {
+"mm": 22,
+"wait": true
+},
+"Clip-F016-F017-3-Screw-F016": {
+"mm": 22,
+"wait": true
+},
+"Hanger-F016-37-Screw-F016": {
+"mm": 24,
+"wait": true
+},
+"Hanger-F016-38-Screw-F016": {
+"mm": 24,
+"wait": true
+},
+"Clip-F016-F017-1-Screw-F017": {
+"mm": 22,
+"wait": true
+},
+"Clip-F016-F017-2-Screw-F017": {
+"mm": 22,
+"wait": true
+},
+"Clip-F016-F017-3-Screw-F017": {
+"mm": 22,
+"wait": true
+},
+"Clip-F017-edge0-1-Screw-F017": {
+"mm": 22,
+"wait": true
+},
+"Clip-F017-edge0-2-Screw-F017": {
+"mm": 22,
+"wait": true
+},
+"Clip-F017-edge0-3-Screw-F017": {
+"mm": 22,
+"wait": true
+},
+"Hanger-B012-39-Screw-B012": {
+"mm": 24,
+"wait": true
+},
+"Hanger-B013-40-Screw-B013": {
+"mm": 22,
+"wait": true
+},
+"Hanger-B015-41-Screw-B015": {
+"mm": 22,
+"wait": true
+},
+"Hanger-B016-42-Screw-B016": {
+"mm": 24,
+"wait": true
+},
+"Clip-B017-B018-1-Screw-B017": {
+"mm": 22,
+"wait": true
+},
+"Clip-B017-B018-2-Screw-B017": {
+"mm": 22,
+"wait": true
+},
+"Hanger-B017-43-Screw-B017": {
+"mm": 24,
+"wait": true
+},
+"Clip-B017-B018-1-Screw-B018": {
+"mm": 48,
+"wait": true
+},
+"Clip-B017-B018-2-Screw-B018": {
+"mm": 48,
+"wait": true
+},
+"Clip-B018-F018-1-Screw-B018": {
+"mm": 46,
+"wait": true
+},
+"Clip-B018-F018-2-Screw-B018": {
+"mm": 46,
+"wait": true
+},
+"Hanger-B018-44-Screw-B018": {
+"mm": 24,
+"wait": true
+},
+"Clip-B018-F018-1-Screw-F018": {
+"mm": 46,
+"wait": true
+},
+"Clip-B018-F018-2-Screw-F018": {
+"mm": 46,
+"wait": true
+},
+"Clip-F018-F019-1-Screw-F018": {
+"mm": 34,
+"wait": true
+},
+"Clip-F018-F019-2-Screw-F018": {
+"mm": 34,
+"wait": true
+},
+"Clip-F018-F019-3-Screw-F018": {
+"mm": 34,
+"wait": true
+},
+"Clip-F018-F019-4-Screw-F018": {
+"mm": 34,
+"wait": true
+},
+"Hanger-F018-45-Screw-F018": {
+"mm": 24,
+"wait": true
+},
+"Hanger-F018-46-Screw-F018": {
+"mm": 24,
+"wait": true
+},
+"Clip-F018-F019-1-Screw-F019": {
+"mm": 30,
+"wait": true
+},
+"Clip-F018-F019-2-Screw-F019": {
+"mm": 30,
+"wait": true
+},
+"Clip-F018-F019-3-Screw-F019": {
+"mm": 30,
+"wait": true
+},
+"Clip-F018-F019-4-Screw-F019": {
+"mm": 30,
+"wait": true
+},
+"Clip-F019-F020-1-Screw-F019": {
+"mm": 22,
+"wait": true
+},
+"Clip-F019-F020-2-Screw-F019": {
+"mm": 22,
+"wait": true
+},
+"Clip-F019-F020-3-Screw-F019": {
+"mm": 22,
+"wait": true
+},
+"Clip-F019-F020-4-Screw-F019": {
+"mm": 22,
+"wait": true
+},
+"Clip-F019-F020-5-Screw-F019": {
+"mm": 22,
+"wait": true
+},
+"Clip-F019-edge2-1-Screw-F019": {
+"mm": 22,
+"wait": true
+},
+"Clip-F019-edge2-2-Screw-F019": {
+"mm": 22,
+"wait": true
+},
+"Clip-F019-edge2-3-Screw-F019": {
+"mm": 22,
+"wait": true
+},
+"Clip-F019-F020-1-Screw-F020": {
+"mm": 22,
+"wait": true
+},
+"Clip-F019-F020-2-Screw-F020": {
+"mm": 22,
+"wait": true
+},
+"Clip-F019-F020-3-Screw-F020": {
+"mm": 22,
+"wait": true
+},
+"Clip-F019-F020-4-Screw-F020": {
+"mm": 22,
+"wait": true
+},
+"Clip-F019-F020-5-Screw-F020": {
+"mm": 22,
+"wait": true
+},
+"Clip-F020-C011-1-Screw-F020": {
+"mm": 46,
+"wait": true
+},
+"Clip-F020-C011-2-Screw-F020": {
+"mm": 46,
+"wait": true
+},
+"Clip-F020-C011-3-Screw-F020": {
+"mm": 46,
+"wait": true
+},
+"Clip-F020-C011-4-Screw-F020": {
+"mm": 46,
+"wait": true
+},
+"Clip-F020-C011-5-Screw-F020": {
+"mm": 46,
+"wait": true
+},
+"Clip-F020-C011-6-Screw-F020": {
+"mm": 46,
+"wait": true
+},
+"Hanger-F020-47-Screw-F020": {
+"mm": 24,
+"wait": true
+},
+"Clip-F020-C011-1-Screw-C011": {
+"mm": 48,
+"wait": true
+},
+"Clip-F020-C011-2-Screw-C011": {
+"mm": 48,
+"wait": true
+},
+"Clip-F020-C011-3-Screw-C011": {
+"mm": 48,
+"wait": true
+},
+"Clip-F020-C011-4-Screw-C011": {
+"mm": 48,
+"wait": true
+},
+"Clip-F020-C011-5-Screw-C011": {
+"mm": 48,
+"wait": true
+},
+"Clip-F020-C011-6-Screw-C011": {
+"mm": 48,
+"wait": true
+},
+"Clip-C011-C012-1-Screw-C011": {
+"mm": 22,
+"wait": true
+},
+"Clip-C011-C012-2-Screw-C011": {
+"mm": 46,
+"wait": true
+},
+"Clip-C011-C012-3-Screw-C011": {
+"mm": 46,
+"wait": true
+},
+"Clip-C011-C012-4-Screw-C011": {
+"mm": 46,
+"wait": true
+},
+"Clip-C011-C012-5-Screw-C011": {
+"mm": 46,
+"wait": true
+},
+"Clip-C011-C012-6-Screw-C011": {
+"mm": 46,
+"wait": true
+},
+"Clip-C004-C011-1-Screw-C011": {
+"mm": 24,
+"wait": true
+},
+"Clip-C011-C012-1-Screw-C012": {
+"mm": 32,
+"wait": true
+},
+"Clip-C011-C012-2-Screw-C012": {
+"mm": 32,
+"wait": true
+},
+"Clip-C011-C012-3-Screw-C012": {
+"mm": 32,
+"wait": true
+},
+"Clip-C011-C012-4-Screw-C012": {
+"mm": 32,
+"wait": true
+},
+"Clip-C011-C012-5-Screw-C012": {
+"mm": 32,
+"wait": true
+},
+"Clip-C011-C012-6-Screw-C012": {
+"mm": 32,
+"wait": true
+},
+"Clip-C012-F021-1-Screw-C012": {
+"mm": 48,
+"wait": true
+},
+"Clip-C012-F021-2-Screw-C012": {
+"mm": 48,
+"wait": true
+},
+"Clip-C012-F021-3-Screw-C012": {
+"mm": 48,
+"wait": true
+},
+"Hanger-C012-48-Screw-C012": {
+"mm": 24,
+"wait": true
+},
+"Hanger-C012-49-Screw-C012": {
+"mm": 24,
+"wait": true
+},
+"Hanger-C012-50-Screw-C012": {
+"mm": 24,
+"wait": true
+},
+"Clip-C012-F021-1-Screw-F021": {
+"mm": 48,
+"wait": true
+},
+"Clip-C012-F021-2-Screw-F021": {
+"mm": 48,
+"wait": true
+},
+"Clip-C012-F021-3-Screw-F021": {
+"mm": 48,
+"wait": true
+},
+"Clip-F021-F022-1-Screw-F021": {
+"mm": 22,
+"wait": true
+},
+"Clip-F021-F022-2-Screw-F021": {
+"mm": 22,
+"wait": true
+},
+"Clip-F021-F022-3-Screw-F021": {
+"mm": 22,
+"wait": true
+},
+"Hanger-F021-51-Screw-F021": {
+"mm": 24,
+"wait": true
+},
+"Hanger-F021-52-Screw-F021": {
+"mm": 24,
+"wait": true
+},
+"Clip-F021-F022-1-Screw-F022": {
+"mm": 22,
+"wait": true
+},
+"Clip-F021-F022-2-Screw-F022": {
+"mm": 22,
+"wait": true
+},
+"Clip-F021-F022-3-Screw-F022": {
+"mm": 22,
+"wait": true
+},
+"Clip-F022-edge2-1-Screw-F022": {
+"mm": 22,
+"wait": true
+},
+"Clip-F022-edge2-2-Screw-F022": {
+"mm": 22,
+"wait": true
+},
+"Clip-F022-edge2-3-Screw-F022": {
+"mm": 22,
+"wait": true
+},
+"Hanger-B019-53-Screw-B019": {
+"mm": 24,
+"wait": true
+},
+"Hanger-B020-54-Screw-B020": {
+"mm": 28,
+"wait": true
+},
+"Hanger-B022-55-Screw-B022": {
+"mm": 34,
+"wait": true
+},
+"Hanger-B023-56-Screw-B023": {
+"mm": 24,
+"wait": true
+},
+"Clip-B024-B025-1-Screw-B024": {
+"mm": 38,
+"wait": true
+},
+"Clip-B024-B025-2-Screw-B024": {
+"mm": 38,
+"wait": true
+},
+"Hanger-B024-57-Screw-B024": {
+"mm": 24,
+"wait": true
+},
+"Clip-B024-B025-1-Screw-B025": {
+"mm": 22,
+"wait": true
+},
+"Clip-B024-B025-2-Screw-B025": {
+"mm": 22,
+"wait": true
+},
+"Clip-B025-F023-1-Screw-B025": {
+"mm": 22,
+"wait": true
+},
+"Clip-B025-F023-2-Screw-B025": {
+"mm": 22,
+"wait": true
+},
+"Hanger-B025-58-Screw-B025": {
+"mm": 24,
+"wait": true
+},
+"Clip-B025-F023-1-Screw-F023": {
+"mm": 22,
+"wait": true
+},
+"Clip-B025-F023-2-Screw-F023": {
+"mm": 22,
+"wait": true
+},
+"Clip-F023-F024-1-Screw-F023": {
+"mm": 22,
+"wait": true
+},
+"Clip-F023-F024-2-Screw-F023": {
+"mm": 22,
+"wait": true
+},
+"Clip-F023-F024-3-Screw-F023": {
+"mm": 22,
+"wait": true
+},
+"Clip-F023-F024-4-Screw-F023": {
+"mm": 22,
+"wait": true
+},
+"Hanger-F023-59-Screw-F023": {
+"mm": 24,
+"wait": true
+},
+"Hanger-F023-60-Screw-F023": {
+"mm": 24,
+"wait": true
+},
+"Clip-F023-F024-1-Screw-F024": {
+"mm": 22,
+"wait": true
+},
+"Clip-F023-F024-2-Screw-F024": {
+"mm": 22,
+"wait": true
+},
+"Clip-F023-F024-3-Screw-F024": {
+"mm": 22,
+"wait": true
+},
+"Clip-F023-F024-4-Screw-F024": {
+"mm": 22,
+"wait": true
+},
+"Clip-F024-F025-1-Screw-F024": {
+"mm": 22,
+"wait": true
+},
+"Clip-F024-F025-2-Screw-F024": {
+"mm": 22,
+"wait": true
+},
+"Clip-F024-F025-3-Screw-F024": {
+"mm": 22,
+"wait": true
+},
+"Clip-F024-F025-4-Screw-F024": {
+"mm": 22,
+"wait": true
+},
+"Clip-F024-F025-5-Screw-F024": {
+"mm": 22,
+"wait": true
+},
+"Clip-F024-edge2-1-Screw-F024": {
+"mm": 22,
+"wait": true
+},
+"Clip-F024-edge2-2-Screw-F024": {
+"mm": 22,
+"wait": true
+},
+"Clip-F024-edge2-3-Screw-F024": {
+"mm": 22,
+"wait": true
+},
+"Clip-F024-F025-1-Screw-F025": {
+"mm": 22,
+"wait": true
+},
+"Clip-F024-F025-2-Screw-F025": {
+"mm": 22,
+"wait": true
+},
+"Clip-F024-F025-3-Screw-F025": {
+"mm": 22,
+"wait": true
+},
+"Clip-F024-F025-4-Screw-F025": {
+"mm": 22,
+"wait": true
+},
+"Clip-F024-F025-5-Screw-F025": {
+"mm": 22,
+"wait": true
+},
+"Clip-F025-C013-1-Screw-F025": {
+"mm": 22,
+"wait": true
+},
+"Clip-F025-C013-2-Screw-F025": {
+"mm": 22,
+"wait": true
+},
+"Clip-F025-C013-3-Screw-F025": {
+"mm": 22,
+"wait": true
+},
+"Clip-F025-C013-4-Screw-F025": {
+"mm": 22,
+"wait": true
+},
+"Clip-F025-C013-5-Screw-F025": {
+"mm": 22,
+"wait": true
+},
+"Clip-F025-C013-6-Screw-F025": {
+"mm": 22,
+"wait": true
+},
+"Hanger-F025-61-Screw-F025": {
+"mm": 24,
+"wait": true
+},
+"Clip-F025-C013-1-Screw-C013": {
+"mm": 22,
+"wait": true
+},
+"Clip-F025-C013-2-Screw-C013": {
+"mm": 22,
+"wait": true
+},
+"Clip-F025-C013-3-Screw-C013": {
+"mm": 22,
+"wait": true
+},
+"Clip-F025-C013-4-Screw-C013": {
+"mm": 22,
+"wait": true
+},
+"Clip-F025-C013-5-Screw-C013": {
+"mm": 22,
+"wait": true
+},
+"Clip-F025-C013-6-Screw-C013": {
+"mm": 22,
+"wait": true
+},
+"Clip-C013-C014-1-Screw-C013": {
+"mm": 22,
+"wait": true
+},
+"Clip-C013-C014-2-Screw-C013": {
+"mm": 22,
+"wait": true
+},
+"Clip-C013-C014-3-Screw-C013": {
+"mm": 22,
+"wait": true
+},
+"Clip-C013-C014-4-Screw-C013": {
+"mm": 22,
+"wait": true
+},
+"Clip-C013-C014-5-Screw-C013": {
+"mm": 22,
+"wait": true
+},
+"Clip-C013-C014-6-Screw-C013": {
+"mm": 22,
+"wait": true
+},
+"Clip-C006-C013-1-Screw-C013": {
+"mm": 24,
+"wait": true
+},
+"Clip-C013-C014-1-Screw-C014": {
+"mm": 22,
+"wait": true
+},
+"Clip-C013-C014-2-Screw-C014": {
+"mm": 22,
+"wait": true
+},
+"Clip-C013-C014-3-Screw-C014": {
+"mm": 22,
+"wait": true
+},
+"Clip-C013-C014-4-Screw-C014": {
+"mm": 22,
+"wait": true
+},
+"Clip-C013-C014-5-Screw-C014": {
+"mm": 22,
+"wait": true
+},
+"Clip-C013-C014-6-Screw-C014": {
+"mm": 22,
+"wait": true
+},
+"Clip-C014-F026-1-Screw-C014": {
+"mm": 22,
+"wait": true
+},
+"Clip-C014-F026-2-Screw-C014": {
+"mm": 22,
+"wait": true
+},
+"Clip-C014-F026-3-Screw-C014": {
+"mm": 22,
+"wait": true
+},
+"Hanger-C014-62-Screw-C014": {
+"mm": 24,
+"wait": true
+},
+"Hanger-C014-63-Screw-C014": {
+"mm": 24,
+"wait": true
+},
+"Hanger-C014-64-Screw-C014": {
+"mm": 24,
+"wait": true
+},
+"Clip-C014-F026-1-Screw-F026": {
+"mm": 22,
+"wait": true
+},
+"Clip-C014-F026-2-Screw-F026": {
+"mm": 22,
+"wait": true
+},
+"Clip-C014-F026-3-Screw-F026": {
+"mm": 22,
+"wait": true
+},
+"Clip-F026-F027-1-Screw-F026": {
+"mm": 22,
+"wait": true
+},
+"Clip-F026-F027-2-Screw-F026": {
+"mm": 22,
+"wait": true
+},
+"Clip-F026-F027-3-Screw-F026": {
+"mm": 22,
+"wait": true
+},
+"Hanger-F026-65-Screw-F026": {
+"mm": 24,
+"wait": true
+},
+"Hanger-F026-66-Screw-F026": {
+"mm": 24,
+"wait": true
+},
+"Clip-F026-F027-1-Screw-F027": {
+"mm": 22,
+"wait": true
+},
+"Clip-F026-F027-2-Screw-F027": {
+"mm": 22,
+"wait": true
+},
+"Clip-F026-F027-3-Screw-F027": {
+"mm": 22,
+"wait": true
+},
+"Clip-F027-edge2-1-Screw-F027": {
+"mm": 22,
+"wait": true
+},
+"Clip-F027-edge2-2-Screw-F027": {
+"mm": 22,
+"wait": true
+},
+"Clip-F027-edge2-3-Screw-F027": {
+"mm": 22,
+"wait": true
+},
+"Hanger-B026-67-Screw-B026": {
+"mm": 24,
+"wait": true
+},
+"Hanger-B027-68-Screw-B027": {
+"mm": 28,
+"wait": true
+},
+"Hanger-B029-69-Screw-B029": {
+"mm": 34,
+"wait": true
+},
+"Hanger-B030-70-Screw-B030": {
+"mm": 24,
+"wait": true
+},
+"Clip-B031-B032-1-Screw-B031": {
+"mm": 38,
+"wait": true
+},
+"Clip-B031-B032-2-Screw-B031": {
+"mm": 38,
+"wait": true
+},
+"Hanger-B031-71-Screw-B031": {
+"mm": 24,
+"wait": true
+},
+"Clip-B031-B032-1-Screw-B032": {
+"mm": 22,
+"wait": true
+},
+"Clip-B031-B032-2-Screw-B032": {
+"mm": 22,
+"wait": true
+},
+"Clip-B032-F028-1-Screw-B032": {
+"mm": 22,
+"wait": true
+},
+"Clip-B032-F028-2-Screw-B032": {
+"mm": 22,
+"wait": true
+},
+"Hanger-B032-72-Screw-B032": {
+"mm": 24,
+"wait": true
+},
+"Clip-B032-F028-1-Screw-F028": {
+"mm": 22,
+"wait": true
+},
+"Clip-B032-F028-2-Screw-F028": {
+"mm": 22,
+"wait": true
+},
+"Clip-F028-F029-1-Screw-F028": {
+"mm": 34,
+"wait": true
+},
+"Clip-F028-F029-2-Screw-F028": {
+"mm": 22,
+"wait": true
+},
+"Clip-F028-F029-3-Screw-F028": {
+"mm": 22,
+"wait": true
+},
+"Clip-F028-F029-4-Screw-F028": {
+"mm": 22,
+"wait": true
+},
+"Hanger-F028-73-Screw-F028": {
+"mm": 24,
+"wait": true
+},
+"Hanger-F028-74-Screw-F028": {
+"mm": 24,
+"wait": true
+},
+"Clip-F028-F029-1-Screw-F029": {
+"mm": 24,
+"wait": true
+},
+"Clip-F028-F029-2-Screw-F029": {
+"mm": 24,
+"wait": true
+},
+"Clip-F028-F029-3-Screw-F029": {
+"mm": 24,
+"wait": true
+},
+"Clip-F028-F029-4-Screw-F029": {
+"mm": 24,
+"wait": true
+},
+"Clip-F029-F030-1-Screw-F029": {
+"mm": 22,
+"wait": true
+},
+"Clip-F029-F030-2-Screw-F029": {
+"mm": 22,
+"wait": true
+},
+"Clip-F029-F030-3-Screw-F029": {
+"mm": 22,
+"wait": true
+},
+"Clip-F029-F030-4-Screw-F029": {
+"mm": 22,
+"wait": true
+},
+"Clip-F029-F030-5-Screw-F029": {
+"mm": 22,
+"wait": true
+},
+"Clip-F029-edge0-1-Screw-F029": {
+"mm": 22,
+"wait": true
+},
+"Clip-F029-edge0-2-Screw-F029": {
+"mm": 22,
+"wait": true
+},
+"Clip-F029-edge0-3-Screw-F029": {
+"mm": 22,
+"wait": true
+},
+"Clip-F029-F030-1-Screw-F030": {
+"mm": 22,
+"wait": true
+},
+"Clip-F029-F030-2-Screw-F030": {
+"mm": 22,
+"wait": true
+},
+"Clip-F029-F030-3-Screw-F030": {
+"mm": 22,
+"wait": true
+},
+"Clip-F029-F030-4-Screw-F030": {
+"mm": 22,
+"wait": true
+},
+"Clip-F029-F030-5-Screw-F030": {
+"mm": 22,
+"wait": true
+},
+"Clip-F030-C015-1-Screw-F030": {
+"mm": 22,
+"wait": true
+},
+"Clip-F030-C015-2-Screw-F030": {
+"mm": 22,
+"wait": true
+},
+"Clip-F030-C015-3-Screw-F030": {
+"mm": 22,
+"wait": true
+},
+"Clip-F030-C015-4-Screw-F030": {
+"mm": 22,
+"wait": true
+},
+"Clip-F030-C015-5-Screw-F030": {
+"mm": 22,
+"wait": true
+},
+"Clip-F030-C015-6-Screw-F030": {
+"mm": 22,
+"wait": true
+},
+"Hanger-F030-75-Screw-F030": {
+"mm": 24,
+"wait": true
+},
+"Clip-F030-C015-1-Screw-C015": {
+"mm": 22,
+"wait": true
+},
+"Clip-F030-C015-2-Screw-C015": {
+"mm": 22,
+"wait": true
+},
+"Clip-F030-C015-3-Screw-C015": {
+"mm": 22,
+"wait": true
+},
+"Clip-F030-C015-4-Screw-C015": {
+"mm": 22,
+"wait": true
+},
+"Clip-F030-C015-5-Screw-C015": {
+"mm": 22,
+"wait": true
+},
+"Clip-F030-C015-6-Screw-C015": {
+"mm": 22,
+"wait": true
+},
+"Clip-C015-C016-1-Screw-C015": {
+"mm": 22,
+"wait": true
+},
+"Clip-C015-C016-2-Screw-C015": {
+"mm": 22,
+"wait": true
+},
+"Clip-C015-C016-3-Screw-C015": {
+"mm": 22,
+"wait": true
+},
+"Clip-C015-C016-4-Screw-C015": {
+"mm": 22,
+"wait": true
+},
+"Clip-C015-C016-5-Screw-C015": {
+"mm": 22,
+"wait": true
+},
+"Clip-C015-C016-6-Screw-C015": {
+"mm": 22,
+"wait": true
+},
+"Clip-C008-C015-1-Screw-C015": {
+"mm": 24,
+"wait": true
+},
+"Clip-C015-C016-1-Screw-C016": {
+"mm": 22,
+"wait": true
+},
+"Clip-C015-C016-2-Screw-C016": {
+"mm": 22,
+"wait": true
+},
+"Clip-C015-C016-3-Screw-C016": {
+"mm": 22,
+"wait": true
+},
+"Clip-C015-C016-4-Screw-C016": {
+"mm": 22,
+"wait": true
+},
+"Clip-C015-C016-5-Screw-C016": {
+"mm": 22,
+"wait": true
+},
+"Clip-C015-C016-6-Screw-C016": {
+"mm": 22,
+"wait": true
+},
+"Clip-C016-F031-1-Screw-C016": {
+"mm": 22,
+"wait": true
+},
+"Clip-C016-F031-2-Screw-C016": {
+"mm": 22,
+"wait": true
+},
+"Clip-C016-F031-3-Screw-C016": {
+"mm": 22,
+"wait": true
+},
+"Hanger-C016-76-Screw-C016": {
+"mm": 24,
+"wait": true
+},
+"Hanger-C016-77-Screw-C016": {
+"mm": 24,
+"wait": true
+},
+"Hanger-C016-78-Screw-C016": {
+"mm": 24,
+"wait": true
+},
+"Clip-C016-F031-1-Screw-F031": {
+"mm": 22,
+"wait": true
+},
+"Clip-C016-F031-2-Screw-F031": {
+"mm": 22,
+"wait": true
+},
+"Clip-C016-F031-3-Screw-F031": {
+"mm": 22,
+"wait": true
+},
+"Clip-F031-F032-1-Screw-F031": {
+"mm": 22,
+"wait": true
+},
+"Clip-F031-F032-2-Screw-F031": {
+"mm": 22,
+"wait": true
+},
+"Clip-F031-F032-3-Screw-F031": {
+"mm": 22,
+"wait": true
+},
+"Hanger-F031-79-Screw-F031": {
+"mm": 24,
+"wait": true
+},
+"Hanger-F031-80-Screw-F031": {
+"mm": 24,
+"wait": true
+},
+"Clip-F031-F032-1-Screw-F032": {
+"mm": 22,
+"wait": true
+},
+"Clip-F031-F032-2-Screw-F032": {
+"mm": 22,
+"wait": true
+},
+"Clip-F031-F032-3-Screw-F032": {
+"mm": 22,
+"wait": true
+},
+"Clip-F032-edge0-1-Screw-F032": {
+"mm": 22,
+"wait": true
+},
+"Clip-F032-edge0-2-Screw-F032": {
+"mm": 22,
+"wait": true
+},
+"Clip-F032-edge0-3-Screw-F032": {
+"mm": 22,
+"wait": true
+},
+"Hanger-B033-81-Screw-B033": {
+"mm": 24,
+"wait": true
+},
+"Hanger-B034-82-Screw-B034": {
+"mm": 22,
+"wait": true
+},
+"Hanger-B036-83-Screw-B036": {
+"mm": 22,
+"wait": true
+},
+"Clip-C017-C030-2-Screw-C017": {
+"mm": 22,
+"wait": true
+},
+"Clip-C017-C030-3-Screw-C017": {
+"mm": 22,
+"wait": true
+},
+"Clip-C017-C018-1-Screw-C017": {
+"mm": 22,
+"wait": true
+},
+"Clip-C017-C018-2-Screw-C017": {
+"mm": 22,
+"wait": true
+},
+"Clip-C017-C018-3-Screw-C017": {
+"mm": 22,
+"wait": true
+},
+"Clip-C017-C018-4-Screw-C017": {
+"mm": 22,
+"wait": true
+},
+"Hanger-C017-84-Screw-C017": {
+"mm": 24,
+"wait": true
+},
+"Hanger-C017-85-Screw-C017": {
+"mm": 24,
+"wait": true
+},
+"Hanger-C017-C030-1-C017-Screw-C017": {
+"mm": 42,
+"wait": true
+},
+"Clip-C017-C018-1-Screw-C018": {
+"mm": 24,
+"wait": true
+},
+"Clip-C017-C018-2-Screw-C018": {
+"mm": 24,
+"wait": true
+},
+"Clip-C017-C018-3-Screw-C018": {
+"mm": 24,
+"wait": true
+},
+"Clip-C017-C018-4-Screw-C018": {
+"mm": 24,
+"wait": true
+},
+"Clip-C018-C025-1-Screw-C018": {
+"mm": 22,
+"wait": true
+},
+"Clip-C018-C025-2-Screw-C018": {
+"mm": 22,
+"wait": true
+},
+"Clip-C018-C025-3-Screw-C018": {
+"mm": 22,
+"wait": true
+},
+"Clip-C018-C025-4-Screw-C018": {
+"mm": 22,
+"wait": true
+},
+"Hanger-F033-86-Screw-F033": {
+"mm": 24,
+"wait": true
+},
+"Hanger-F034-87-Screw-F034": {
+"mm": 24,
+"wait": true
+},
+"Hanger-F034-88-Screw-F034": {
+"mm": 24,
+"wait": true
+},
+"Hanger-B037-89-Screw-B037": {
+"mm": 24,
+"wait": true
+},
+"Clip-C019-C020-1-Screw-C019": {
+"mm": 22,
+"wait": true
+},
+"Clip-C019-C020-2-Screw-C019": {
+"mm": 22,
+"wait": true
+},
+"Clip-C019-C020-3-Screw-C019": {
+"mm": 22,
+"wait": true
+},
+"Clip-C019-C020-4-Screw-C019": {
+"mm": 22,
+"wait": true
+},
+"Clip-C019-C032-2-Screw-C019": {
+"mm": 22,
+"wait": true
+},
+"Clip-C019-C032-3-Screw-C019": {
+"mm": 22,
+"wait": true
+},
+"Hanger-C019-90-Screw-C019": {
+"mm": 24,
+"wait": true
+},
+"Hanger-C019-91-Screw-C019": {
+"mm": 24,
+"wait": true
+},
+"Hanger-C019-C032-1-C019-Screw-C019": {
+"mm": 42,
+"wait": true
+},
+"Clip-C019-C020-1-Screw-C020": {
+"mm": 24,
+"wait": true
+},
+"Clip-C019-C020-2-Screw-C020": {
+"mm": 24,
+"wait": true
+},
+"Clip-C019-C020-3-Screw-C020": {
+"mm": 24,
+"wait": true
+},
+"Clip-C019-C020-4-Screw-C020": {
+"mm": 24,
+"wait": true
+},
+"Clip-C020-C027-1-Screw-C020": {
+"mm": 22,
+"wait": true
+},
+"Clip-C020-C027-2-Screw-C020": {
+"mm": 22,
+"wait": true
+},
+"Clip-C020-C027-3-Screw-C020": {
+"mm": 22,
+"wait": true
+},
+"Clip-C020-C027-4-Screw-C020": {
+"mm": 22,
+"wait": true
+},
+"Hanger-F035-92-Screw-F035": {
+"mm": 24,
+"wait": true
+},
+"Hanger-F036-93-Screw-F036": {
+"mm": 24,
+"wait": true
+},
+"Hanger-F036-94-Screw-F036": {
+"mm": 24,
+"wait": true
+},
+"Hanger-B041-95-Screw-B041": {
+"mm": 24,
+"wait": true
+},
+"Clip-C021-C022-1-Screw-C021": {
+"mm": 36,
+"wait": true
+},
+"Clip-C021-C022-2-Screw-C021": {
+"mm": 36,
+"wait": true
+},
+"Clip-C021-C022-3-Screw-C021": {
+"mm": 36,
+"wait": true
+},
+"Clip-C021-C022-4-Screw-C021": {
+"mm": 36,
+"wait": true
+},
+"Clip-C021-C030-2-Screw-C021": {
+"mm": 22,
+"wait": true
+},
+"Clip-C021-C030-3-Screw-C021": {
+"mm": 22,
+"wait": true
+},
+"Hanger-C021-96-Screw-C021": {
+"mm": 24,
+"wait": true
+},
+"Hanger-C021-97-Screw-C021": {
+"mm": 24,
+"wait": true
+},
+"Hanger-C021-C030-1-C021-Screw-C021": {
+"mm": 42,
+"wait": true
+},
+"Clip-C021-C022-1-Screw-C022": {
+"mm": 26,
+"wait": true
+},
+"Clip-C021-C022-2-Screw-C022": {
+"mm": 26,
+"wait": true
+},
+"Clip-C021-C022-3-Screw-C022": {
+"mm": 26,
+"wait": true
+},
+"Clip-C021-C022-4-Screw-C022": {
+"mm": 26,
+"wait": true
+},
+"Clip-C022-C026-1-Screw-C022": {
+"mm": 22,
+"wait": true
+},
+"Clip-C022-C026-2-Screw-C022": {
+"mm": 22,
+"wait": true
+},
+"Clip-C022-C026-3-Screw-C022": {
+"mm": 22,
+"wait": true
+},
+"Clip-C022-C026-4-Screw-C022": {
+"mm": 22,
+"wait": true
+},
+"Hanger-F037-98-Screw-F037": {
+"mm": 24,
+"wait": true
+},
+"Hanger-F038-99-Screw-F038": {
+"mm": 24,
+"wait": true
+},
+"Hanger-F038-100-Screw-F038": {
+"mm": 24,
+"wait": true
+},
+"Hanger-B045-101-Screw-B045": {
+"mm": 24,
+"wait": true
+},
+"Clip-C023-C024-1-Screw-C023": {
+"mm": 22,
+"wait": true
+},
+"Clip-C023-C024-2-Screw-C023": {
+"mm": 22,
+"wait": true
+},
+"Clip-C023-C024-3-Screw-C023": {
+"mm": 22,
+"wait": true
+},
+"Clip-C023-C024-4-Screw-C023": {
+"mm": 22,
+"wait": true
+},
+"Clip-C023-C032-1-Screw-C023": {
+"mm": 46,
+"wait": true
+},
+"Clip-C023-C032-2-Screw-C023": {
+"mm": 46,
+"wait": true
+},
+"Hanger-C023-102-Screw-C023": {
+"mm": 24,
+"wait": true
+},
+"Hanger-C023-103-Screw-C023": {
+"mm": 24,
+"wait": true
+},
+"Hanger-C023-C032-3-C023-Screw-C023": {
+"mm": 42,
+"wait": true
+},
+"Clip-C023-C024-1-Screw-C024": {
+"mm": 22,
+"wait": true
+},
+"Clip-C023-C024-2-Screw-C024": {
+"mm": 22,
+"wait": true
+},
+"Clip-C023-C024-3-Screw-C024": {
+"mm": 22,
+"wait": true
+},
+"Clip-C023-C024-4-Screw-C024": {
+"mm": 22,
+"wait": true
+},
+"Clip-C024-C028-1-Screw-C024": {
+"mm": 22,
+"wait": true
+},
+"Clip-C024-C028-2-Screw-C024": {
+"mm": 22,
+"wait": true
+},
+"Clip-C024-C028-3-Screw-C024": {
+"mm": 22,
+"wait": true
+},
+"Clip-C024-C028-4-Screw-C024": {
+"mm": 22,
+"wait": true
+},
+"Hanger-F039-104-Screw-F039": {
+"mm": 24,
+"wait": true
+},
+"Hanger-F040-105-Screw-F040": {
+"mm": 24,
+"wait": true
+},
+"Hanger-F040-106-Screw-F040": {
+"mm": 24,
+"wait": true
+},
+"Hanger-B049-107-Screw-B049": {
+"mm": 24,
+"wait": true
+},
+"Hanger-B053-108-Screw-B053": {
+"mm": 24,
+"wait": true
+},
+"Clip-B055-B056-1-Screw-B055": {
+"mm": 40,
+"wait": true
+},
+"Clip-B055-B056-2-Screw-B055": {
+"mm": 40,
+"wait": true
+},
+"Hanger-B055-109-Screw-B055": {
+"mm": 24,
+"wait": true
+},
+"Clip-B055-B056-1-Screw-B056": {
+"mm": 22,
+"wait": true
+},
+"Clip-B055-B056-2-Screw-B056": {
+"mm": 22,
+"wait": true
+},
+"Clip-B056-F041-1-Screw-B056": {
+"mm": 22,
+"wait": true
+},
+"Clip-B056-F041-2-Screw-B056": {
+"mm": 22,
+"wait": true
+},
+"Clip-B056-F041-3-Screw-B056": {
+"mm": 22,
+"wait": true
+},
+"Hanger-B056-110-Screw-B056": {
+"mm": 24,
+"wait": true
+},
+"Clip-B056-F041-1-Screw-F041": {
+"mm": 22,
+"wait": true
+},
+"Clip-B056-F041-2-Screw-F041": {
+"mm": 22,
+"wait": true
+},
+"Clip-B056-F041-3-Screw-F041": {
+"mm": 22,
+"wait": true
+},
+"Clip-F041-F042-1-Screw-F041": {
+"mm": 44,
+"wait": true
+},
+"Clip-F041-F042-2-Screw-F041": {
+"mm": 44,
+"wait": true
+},
+"Clip-F041-F042-3-Screw-F041": {
+"mm": 44,
+"wait": true
+},
+"Clip-F041-F042-4-Screw-F041": {
+"mm": 44,
+"wait": true
+},
+"Hanger-F041-111-Screw-F041": {
+"mm": 22,
+"wait": true
+},
+"Hanger-F041-112-Screw-F041": {
+"mm": 22,
+"wait": true
+},
+"Clip-F041-F042-1-Screw-F042": {
+"mm": 22,
+"wait": true
+},
+"Clip-F041-F042-2-Screw-F042": {
+"mm": 22,
+"wait": true
+},
+"Clip-F041-F042-3-Screw-F042": {
+"mm": 22,
+"wait": true
+},
+"Clip-F041-F042-4-Screw-F042": {
+"mm": 22,
+"wait": true
+},
+"Clip-F042-C025-1-Screw-F042": {
+"mm": 22,
+"wait": true
+},
+"Clip-F042-C025-2-Screw-F042": {
+"mm": 22,
+"wait": true
+},
+"Clip-F042-C025-3-Screw-F042": {
+"mm": 22,
+"wait": true
+},
+"Clip-F042-C025-4-Screw-F042": {
+"mm": 22,
+"wait": true
+},
+"Clip-F042-C025-5-Screw-F042": {
+"mm": 22,
+"wait": true
+},
+"Clip-F042-edge0-1-Screw-F042": {
+"mm": 22,
+"wait": true
+},
+"Clip-F042-edge0-2-Screw-F042": {
+"mm": 22,
+"wait": true
+},
+"Clip-F042-edge0-3-Screw-F042": {
+"mm": 22,
+"wait": true
+},
+"Clip-C018-C025-1-Screw-C025": {
+"mm": 22,
+"wait": true
+},
+"Clip-C018-C025-2-Screw-C025": {
+"mm": 22,
+"wait": true
+},
+"Clip-C018-C025-3-Screw-C025": {
+"mm": 22,
+"wait": true
+},
+"Clip-C018-C025-4-Screw-C025": {
+"mm": 22,
+"wait": true
+},
+"Clip-F042-C025-1-Screw-C025": {
+"mm": 22,
+"wait": true
+},
+"Clip-F042-C025-2-Screw-C025": {
+"mm": 22,
+"wait": true
+},
+"Clip-F042-C025-3-Screw-C025": {
+"mm": 22,
+"wait": true
+},
+"Clip-F042-C025-4-Screw-C025": {
+"mm": 22,
+"wait": true
+},
+"Clip-F042-C025-5-Screw-C025": {
+"mm": 22,
+"wait": true
+},
+"Clip-C025-C026-1-Screw-C025": {
+"mm": 22,
+"wait": true
+},
+"Clip-C025-C026-2-Screw-C025": {
+"mm": 22,
+"wait": true
+},
+"Clip-C025-C026-3-Screw-C025": {
+"mm": 22,
+"wait": true
+},
+"Clip-C025-C026-4-Screw-C025": {
+"mm": 22,
+"wait": true
+},
+"Clip-C025-C026-5-Screw-C025": {
+"mm": 22,
+"wait": true
+},
+"Clip-C025-C026-6-Screw-C025": {
+"mm": 22,
+"wait": true
+},
+"Clip-C025-C026-7-Screw-C025": {
+"mm": 22,
+"wait": true
+},
+"Hanger-C025-113-Screw-C025": {
+"mm": 28,
+"wait": true
+},
+"Hanger-B057-114-Screw-B057": {
+"mm": 24,
+"wait": true
+},
+"Clip-B059-B060-1-Screw-B059": {
+"mm": 22,
+"wait": true
+},
+"Clip-B059-B060-2-Screw-B059": {
+"mm": 22,
+"wait": true
+},
+"Hanger-B059-115-Screw-B059": {
+"mm": 24,
+"wait": true
+},
+"Clip-B059-B060-1-Screw-B060": {
+"mm": 48,
+"wait": true
+},
+"Clip-B059-B060-2-Screw-B060": {
+"mm": 48,
+"wait": true
+},
+"Clip-B060-F043-1-Screw-B060": {
+"mm": 22,
+"wait": true
+},
+"Clip-B060-F043-2-Screw-B060": {
+"mm": 46,
+"wait": true
+},
+"Clip-B060-F043-3-Screw-B060": {
+"mm": 46,
+"wait": true
+},
+"Hanger-B060-116-Screw-B060": {
+"mm": 24,
+"wait": true
+},
+"Clip-B060-F043-1-Screw-F043": {
+"mm": 46,
+"wait": true
+},
+"Clip-B060-F043-2-Screw-F043": {
+"mm": 46,
+"wait": true
+},
+"Clip-B060-F043-3-Screw-F043": {
+"mm": 46,
+"wait": true
+},
+"Clip-F043-F044-1-Screw-F043": {
+"mm": 22,
+"wait": true
+},
+"Clip-F043-F044-2-Screw-F043": {
+"mm": 22,
+"wait": true
+},
+"Clip-F043-F044-3-Screw-F043": {
+"mm": 22,
+"wait": true
+},
+"Clip-F043-F044-4-Screw-F043": {
+"mm": 22,
+"wait": true
+},
+"Hanger-F043-117-Screw-F043": {
+"mm": 22,
+"wait": true
+},
+"Hanger-F043-118-Screw-F043": {
+"mm": 22,
+"wait": true
+},
+"Clip-F043-F044-1-Screw-F044": {
+"mm": 22,
+"wait": true
+},
+"Clip-F043-F044-2-Screw-F044": {
+"mm": 22,
+"wait": true
+},
+"Clip-F043-F044-3-Screw-F044": {
+"mm": 22,
+"wait": true
+},
+"Clip-F043-F044-4-Screw-F044": {
+"mm": 22,
+"wait": true
+},
+"Clip-F044-C026-1-Screw-F044": {
+"mm": 22,
+"wait": true
+},
+"Clip-F044-C026-2-Screw-F044": {
+"mm": 22,
+"wait": true
+},
+"Clip-F044-C026-3-Screw-F044": {
+"mm": 22,
+"wait": true
+},
+"Clip-F044-C026-4-Screw-F044": {
+"mm": 22,
+"wait": true
+},
+"Clip-F044-C026-5-Screw-F044": {
+"mm": 22,
+"wait": true
+},
+"Clip-F044-edge2-1-Screw-F044": {
+"mm": 22,
+"wait": true
+},
+"Clip-F044-edge2-2-Screw-F044": {
+"mm": 22,
+"wait": true
+},
+"Clip-F044-edge2-3-Screw-F044": {
+"mm": 22,
+"wait": true
+},
+"Clip-C022-C026-1-Screw-C026": {
+"mm": 22,
+"wait": true
+},
+"Clip-C022-C026-2-Screw-C026": {
+"mm": 22,
+"wait": true
+},
+"Clip-C022-C026-3-Screw-C026": {
+"mm": 22,
+"wait": true
+},
+"Clip-C022-C026-4-Screw-C026": {
+"mm": 22,
+"wait": true
+},
+"Clip-F044-C026-1-Screw-C026": {
+"mm": 22,
+"wait": true
+},
+"Clip-F044-C026-2-Screw-C026": {
+"mm": 22,
+"wait": true
+},
+"Clip-F044-C026-3-Screw-C026": {
+"mm": 22,
+"wait": true
+},
+"Clip-F044-C026-4-Screw-C026": {
+"mm": 22,
+"wait": true
+},
+"Clip-F044-C026-5-Screw-C026": {
+"mm": 22,
+"wait": true
+},
+"Clip-C025-C026-1-Screw-C026": {
+"mm": 36,
+"wait": true
+},
+"Clip-C025-C026-2-Screw-C026": {
+"mm": 36,
+"wait": true
+},
+"Clip-C025-C026-3-Screw-C026": {
+"mm": 36,
+"wait": true
+},
+"Clip-C025-C026-4-Screw-C026": {
+"mm": 36,
+"wait": true
+},
+"Clip-C025-C026-5-Screw-C026": {
+"mm": 36,
+"wait": true
+},
+"Clip-C025-C026-6-Screw-C026": {
+"mm": 36,
+"wait": true
+},
+"Clip-C025-C026-7-Screw-C026": {
+"mm": 36,
+"wait": true
+},
+"Hanger-B061-120-Screw-B061": {
+"mm": 24,
+"wait": true
+},
+"Clip-B063-B064-1-Screw-B063": {
+"mm": 40,
+"wait": true
+},
+"Clip-B063-B064-2-Screw-B063": {
+"mm": 40,
+"wait": true
+},
+"Hanger-B063-121-Screw-B063": {
+"mm": 24,
+"wait": true
+},
+"Clip-B063-B064-1-Screw-B064": {
+"mm": 22,
+"wait": true
+},
+"Clip-B063-B064-2-Screw-B064": {
+"mm": 22,
+"wait": true
+},
+"Clip-B064-F045-1-Screw-B064": {
+"mm": 22,
+"wait": true
+},
+"Clip-B064-F045-2-Screw-B064": {
+"mm": 22,
+"wait": true
+},
+"Clip-B064-F045-3-Screw-B064": {
+"mm": 22,
+"wait": true
+},
+"Hanger-B064-122-Screw-B064": {
+"mm": 24,
+"wait": true
+},
+"Clip-B064-F045-1-Screw-F045": {
+"mm": 22,
+"wait": true
+},
+"Clip-B064-F045-2-Screw-F045": {
+"mm": 22,
+"wait": true
+},
+"Clip-B064-F045-3-Screw-F045": {
+"mm": 22,
+"wait": true
+},
+"Clip-F045-F046-1-Screw-F045": {
+"mm": 22,
+"wait": true
+},
+"Clip-F045-F046-2-Screw-F045": {
+"mm": 22,
+"wait": true
+},
+"Clip-F045-F046-3-Screw-F045": {
+"mm": 22,
+"wait": true
+},
+"Clip-F045-F046-4-Screw-F045": {
+"mm": 22,
+"wait": true
+},
+"Hanger-F045-123-Screw-F045": {
+"mm": 22,
+"wait": true
+},
+"Hanger-F045-124-Screw-F045": {
+"mm": 22,
+"wait": true
+},
+"Clip-F045-F046-1-Screw-F046": {
+"mm": 22,
+"wait": true
+},
+"Clip-F045-F046-2-Screw-F046": {
+"mm": 22,
+"wait": true
+},
+"Clip-F045-F046-3-Screw-F046": {
+"mm": 22,
+"wait": true
+},
+"Clip-F045-F046-4-Screw-F046": {
+"mm": 22,
+"wait": true
+},
+"Clip-F046-C027-1-Screw-F046": {
+"mm": 22,
+"wait": true
+},
+"Clip-F046-C027-2-Screw-F046": {
+"mm": 22,
+"wait": true
+},
+"Clip-F046-C027-3-Screw-F046": {
+"mm": 22,
+"wait": true
+},
+"Clip-F046-C027-4-Screw-F046": {
+"mm": 22,
+"wait": true
+},
+"Clip-F046-C027-5-Screw-F046": {
+"mm": 22,
+"wait": true
+},
+"Clip-F046-edge2-1-Screw-F046": {
+"mm": 22,
+"wait": true
+},
+"Clip-F046-edge2-2-Screw-F046": {
+"mm": 22,
+"wait": true
+},
+"Clip-F046-edge2-3-Screw-F046": {
+"mm": 22,
+"wait": true
+},
+"Clip-C020-C027-1-Screw-C027": {
+"mm": 22,
+"wait": true
+},
+"Clip-C020-C027-2-Screw-C027": {
+"mm": 22,
+"wait": true
+},
+"Clip-C020-C027-3-Screw-C027": {
+"mm": 22,
+"wait": true
+},
+"Clip-C020-C027-4-Screw-C027": {
+"mm": 22,
+"wait": true
+},
+"Clip-F046-C027-1-Screw-C027": {
+"mm": 22,
+"wait": true
+},
+"Clip-F046-C027-2-Screw-C027": {
+"mm": 22,
+"wait": true
+},
+"Clip-F046-C027-3-Screw-C027": {
+"mm": 22,
+"wait": true
+},
+"Clip-F046-C027-4-Screw-C027": {
+"mm": 22,
+"wait": true
+},
+"Clip-F046-C027-5-Screw-C027": {
+"mm": 22,
+"wait": true
+},
+"Clip-C027-C028-1-Screw-C027": {
+"mm": 36,
+"wait": true
+},
+"Clip-C027-C028-2-Screw-C027": {
+"mm": 36,
+"wait": true
+},
+"Clip-C027-C028-3-Screw-C027": {
+"mm": 36,
+"wait": true
+},
+"Clip-C027-C028-4-Screw-C027": {
+"mm": 36,
+"wait": true
+},
+"Clip-C027-C028-5-Screw-C027": {
+"mm": 36,
+"wait": true
+},
+"Clip-C027-C028-6-Screw-C027": {
+"mm": 36,
+"wait": true
+},
+"Clip-C027-C028-7-Screw-C027": {
+"mm": 36,
+"wait": true
+},
+"Hanger-B065-126-Screw-B065": {
+"mm": 24,
+"wait": true
+},
+"Clip-B067-B068-1-Screw-B067": {
+"mm": 22,
+"wait": true
+},
+"Clip-B067-B068-2-Screw-B067": {
+"mm": 22,
+"wait": true
+},
+"Hanger-B067-127-Screw-B067": {
+"mm": 24,
+"wait": true
+},
+"Clip-B067-B068-1-Screw-B068": {
+"mm": 48,
+"wait": true
+},
+"Clip-B067-B068-2-Screw-B068": {
+"mm": 48,
+"wait": true
+},
+"Clip-B068-F047-1-Screw-B068": {
+"mm": 22,
+"wait": true
+},
+"Clip-B068-F047-2-Screw-B068": {
+"mm": 46,
+"wait": true
+},
+"Clip-B068-F047-3-Screw-B068": {
+"mm": 46,
+"wait": true
+},
+"Hanger-B068-128-Screw-B068": {
+"mm": 24,
+"wait": true
+},
+"Clip-B068-F047-1-Screw-F047": {
+"mm": 46,
+"wait": true
+},
+"Clip-B068-F047-2-Screw-F047": {
+"mm": 46,
+"wait": true
+},
+"Clip-B068-F047-3-Screw-F047": {
+"mm": 46,
+"wait": true
+},
+"Clip-F047-F048-1-Screw-F047": {
+"mm": 22,
+"wait": true
+},
+"Clip-F047-F048-2-Screw-F047": {
+"mm": 22,
+"wait": true
+},
+"Clip-F047-F048-3-Screw-F047": {
+"mm": 22,
+"wait": true
+},
+"Clip-F047-F048-4-Screw-F047": {
+"mm": 22,
+"wait": true
+},
+"Hanger-F047-129-Screw-F047": {
+"mm": 22,
+"wait": true
+},
+"Hanger-F047-130-Screw-F047": {
+"mm": 22,
+"wait": true
+},
+"Clip-F047-F048-1-Screw-F048": {
+"mm": 26,
+"wait": true
+},
+"Clip-F047-F048-2-Screw-F048": {
+"mm": 26,
+"wait": true
+},
+"Clip-F047-F048-3-Screw-F048": {
+"mm": 26,
+"wait": true
+},
+"Clip-F047-F048-4-Screw-F048": {
+"mm": 26,
+"wait": true
+},
+"Clip-F048-C028-1-Screw-F048": {
+"mm": 22,
+"wait": true
+},
+"Clip-F048-C028-2-Screw-F048": {
+"mm": 22,
+"wait": true
+},
+"Clip-F048-C028-3-Screw-F048": {
+"mm": 22,
+"wait": true
+},
+"Clip-F048-C028-4-Screw-F048": {
+"mm": 22,
+"wait": true
+},
+"Clip-F048-C028-5-Screw-F048": {
+"mm": 22,
+"wait": true
+},
+"Clip-F048-edge0-1-Screw-F048": {
+"mm": 22,
+"wait": true
+},
+"Clip-F048-edge0-2-Screw-F048": {
+"mm": 22,
+"wait": true
+},
+"Clip-F048-edge0-3-Screw-F048": {
+"mm": 22,
+"wait": true
+},
+"Clip-C024-C028-1-Screw-C028": {
+"mm": 22,
+"wait": true
+},
+"Clip-C024-C028-2-Screw-C028": {
+"mm": 22,
+"wait": true
+},
+"Clip-C024-C028-3-Screw-C028": {
+"mm": 22,
+"wait": true
+},
+"Clip-C024-C028-4-Screw-C028": {
+"mm": 22,
+"wait": true
+},
+"Clip-F048-C028-1-Screw-C028": {
+"mm": 22,
+"wait": true
+},
+"Clip-F048-C028-2-Screw-C028": {
+"mm": 22,
+"wait": true
+},
+"Clip-F048-C028-3-Screw-C028": {
+"mm": 22,
+"wait": true
+},
+"Clip-F048-C028-4-Screw-C028": {
+"mm": 22,
+"wait": true
+},
+"Clip-F048-C028-5-Screw-C028": {
+"mm": 22,
+"wait": true
+},
+"Hanger-C028-131-Screw-C028": {
+"mm": 28,
+"wait": true
+},
+"Clip-C027-C028-1-Screw-C028": {
+"mm": 22,
+"wait": true
+},
+"Clip-C027-C028-2-Screw-C028": {
+"mm": 22,
+"wait": true
+},
+"Clip-C027-C028-3-Screw-C028": {
+"mm": 22,
+"wait": true
+},
+"Clip-C027-C028-4-Screw-C028": {
+"mm": 22,
+"wait": true
+},
+"Clip-C027-C028-5-Screw-C028": {
+"mm": 22,
+"wait": true
+},
+"Clip-C027-C028-6-Screw-C028": {
+"mm": 22,
+"wait": true
+},
+"Clip-C027-C028-7-Screw-C028": {
+"mm": 22,
+"wait": true
+},
+"Clip-C029-C030-2-Screw-C029": {
+"mm": 22,
+"wait": true
+},
+"Clip-C005-C029-1-Screw-C029": {
+"mm": 22,
+"wait": true
+},
+"Clip-C005-C029-2-Screw-C029": {
+"mm": 22,
+"wait": true
+},
+"Clip-C005-C029-3-Screw-C029": {
+"mm": 22,
+"wait": true
+},
+"Clip-C005-C029-4-Screw-C029": {
+"mm": 22,
+"wait": true
+},
+"Clip-C005-C029-5-Screw-C029": {
+"mm": 22,
+"wait": true
+},
+"Clip-C005-C029-6-Screw-C029": {
+"mm": 22,
+"wait": true
+},
+"Clip-C029-C030-3-Screw-C029": {
+"mm": 22,
+"wait": true
+},
+"Clip-C029-C030-4-Screw-C029": {
+"mm": 22,
+"wait": true
+},
+"Clip-C029-C030-5-Screw-C029": {
+"mm": 22,
+"wait": true
+},
+"Clip-C001-C029-1-Screw-C029": {
+"mm": 22,
+"wait": true
+},
+"Clip-C001-C029-2-Screw-C029": {
+"mm": 22,
+"wait": true
+},
+"Clip-C001-C029-3-Screw-C029": {
+"mm": 22,
+"wait": true
+},
+"Clip-C001-C029-4-Screw-C029": {
+"mm": 22,
+"wait": true
+},
+"Clip-C001-C029-5-Screw-C029": {
+"mm": 22,
+"wait": true
+},
+"Hanger-C029-133-Screw-C029": {
+"mm": 54,
+"wait": true
+},
+"Hanger-C029-178-Screw-C029": {
+"mm": 22,
+"wait": true
+},
+"Clip-C029-C030-2-Screw-C030": {
+"mm": 22,
+"wait": true
+},
+"Clip-C021-C030-2-Screw-C030": {
+"mm": 28,
+"wait": true
+},
+"Clip-C021-C030-3-Screw-C030": {
+"mm": 28,
+"wait": true
+},
+"Hanger-C021-C030-1-C030-Screw-C030": {
+"mm": 22,
+"wait": true
+},
+"Clip-C017-C030-2-Screw-C030": {
+"mm": 22,
+"wait": true
+},
+"Clip-C017-C030-3-Screw-C030": {
+"mm": 22,
+"wait": true
+},
+"Clip-C029-C030-3-Screw-C030": {
+"mm": 22,
+"wait": true
+},
+"Clip-C029-C030-4-Screw-C030": {
+"mm": 22,
+"wait": true
+},
+"Clip-C029-C030-5-Screw-C030": {
+"mm": 22,
+"wait": true
+},
+"Hanger-C030-136-Screw-C030": {
+"mm": 48,
+"wait": true
+},
+"Clip-C031-C032-1-Screw-C031": {
+"mm": 22,
+"wait": true
+},
+"Clip-C031-C032-2-Screw-C031": {
+"mm": 22,
+"wait": true
+},
+"Clip-C031-C032-3-Screw-C031": {
+"mm": 22,
+"wait": true
+},
+"Clip-C007-C031-1-Screw-C031": {
+"mm": 22,
+"wait": true
+},
+"Clip-C007-C031-2-Screw-C031": {
+"mm": 22,
+"wait": true
+},
+"Clip-C007-C031-3-Screw-C031": {
+"mm": 22,
+"wait": true
+},
+"Clip-C007-C031-4-Screw-C031": {
+"mm": 22,
+"wait": true
+},
+"Clip-C007-C031-5-Screw-C031": {
+"mm": 22,
+"wait": true
+},
+"Hanger-C031-137-Screw-C031": {
+"mm": 22,
+"wait": true
+},
+"Hanger-C031-138-Screw-C031": {
+"mm": 54,
+"wait": true
+},
+"Hanger-C031-179-Screw-C031": {
+"mm": 22,
+"wait": true
+},
+"Clip-C031-C032-4-Screw-C031": {
+"mm": 22,
+"wait": true
+},
+"Clip-C003-C031-1-Screw-C031": {
+"mm": 22,
+"wait": true
+},
+"Clip-C003-C031-2-Screw-C031": {
+"mm": 22,
+"wait": true
+},
+"Clip-C003-C031-3-Screw-C031": {
+"mm": 22,
+"wait": true
+},
+"Clip-C003-C031-4-Screw-C031": {
+"mm": 22,
+"wait": true
+},
+"Clip-C003-C031-5-Screw-C031": {
+"mm": 22,
+"wait": true
+},
+"Clip-C003-C031-6-Screw-C031": {
+"mm": 22,
+"wait": true
+},
+"Clip-C031-C032-1-Screw-C032": {
+"mm": 22,
+"wait": true
+},
+"Clip-C031-C032-2-Screw-C032": {
+"mm": 22,
+"wait": true
+},
+"Clip-C031-C032-3-Screw-C032": {
+"mm": 22,
+"wait": true
+},
+"Clip-C023-C032-1-Screw-C032": {
+"mm": 46,
+"wait": true
+},
+"Clip-C023-C032-2-Screw-C032": {
+"mm": 46,
+"wait": true
+},
+"Hanger-C032-141-Screw-C032": {
+"mm": 48,
+"wait": true
+},
+"Clip-C019-C032-2-Screw-C032": {
+"mm": 28,
+"wait": true
+},
+"Clip-C019-C032-3-Screw-C032": {
+"mm": 28,
+"wait": true
+},
+"Clip-C031-C032-4-Screw-C032": {
+"mm": 22,
+"wait": true
+},
+"Hanger-C019-C032-1-C032-Screw-C032": {
+"mm": 34,
+"wait": true
+},
+"Clip-B069-B070-1-Screw-B069": {
+"mm": 28,
+"wait": true
+},
+"Clip-B069-B070-2-Screw-B069": {
+"mm": 28,
+"wait": true
+},
+"Clip-B069-B070-3-Screw-B069": {
+"mm": 28,
+"wait": true
+},
+"Clip-B069-B070-1-Screw-B070": {
+"mm": 28,
+"wait": true
+},
+"Clip-B069-B070-2-Screw-B070": {
+"mm": 28,
+"wait": true
+},
+"Clip-B069-B070-3-Screw-B070": {
+"mm": 28,
+"wait": true
+},
+"Clip-B070-B071-1-Screw-B070": {
+"mm": 22,
+"wait": true
+},
+"Clip-B070-B071-2-Screw-B070": {
+"mm": 32,
+"wait": true
+},
+"Clip-B070-B071-1-Screw-B071": {
+"mm": 22,
+"wait": true
+},
+"Clip-B070-B071-2-Screw-B071": {
+"mm": 22,
+"wait": true
+},
+"Clip-B072-B073-1-Screw-B072": {
+"mm": 28,
+"wait": true
+},
+"Clip-B072-B073-2-Screw-B072": {
+"mm": 28,
+"wait": true
+},
+"Clip-B072-B073-3-Screw-B072": {
+"mm": 28,
+"wait": true
+},
+"Clip-B072-B073-1-Screw-B073": {
+"mm": 28,
+"wait": true
+},
+"Clip-B072-B073-2-Screw-B073": {
+"mm": 28,
+"wait": true
+},
+"Clip-B072-B073-3-Screw-B073": {
+"mm": 28,
+"wait": true
+},
+"Clip-B073-B074-1-Screw-B073": {
+"mm": 22,
+"wait": true
+},
+"Clip-B073-B074-2-Screw-B073": {
+"mm": 32,
+"wait": true
+},
+"Clip-B073-B074-1-Screw-B074": {
+"mm": 22,
+"wait": true
+},
+"Clip-B073-B074-2-Screw-B074": {
+"mm": 22,
+"wait": true
+},
+"Clip-B075-B076-1-Screw-B075": {
+"mm": 22,
+"wait": true
+},
+"Clip-B075-B076-2-Screw-B075": {
+"mm": 22,
+"wait": true
+},
+"Clip-B075-B076-3-Screw-B075": {
+"mm": 22,
+"wait": true
+},
+"Clip-B075-B076-1-Screw-B076": {
+"mm": 22,
+"wait": true
+},
+"Clip-B075-B076-2-Screw-B076": {
+"mm": 22,
+"wait": true
+},
+"Clip-B075-B076-3-Screw-B076": {
+"mm": 22,
+"wait": true
+},
+"Clip-B076-B077-1-Screw-B076": {
+"mm": 32,
+"wait": true
+},
+"Clip-B076-B077-2-Screw-B076": {
+"mm": 22,
+"wait": true
+},
+"Clip-B076-B077-1-Screw-B077": {
+"mm": 46,
+"wait": true
+},
+"Clip-B076-B077-2-Screw-B077": {
+"mm": 46,
+"wait": true
+},
+"Clip-B078-B079-1-Screw-B078": {
+"mm": 22,
+"wait": true
+},
+"Clip-B078-B079-2-Screw-B078": {
+"mm": 22,
+"wait": true
+},
+"Clip-B078-B079-3-Screw-B078": {
+"mm": 22,
+"wait": true
+},
+"Clip-B078-B079-1-Screw-B079": {
+"mm": 22,
+"wait": true
+},
+"Clip-B078-B079-2-Screw-B079": {
+"mm": 22,
+"wait": true
+},
+"Clip-B078-B079-3-Screw-B079": {
+"mm": 22,
+"wait": true
+},
+"Clip-B079-B080-1-Screw-B079": {
+"mm": 32,
+"wait": true
+},
+"Clip-B079-B080-2-Screw-B079": {
+"mm": 22,
+"wait": true
+},
+"Clip-B079-B080-1-Screw-B080": {
+"mm": 46,
+"wait": true
+},
+"Clip-B079-B080-2-Screw-B080": {
+"mm": 46,
+"wait": true
+},
+"Clip-B081-B082-1-Screw-B081": {
+"mm": 22,
+"wait": true
+},
+"Clip-B081-B082-2-Screw-B081": {
+"mm": 22,
+"wait": true
+},
+"Clip-B081-B082-1-Screw-B082": {
+"mm": 22,
+"wait": true
+},
+"Clip-B081-B082-2-Screw-B082": {
+"mm": 22,
+"wait": true
+},
+"Clip-B083-B084-1-Screw-B083": {
+"mm": 22,
+"wait": true
+},
+"Clip-B083-B084-2-Screw-B083": {
+"mm": 22,
+"wait": true
+},
+"Clip-B083-B084-1-Screw-B084": {
+"mm": 22,
+"wait": true
+},
+"Clip-B083-B084-2-Screw-B084": {
+"mm": 22,
+"wait": true
+},
+"Clip-B085-B086-1-Screw-B085": {
+"mm": 38,
+"wait": true
+},
+"Clip-B085-B086-2-Screw-B085": {
+"mm": 38,
+"wait": true
+},
+"Clip-B085-B086-1-Screw-B086": {
+"mm": 34,
+"wait": true
+},
+"Clip-B085-B086-2-Screw-B086": {
+"mm": 34,
+"wait": true
+},
+"Clip-B087-B088-1-Screw-B087": {
+"mm": 38,
+"wait": true
+},
+"Clip-B087-B088-2-Screw-B087": {
+"mm": 38,
+"wait": true
+},
+"Clip-B087-B088-1-Screw-B088": {
+"mm": 34,
+"wait": true
+},
+"Clip-B087-B088-2-Screw-B088": {
+"mm": 34,
+"wait": true
+},
+"Clip-W001-W002-2-Screw-W001": {
+"mm": 46,
+"wait": true
+},
+"Clip-W001-W002-3-Screw-W001": {
+"mm": 46,
+"wait": true
+},
+"Hanger-W001-142-Screw-W001": {
+"mm": 22,
+"wait": true
+},
+"Hanger-W001-143-Screw-W001": {
+"mm": 22,
+"wait": true
+},
+"Hanger-W001-144-Screw-W001": {
+"mm": 22,
+"wait": true
+},
+"Hanger-W001-edge1-2-W001-Screw-W001": {
+"mm": 22,
+"wait": true
+},
+"Hanger-W001-edge1-3-W001-Screw-W001": {
+"mm": 22,
+"wait": true
+},
+"Clip-W001-W002-2-Screw-W002": {
+"mm": 46,
+"wait": true
+},
+"Clip-W001-W002-3-Screw-W002": {
+"mm": 46,
+"wait": true
+},
+"Hanger-W002-145-Screw-W002": {
+"mm": 42,
+"wait": true
+},
+"Hanger-W002-146-Screw-W002": {
+"mm": 22,
+"wait": true
+},
+"Hanger-W002-147-Screw-W002": {
+"mm": 40,
+"wait": true
+},
+"Hanger-W001-W002-1-W002-Screw-W002": {
+"mm": 42,
+"wait": true
+},
+"Hanger-W002-edge1-1-W002-Screw-W002": {
+"mm": 40,
+"wait": true
+},
+"Clip-W003-W004-2-Screw-W003": {
+"mm": 46,
+"wait": true
+},
+"Clip-W003-W004-3-Screw-W003": {
+"mm": 46,
+"wait": true
+},
+"Hanger-W003-148-Screw-W003": {
+"mm": 22,
+"wait": true
+},
+"Hanger-W003-149-Screw-W003": {
+"mm": 32,
+"wait": true
+},
+"Hanger-W003-150-Screw-W003": {
+"mm": 32,
+"wait": true
+},
+"Hanger-W003-edge1-1-W003-Screw-W003": {
+"mm": 32,
+"wait": true
+},
+"Hanger-W003-edge1-2-W003-Screw-W003": {
+"mm": 32,
+"wait": true
+},
+"Hanger-W003-edge1-3-W003-Screw-W003": {
+"mm": 32,
+"wait": true
+},
+"Clip-W003-W004-2-Screw-W004": {
+"mm": 46,
+"wait": true
+},
+"Clip-W003-W004-3-Screw-W004": {
+"mm": 46,
+"wait": true
+},
+"Hanger-W004-151-Screw-W004": {
+"mm": 22,
+"wait": true
+},
+"Hanger-W004-152-Screw-W004": {
+"mm": 22,
+"wait": true
+},
+"Hanger-W004-153-Screw-W004": {
+"mm": 22,
+"wait": true
+},
+"Hanger-W003-W004-1-W004-Screw-W004": {
+"mm": 22,
+"wait": true
+},
+"Hanger-W004-edge1-3-W004-Screw-W004": {
+"mm": 22,
+"wait": true
+},
+"Clip-W005-W006-2-Screw-W005": {
+"mm": 46,
+"wait": true
+},
+"Clip-W005-W006-3-Screw-W005": {
+"mm": 46,
+"wait": true
+},
+"Hanger-W005-154-Screw-W005": {
+"mm": 22,
+"wait": true
+},
+"Hanger-W005-155-Screw-W005": {
+"mm": 32,
+"wait": true
+},
+"Hanger-W005-156-Screw-W005": {
+"mm": 32,
+"wait": true
+},
+"Hanger-W005-edge1-1-W005-Screw-W005": {
+"mm": 32,
+"wait": true
+},
+"Hanger-W005-edge1-2-W005-Screw-W005": {
+"mm": 32,
+"wait": true
+},
+"Hanger-W005-edge1-3-W005-Screw-W005": {
+"mm": 32,
+"wait": true
+},
+"Clip-W005-W006-2-Screw-W006": {
+"mm": 46,
+"wait": true
+},
+"Clip-W005-W006-3-Screw-W006": {
+"mm": 46,
+"wait": true
+},
+"Hanger-W006-157-Screw-W006": {
+"mm": 22,
+"wait": true
+},
+"Hanger-W006-158-Screw-W006": {
+"mm": 22,
+"wait": true
+},
+"Hanger-W006-159-Screw-W006": {
+"mm": 22,
+"wait": true
+},
+"Hanger-W005-W006-1-W006-Screw-W006": {
+"mm": 22,
+"wait": true
+},
+"Hanger-W006-edge1-3-W006-Screw-W006": {
+"mm": 22,
+"wait": true
+},
+"Clip-W007-W008-2-Screw-W007": {
+"mm": 46,
+"wait": true
+},
+"Clip-W007-W008-3-Screw-W007": {
+"mm": 46,
+"wait": true
+},
+"Hanger-W007-160-Screw-W007": {
+"mm": 22,
+"wait": true
+},
+"Hanger-W007-161-Screw-W007": {
+"mm": 22,
+"wait": true
+},
+"Hanger-W007-162-Screw-W007": {
+"mm": 22,
+"wait": true
+},
+"Hanger-W007-edge1-2-W007-Screw-W007": {
+"mm": 22,
+"wait": true
+},
+"Hanger-W007-edge1-3-W007-Screw-W007": {
+"mm": 22,
+"wait": true
+},
+"Clip-W007-W008-2-Screw-W008": {
+"mm": 46,
+"wait": true
+},
+"Clip-W007-W008-3-Screw-W008": {
+"mm": 46,
+"wait": true
+},
+"Hanger-W008-163-Screw-W008": {
+"mm": 42,
+"wait": true
+},
+"Hanger-W008-164-Screw-W008": {
+"mm": 22,
+"wait": true
+},
+"Hanger-W008-165-Screw-W008": {
+"mm": 40,
+"wait": true
+},
+"Hanger-W007-W008-1-W008-Screw-W008": {
+"mm": 42,
+"wait": true
+},
+"Hanger-W008-edge1-1-W008-Screw-W008": {
+"mm": 40,
+"wait": true
+},
+"Clip-W009-W010-2-Screw-W009": {
+"mm": 26,
+"wait": true
+},
+"Clip-W009-W010-3-Screw-W009": {
+"mm": 26,
+"wait": true
+},
+"Hanger-W009-W010-1-W009-Screw-W009": {
+"mm": 28,
+"wait": true
+},
+"Hanger-W009-166-Screw-W009": {
+"mm": 28,
+"wait": true
+},
+"Hanger-W009-167-Screw-W009": {
+"mm": 22,
+"wait": true
+},
+"Hanger-W009-168-Screw-W009": {
+"mm": 22,
+"wait": true
+},
+"Hanger-W009-edge0-1-W009-Screw-W009": {
+"mm": 22,
+"wait": true
+},
+"Hanger-W009-edge0-2-W009-Screw-W009": {
+"mm": 22,
+"wait": true
+},
+"Hanger-W009-edge0-3-W009-Screw-W009": {
+"mm": 22,
+"wait": true
+},
+"Clip-W009-W010-2-Screw-W010": {
+"mm": 26,
+"wait": true
+},
+"Clip-W009-W010-3-Screw-W010": {
+"mm": 26,
+"wait": true
+},
+"Hanger-W010-169-Screw-W010": {
+"mm": 28,
+"wait": true
+},
+"Hanger-W010-170-Screw-W010": {
+"mm": 28,
+"wait": true
+},
+"Hanger-W010-171-Screw-W010": {
+"mm": 28,
+"wait": true
+},
+"Hanger-W009-W010-1-W010-Screw-W010": {
+"mm": 28,
+"wait": true
+},
+"Hanger-W010-edge2-1-W010-Screw-W010": {
+"mm": 28,
+"wait": true
+},
+"Hanger-W010-edge2-2-W010-Screw-W010": {
+"mm": 28,
+"wait": true
+},
+"Clip-W011-W012-2-Screw-W011": {
+"mm": 26,
+"wait": true
+},
+"Clip-W011-W012-3-Screw-W011": {
+"mm": 26,
+"wait": true
+},
+"Hanger-W011-W012-1-W011-Screw-W011": {
+"mm": 28,
+"wait": true
+},
+"Hanger-W011-172-Screw-W011": {
+"mm": 28,
+"wait": true
+},
+"Hanger-W011-173-Screw-W011": {
+"mm": 28,
+"wait": true
+},
+"Hanger-W011-174-Screw-W011": {
+"mm": 28,
+"wait": true
+},
+"Hanger-W011-edge2-1-W011-Screw-W011": {
+"mm": 28,
+"wait": true
+},
+"Hanger-W011-edge2-2-W011-Screw-W011": {
+"mm": 28,
+"wait": true
+},
+"Clip-W011-W012-2-Screw-W012": {
+"mm": 26,
+"wait": true
+},
+"Clip-W011-W012-3-Screw-W012": {
+"mm": 26,
+"wait": true
+},
+"Hanger-W012-175-Screw-W012": {
+"mm": 28,
+"wait": true
+},
+"Hanger-W012-176-Screw-W012": {
+"mm": 22,
+"wait": true
+},
+"Hanger-W012-177-Screw-W012": {
+"mm": 22,
+"wait": true
+},
+"Hanger-W011-W012-1-W012-Screw-W012": {
+"mm": 28,
+"wait": true
+},
+"Hanger-W012-edge0-2-W012-Screw-W012": {
+"mm": 22,
+"wait": true
+},
+"Hanger-W012-edge0-3-W012-Screw-W012": {
+"mm": 22,
+"wait": true
+}
+}

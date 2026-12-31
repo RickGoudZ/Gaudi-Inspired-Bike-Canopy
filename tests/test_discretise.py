@@ -136,3 +136,21 @@ def test_junction_starts_at_average_of_merged_nodes(model):
     net = discretise(model)
     # Hanging frame: lines at z = -1 and z = -3, so the merged node starts between them.
     assert net.X0[net.chain_nodes["C1"][snap(0.5, 23)], 2] == pytest.approx(-2.0)
+
+
+def test_anchors_picked_on_one_node_at_different_times_share_it(model):
+    """Two chains hooked to the same host node, stored with slightly different stations (ADR 0010)."""
+    model["pillars"] = [pillar("A", 0), pillar("B", 20), pillar("C", 10, 8), pillar("D", 10, -8)]
+    model["chains"] = [chain("C1", "A", "B"),
+                       chain("C2", ("C1", 0.5), "C"), chain("C3", ("C1", 0.505495), "D")]
+    for slack in (1.10, 1.11, 1.12, 1.13, 1.14):  # host counts change; the two must never split
+        model["chains"][0]["slack_ratio"] = slack
+        net = discretise(model)
+        assert net.chain_nodes["C2"][0] == net.chain_nodes["C3"][0]
+
+
+def test_anchors_on_neighbouring_nodes_stay_apart(model):
+    model["pillars"] = [pillar("A", 0), pillar("B", 5), pillar("C", 2.5, 4), pillar("D", 2.5, -4)]
+    model["chains"] = [chain("C1", "A", "B"), chain("C2", ("C1", 11 / 23), "C"), chain("C3", ("C1", 12 / 23), "D")]
+    net = discretise(model)
+    assert net.chain_nodes["C2"][0] != net.chain_nodes["C3"][0]

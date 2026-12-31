@@ -1,0 +1,67 @@
+# Lessons (one line each, newest last)
+- `bounds(m)` returns [[xmin,ymin,zmin],[xmax,ymax,zmax]].
+- `R[k][2]` may point inward. Use `up[k] * R[k][2]` for outward. C002, C004, C006, C008, C009, C011, C013, C015 are vertical steps inside the roof, not walls at the edge.
+- Seam folds go up to about 115 degrees.
+- Use `out/outlines.json` (R06 local xy), not `polys`, for covers and tape.
+- Clamp ids: `<link>-<panel>-Top-Pad`, `<link>-Cap`, `<link>-Bolt`. Top plates start at +16, top pads fill 12.5 to 14.
+- `manifold3d` has no `FillRule` here. Orient shapely rings (outer counterclockwise, holes clockwise) before `CS(rings)`.
+- `drain` and `pond` only mean something when the skin is closed (`cover` and `plan` pass). With strips missing, water leaves through the open seams: 9% on the drains. With a closed skin the same drains catch 97%. Do not add gutters because of that number.
+- A `Gasket` is several loose pieces in one solid, on purpose.
+- `path()` lives in check.py, not in ctx.py.
+- A `--bay` run overwrites the full out file. Always finish with a full run.
+- R06 put 8 clamps inside out (C009-C010, C011-C012, C013-C014, C015-C016) because `R[k][2]` points inward there. `clamps.py` uses `up[k]`, and `complete` checks it.
+- The R06 Blender file has timeline markers tied to cameras; they override `scene.camera`. Clear `timeline_markers` in a render script.
+- Subtract obstacles one at a time and call `num_tri()` after each. One big union took gigabytes. Split long tube meshes into blocks first.
+- `surface()` must include clamp caps and bolts, or the grid sees through the bolt holes in the strips and reports deep puddles.
+- Beyond the perimeter tube is open facade. `cover` skips a piece only if it touches the free edge line and is more than 20 mm from the panel.
+- Rain runs down the tube at the two middle feet (16 m2), so the drain there closes round the plate.
+- Report every check that fails, also the ones outside your own list. The covers report left out that `drain` had dropped to 87%.
+- Commands in the Bash tool go to the background after about 180 seconds.
+- Measure the largest gap of a part to what it should touch, not the smallest gap of all its pieces. 51 hangers floated up to 60 mm off the tube and the first check passed them.
+- A round bar inside a hollow tube touches nothing. Close the tube end with a cap and weld to that.
+- Where an arch tube floats above the rain skin, nothing may hang from it: the hanger would go through the flashing.
+- Size first, build second, then sum again without the seats that had no room. The first sum looked fine and the second was 38% over.
+- An extra clip beside a full collar made it worse (135% to 159%). Stiff spots draw load. Test the change in the sum before you build it.
+- Do not fix a sum by changing a guessed stiffness. A pad soft enough for that would be about 9 mm thick, and there is no room for it.
+- A comment put in the middle of a one-line statement cuts off the rest of the line. Compile and run the script after each text edit.
+- The sum took the nearest tube as support of every rail end. The builder had put 109 joints on another tube. Pass the built joints to the sum (`ends` in `under.json`), do not guess them twice.
+- Workers that build side by side can not see each other: two hangers sat in one spot at the border of two quarters. Compare across the borders afterwards.
+- Test the test: a sample that could not fail (a joint gripping round the tube) looked like a blind check.
+- A joint that is a stiff link in the sum hides its own weakness. With the real bars in the model 21 joint bars were up to 2 times over. Put every load-carrying part in the sum.
+- Sizing on loads can break the symmetry of the roof, because the load cases are not all mirrored. Give mirror twins the same size.
+- A copied script goes stale: the picture without rails still hid an old collection name and showed the rails. Keep such a picture in `renders.py`.
+- Blender's `triangle_fill` leaves out parts of thin cut faces. `renders.py` fills cuts with an even-odd test instead.
+- When a joint is split in two, both halves must keep the tube. Four halves lost it and only the strength sum noticed: rims at 154%.
+- More stiffness is not more strength. A clip that got its seat back near a corner bent the rim to 106%, and thicker rails made it worse. Letting every clip slide along its seam brought it to about 90%, with one clip type.
+- Test a cure in the sum (one minute) before you run the builder (ten minutes). The first cure here changed nothing.
+- A kept-free way made of separate plates leaves gaps. Joints of 40 mm bars slipped right between two plates that were 40 mm apart. Sweep with steps smaller than half the plate.
+- Every branch of a builder must know a new rule. The joints between rails only had their own code and ignored the ways the panels come in.
+- OpenBLAS keeps 1 GB per worker on this PC. `ctx.py` sets one thread: 0.5 GB per worker in place of 1.5.
+- SolidWorks keeps graphics memory for every window it ever opened. Import with `DocumentVisible(false, 1)`. Weldments need a window, so restart an own SolidWorks (`cad/own.ps1`) now and then.
+- A bolted end needs play: 3 mm of shims at each end. Without it a rail cannot be mounted between two fixed joints.
+- An obstacle list that leaves out a part kind hides faults. The joint blocks were missing and 20 studs were wrong.
+- A test must include the helper parts and tools: the spacer round a stud, the socket, the spanner.
+- On a PC with little memory choose the number of workers from the free memory (`ctx.few`), and crop solids before cutting.
+- Making files need datums you can measure on the part (an end, a face, a foot), not averages of mesh points.
+- "Up" is no reference on an upright tube. Name a second direction for it (the x axis of the roof).
+- A closed tube may not go into a zinc bath: it can burst. Paint it, or give it vent holes.
+- `x is e[1]` is never true for a numpy row: each look makes a new view. The spanner test looked at the wrong end of every second flange. Compare numbers, not objects.
+- Where a tool cannot reach a nut, fix the nut in the shop (weld nut, press nut) and turn the bolt from the open side. That is cheaper than making room.
+- A part under the skin may have to wait there before the panels come. Test that too: 78 of the 388 clamp plates could not be put in afterwards.
+- The direction of a fold needs its own test against the solids. The angle was right and the name was wrong on every fold.
+- Let a fresh agent make the roof from `make/` alone. It found four part kinds without any drawing after all checks had passed.
+- Multiwall sheets are heavy meshes. Leave them out of a collision test when the rim around them says the same.
+- A test agent that places parts from the papers alone found 44 clamps drawn the wrong way round. "The other panel" is not always on the same side: read the side from the parts.
+- Give a measure that a person can take with a ruler (from the edge of the plate), not one from a line in the air.
+- SolidWorks reads a STEP solid as an open skin when its faces are .004 mm out of flat. Faces within .0005 mm always came in whole. `ImportDiagnosis` crashes a hidden SolidWorks.
+- Strength: a bolt pull that a friction limit needs must also go into the bending check of the plate it presses. The seam clamps were counted at 5 kN, and that pull bends their 4 mm plate. A fresh agent found it by hand after all checks had passed.
+- Strength: seats that the builder moved must be moved in the sum too. Two sums of the same roof, one with the planned places and one with the real ones, differ: the fullest rim joint went from 67% to 81%.
+- SolidWorks: IComponent2.GetBox is rough at round or turned parts (up to 20 mm too large). Use it for gross mistakes only, measure bodies for the rest.
+- SolidWorks hangs without a word when an add-in shows a message box. List the windows of the process before you wait longer.
+- A smooth-shaded mesh shows a saw edge at mitres. Mark edges sharp before a picture is judged.
+- A port can look right and still miss things: all steel, and every body in the panels, had no material, and nothing had said so. Read back what you set, and check the end file, not the script.
+- `GetExtremePoint` in SolidWorks misses slanted ends by up to 2 mm. Take the corners of the body into the box too.
+- Reading corner by corner from SolidWorks is slow (0.06 s per strip, 1.4 s per grate). The body's tessellation gives the same corners and more in a tenth of the time: seals 27 minutes became 55 seconds.
+- After every change of `cad_check.py` run `loop/selftest_cad.py rims` and `clamps`. A wider limit for rims made a moved cleat look like a piece of rim.
+- When a compare fails by a little, find the cause before touching the limit. The rails were a real mistake (mean of mesh points taken as the middle of the tube, 1.1 mm); the rims were the design being less real than the port.
+- The exit code of a chain of commands is that of the last one. Keep the exit code of the check itself.
