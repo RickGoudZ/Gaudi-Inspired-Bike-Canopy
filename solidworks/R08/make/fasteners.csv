@@ -1,0 +1,21 @@
+what,number,standard,locked by,tightened to
+"M6 stud A4-70, 17 mm long, glued 7 mm deep in the T-nut of tnut.dxf",1018,"thread to ISO 4026, T-nut milled from A4 bar","threadlocker, high strength, in the T-nut",hand tight
+"M6 flange nut A4, all-metal lock nut",1018,ISO 7044 / DIN 6927,its own thread,6 Nm
+"M10 x 35 bolt 8.8, zinc flake",296,ISO 4017,"locking patch, DIN 267-28","40 Nm, 16 mm socket on the head"
+"M10 weld nut 8, on the back of the joint flange; keep paint out of the thread",296,DIN 929,welded in the shop,
+"M10 small washer 18 x 1.6, zinc flake",296,ISO 7092,,
+"clamp bolt M3 x 60 A4-70, hexagon head",4,"as DIN 933, longer than the ISO 4017 list: special order, or threaded rod with a nut as head","locking patch, DIN 267-28","from above, until the cap just rests on its bed, then 5/8 turn more; saw length in clamps.csv"
+"clamp bolt M5 x 55 A4-70, hexagon head",8,"as DIN 933, longer than the ISO 4017 list: special order, or threaded rod with a nut as head","locking patch, DIN 267-28","from above, until the cap just rests on its bed, then 3/8 turn more; saw length in clamps.csv"
+"clamp bolt M6 x 55 A4-70, hexagon head",8,ISO 4017 (thread to the head),"locking patch, DIN 267-28","from above, until the cap just rests on its bed, then 1/3 turn more; saw length in clamps.csv"
+"clamp bolt M8 x 50 A4-70, hexagon head",292,ISO 4017 (thread to the head),"locking patch, DIN 267-28","from above, until the cap just rests on its bed, then 1/4 turn more; saw length in clamps.csv"
+"clamp bolt M8 x 55 A4-70, hexagon head",24,ISO 4017 (thread to the head),"locking patch, DIN 267-28","from above, until the cap just rests on its bed, then 1/4 turn more; saw length in clamps.csv"
+"clamp bolt M8 x 60 A4-70, hexagon head",16,ISO 4017 (thread to the head),"locking patch, DIN 267-28","from above, until the cap just rests on its bed, then 1/4 turn more; saw length in clamps.csv"
+"clamp bolt M8 x 70 A4-70, hexagon head",16,ISO 4017 (thread to the head),"locking patch, DIN 267-28","from above, until the cap just rests on its bed, then 1/4 turn more; saw length in clamps.csv"
+"clamp bolt M8 x 75 A4-70, hexagon head",12,ISO 4017 (thread to the head),"locking patch, DIN 267-28","from above, until the cap just rests on its bed, then 1/4 turn more; saw length in clamps.csv"
+"clamp bolt M8 x 90 A4-70, hexagon head",8,"as DIN 933, longer than the ISO 4017 list: special order, or threaded rod with a nut as head","locking patch, DIN 267-28","from above, until the cap just rests on its bed, then 1/4 turn more; saw length in clamps.csv"
+"press nut M3, stainless, pressed into the under side of the back plate",4,self-clinching nut for 4 mm aluminium,pressed in,
+"press nut M5, stainless, pressed into the under side of the back plate",8,self-clinching nut for 4 mm aluminium,pressed in,
+"press nut M6, stainless, pressed into the under side of the back plate",8,self-clinching nut for 4 mm aluminium,pressed in,
+"press nut M8, stainless, pressed into the under side of the back plate",368,self-clinching nut for 4 mm aluminium,pressed in,
+"plastic spacer round a waiting stud, 6 mm thick, 16 mm across, open on one side: pull it off when the stud is at its notch (used again)",1018,,,nut finger tight
+spring pin 6 x 20 A2,1440,ISO 8752,its own spring,flush

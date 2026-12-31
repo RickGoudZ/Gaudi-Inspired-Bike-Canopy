@@ -1,0 +1,170 @@
+{
+ "size": {
+  "rim_box": 20.0,
+  "rim_wall": 2.0,
+  "lip_end": 47.0,
+  "lip": 2.0,
+  "height": 25.0,
+  "bar_width": 56.0,
+  "bar_flange": 2.0,
+  "bar_web": 2.0,
+  "bar_depth": 50.0,
+  "foot": 40.0,
+  "foot_t": 4.0,
+  "groove": 8.4,
+  "groove_wall": 3.0,
+  "groove_deep": 7.0
+ },
+ "no_room": [
+  [
+   "Clip-W001-W002-1",
+   "W001"
+  ],
+  [
+   "Clip-W001-edge1-1",
+   "W001"
+  ],
+  [
+   "Clip-W003-W004-1",
+   "W003"
+  ],
+  [
+   "Clip-W003-edge1-3",
+   "W003"
+  ],
+  [
+   "Clip-W005-W006-1",
+   "W005"
+  ],
+  [
+   "Clip-W005-edge1-3",
+   "W005"
+  ],
+  [
+   "Clip-W007-W008-1",
+   "W007"
+  ],
+  [
+   "Clip-W007-edge1-1",
+   "W007"
+  ],
+  [
+   "Clip-W009-W010-1",
+   "W009"
+  ],
+  [
+   "Clip-W011-W012-1",
+   "W011"
+  ],
+  [
+   "Hanger-C018-87",
+   "C018"
+  ],
+  [
+   "Hanger-C020-95",
+   "C020"
+  ],
+  [
+   "Hanger-C022-103",
+   "C022"
+  ],
+  [
+   "Hanger-C024-111",
+   "C024"
+  ],
+  [
+   "Hanger-C025-121",
+   "C025"
+  ],
+  [
+   "Hanger-C028-137",
+   "C028"
+  ],
+  [
+   "Hanger-W001-155",
+   "W001"
+  ],
+  [
+   "Hanger-W003-162",
+   "W003"
+  ],
+  [
+   "Hanger-W005-169",
+   "W005"
+  ],
+  [
+   "Hanger-W007-176",
+   "W007"
+  ]
+ ],
+ "swapped": 46,
+ "ends": 292,
+ "summary": {
+  "bar": {
+   "number": 60,
+   "highest_use": 0.74,
+   "over": 0
+  },
+  "clamp": {
+   "number": 388,
+   "highest_use": 0.78,
+   "over": 0
+  },
+  "clip": {
+   "number": 906,
+   "highest_use": 0.74,
+   "over": 0
+  },
+  "collar": {
+   "number": 262,
+   "highest_use": 0.53,
+   "over": 0
+  },
+  "hanger": {
+   "number": 182,
+   "highest_use": 0.3,
+   "over": 0
+  },
+  "joint": {
+   "number": 410,
+   "highest_use": 0.97,
+   "over": 0
+  },
+  "rail": {
+   "number": 146,
+   "highest_use": 0.85,
+   "over": 0
+  },
+  "rim": {
+   "number": 180,
+   "highest_use": 0.89,
+   "over": 0
+  },
+  "sheet": {
+   "number": 240,
+   "highest_use": 0.99,
+   "over": 0
+  },
+  "tube": {
+   "number": 17,
+   "highest_use": 0.44,
+   "over": 0
+  },
+  "foot": {
+   "pull_up_kN": 34.0,
+   "press_down_kN": 57.7,
+   "sideways_kN": 36.0
+  },
+  "rail_end": {
+   "most_force_N": 28024
+  },
+  "buckling": {
+   "lowest_load_factor": 9.4,
+   "second_order": 1.12
+  },
+  "movement_mm": {
+   "steel": 29,
+   "skin": 34
+  }
+ }
+}

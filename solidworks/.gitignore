@@ -1,0 +1,42 @@
+# Large files stay local (about 2 GB): models, exports, renders and run output.
+# Scripts, documents and small design data are in Git.
+
+# Models and exports
+*.blend
+*.SLDPRT
+*.SLDASM
+*.SLDLFP
+*.step
+*.STL
+*.dxf
+
+# Pictures
+*.png
+*.bmp
+
+# Computed data
+*.z
+*.npz
+*.pkl
+/R06/bands.json
+/R06/mounted.json
+/R06/rings.json
+/R06/seams.json
+/R06/tuned.json
+/R08/out/make.json
+/R08/cad/place/Clamps.json
+/R08/cad/place/Clips and hangers.json
+/R08/cad/place/Collars.json
+
+# Run logs and markers
+*.log
+/R08/cad/log/
+*.bad
+*.once
+*.save
+
+# Text dumps with local paths
+/R01/bodies.txt
+/R01/fit.txt
+/R04/bodies.txt
+/R04/frame.txt

@@ -68,6 +68,15 @@ class Relaxer:
         self.max_iterations = int(settings["max_iterations"])
         self.X = net.X0.copy() if X is None else X.copy()
         self.X[net.fixed] = net.X0[net.fixed]
+        # Flat chains (ADR 0011): their nodes move only within their vertical planes. A node on two
+        # planes moves along their (vertical) line. Forces across a plane are the plane's reaction.
+        self.flat = np.array(sorted(net.planes), int)
+        self.flat_P = np.array([np.eye(3) - (A := np.array([n for _, n in net.planes[i]]).T) @ np.linalg.pinv(A)
+                                for i in self.flat]).reshape(-1, 3, 3)
+        for _ in range(20):  # warm starts and junction averages may sit off the plane: bring them on
+            for i in self.flat:
+                for point, normal in net.planes[i]:
+                    self.X[i] -= np.dot(self.X[i] - point, normal) * normal
         self.V = np.zeros_like(self.X)
         self.t = 0.0
         self.status = Status()
@@ -104,6 +113,8 @@ class Relaxer:
         np.subtract.at(R, self.j, f)
         R[:, 2] -= self.net.load
         R[self.net.fixed] = 0.0
+        if len(self.flat):
+            R[self.flat] = np.einsum("nij,nj->ni", self.flat_P, R[self.flat])
         # A loaded link must match its length both ways: stored tension can also hold it too short.
         return R, tension, np.where(tension > 0, np.abs(stretch), 0.0) / self.L
 

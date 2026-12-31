@@ -80,6 +80,8 @@ class GAUDI_PT_chains(_Panel, bpy.types.Panel):
                 row.prop(o, '["peak_height"]', text="Peak")
             else:
                 row.prop(o, '["slack_ratio"]', text="Slack")  # older files without a peak target
+            if "flat" in o:
+                row.prop(o, '["flat"]', text="Flat")
             entry = links.get(o["gaudi_id"])
             # Link count, slack after rounding to whole links, and the arch top reached by the last solve.
             kind = "rises" if "rise" in o else "peaks"

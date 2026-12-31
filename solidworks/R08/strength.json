@@ -1,0 +1,214 @@
+{
+ "size": {
+  "rim_box": 20.0,
+  "rim_wall": 2.0,
+  "lip_end": 47.0,
+  "lip": 2.0,
+  "height": 25.0,
+  "bar_width": 56.0,
+  "bar_flange": 2.0,
+  "bar_web": 2.0,
+  "bar_depth": 50.0,
+  "foot": 40.0,
+  "foot_t": 4.0,
+  "groove": 8.4,
+  "groove_wall": 3.0,
+  "groove_deep": 7.0
+ },
+ "no_room": [
+  [
+   "Clip-C017-C030-1",
+   "C030"
+  ],
+  [
+   "Clip-C023-C032-3",
+   "C032"
+  ],
+  [
+   "Clip-W001-W002-1",
+   "W001"
+  ],
+  [
+   "Clip-W001-edge1-1",
+   "W001"
+  ],
+  [
+   "Clip-W002-edge1-2",
+   "W002"
+  ],
+  [
+   "Clip-W002-edge1-3",
+   "W002"
+  ],
+  [
+   "Clip-W003-W004-1",
+   "W003"
+  ],
+  [
+   "Clip-W004-edge1-1",
+   "W004"
+  ],
+  [
+   "Clip-W004-edge1-2",
+   "W004"
+  ],
+  [
+   "Clip-W005-W006-1",
+   "W005"
+  ],
+  [
+   "Clip-W006-edge1-1",
+   "W006"
+  ],
+  [
+   "Clip-W006-edge1-2",
+   "W006"
+  ],
+  [
+   "Clip-W007-W008-1",
+   "W007"
+  ],
+  [
+   "Clip-W007-edge1-1",
+   "W007"
+  ],
+  [
+   "Clip-W008-edge1-2",
+   "W008"
+  ],
+  [
+   "Clip-W008-edge1-3",
+   "W008"
+  ],
+  [
+   "Clip-W010-edge2-3",
+   "W010"
+  ],
+  [
+   "Clip-W011-edge2-3",
+   "W011"
+  ],
+  [
+   "Clip-W012-edge0-1",
+   "W012"
+  ],
+  [
+   "Hanger-C026-119",
+   "C026"
+  ],
+  [
+   "Hanger-C027-125",
+   "C027"
+  ],
+  [
+   "Hanger-C029-132",
+   "C029"
+  ],
+  [
+   "Hanger-C029-134",
+   "C029"
+  ],
+  [
+   "Hanger-C029-135",
+   "C029"
+  ],
+  [
+   "Hanger-C031-139",
+   "C031"
+  ],
+  [
+   "Hanger-C031-140",
+   "C031"
+  ]
+ ],
+ "swapped": 37,
+ "ends": 268,
+ "summary": {
+  "bar": {
+   "number": 60,
+   "highest_use": 0.55,
+   "over": 0
+  },
+  "clamp": {
+   "number": 388,
+   "highest_use": 0.84,
+   "over": 0
+  },
+  "clip": {
+   "number": 845,
+   "highest_use": 0.52,
+   "over": 0
+  },
+  "collar": {
+   "number": 262,
+   "highest_use": 0.42,
+   "over": 0
+  },
+  "flange": {
+   "number": 74,
+   "highest_use": 0.82,
+   "over": 0
+  },
+  "hanger": {
+   "number": 173,
+   "highest_use": 0.35,
+   "over": 0
+  },
+  "joint": {
+   "number": 382,
+   "highest_use": 0.66,
+   "over": 0
+  },
+  "rail": {
+   "number": 134,
+   "highest_use": 0.98,
+   "over": 0
+  },
+  "rim": {
+   "number": 180,
+   "highest_use": 0.79,
+   "over": 0
+  },
+  "sheet": {
+   "number": 240,
+   "highest_use": 0.98,
+   "over": 0
+  },
+  "split": {
+   "number": 360,
+   "highest_use": 0.81,
+   "over": 0
+  },
+  "tube": {
+   "number": 17,
+   "highest_use": 0.44,
+   "over": 0
+  },
+  "weld": {
+   "number": 626,
+   "highest_use": 0.92,
+   "over": 0
+  },
+  "foot": {
+   "pull_up_kN": 33.3,
+   "press_down_kN": 58.1,
+   "sideways_kN": 35.5
+  },
+  "rail_end": {
+   "most_force_N": 30800
+  },
+  "buckling": {
+   "lowest_load_factor": 8.8,
+   "second_order": 1.13
+  },
+  "movement_mm": {
+   "steel": 32,
+   "skin": 53
+  },
+  "sheet_if_only_the_edge_grip_counts": {
+   "highest_use": 1.07,
+   "over": 4,
+   "highest_use_at_wind_060": 0.98
+  }
+ }
+}

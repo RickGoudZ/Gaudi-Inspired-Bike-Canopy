@@ -21,6 +21,7 @@ class Network:
     report: list              # dicts with a "kind": chain, weight, anchor, junction or warning
     straight: frozenset = frozenset()  # rise-0 chains: kept straight, never flagged taut (ADR 0009)
     ends: dict = field(default_factory=dict)  # chain_id -> (start, end) of its straight line, hanging frame
+    planes: dict = field(default_factory=dict)  # node -> [(point, unit normal)]: flat chains' vertical planes (ADR 0011)
 
 
 def link_lengths(settings, target, exact=False, n=None):
@@ -249,6 +250,15 @@ def discretise(model, previous=None, hold=None):
             load[[ids[0], ids[-1]]] += load[inner].sum() / 2 if len(inner) else 0.0
             load[inner] = 0.0
 
+    planes = {}
+    for c in model["chains"]:
+        if c.get("flat"):  # held in the vertical plane through its pillars; loads still shape the arch in it
+            a, b = ends[c["id"]]
+            d = b[:2] - a[:2]
+            normal = np.array([-d[1], d[0], 0.0]) / np.linalg.norm(d)
+            for i in chain_nodes[c["id"]]:
+                planes.setdefault(int(i), []).append((a.copy(), normal))
+
     for w in model["point_weights"]:
         k = snap(w["at"], counts[w["chain"]])
         i = chain_nodes[w["chain"]][k]
@@ -259,5 +269,5 @@ def discretise(model, previous=None, hold=None):
             load[i] += w["magnitude"]
 
     links = np.array(links, int).reshape(-1, 2)
-    return Network(X0=X0, fixed=fixed, load=load, links=links, rest=np.array(rest, float), straight=straight, ends=ends,
+    return Network(X0=X0, fixed=fixed, load=load, links=links, rest=np.array(rest, float), straight=straight, ends=ends, planes=planes,
                    node_owner=node_owner, link_owner=link_owner, chain_nodes=chain_nodes, report=report)
